@@ -3,6 +3,7 @@ package app.klabs.core.common
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -10,8 +11,10 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import java.io.IOException
 
 enum class ThemeChoice { SYSTEM, LIGHT, DARK }
 enum class MotionChoice { SYSTEM, ON, OFF }
@@ -33,7 +36,7 @@ private val Context.klabsStore by preferencesDataStore(
 class AppSettings internal constructor(private val store: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.klabsStore)
 
-    val values: Flow<CommonSettings> = store.data.map { p ->
+    val values: Flow<CommonSettings> = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }.map { p ->
         CommonSettings(
             theme = p[THEME].toEnum(ThemeChoice.SYSTEM),
             reduceMotion = p[MOTION].toEnum(MotionChoice.SYSTEM),
@@ -42,10 +45,18 @@ class AppSettings internal constructor(private val store: DataStore<Preferences>
         )
     }.distinctUntilChanged()
 
-    suspend fun setTheme(value: ThemeChoice) { store.edit { it[THEME] = value.name } }
-    suspend fun setReduceMotion(value: MotionChoice) { store.edit { it[MOTION] = value.name } }
-    suspend fun setHaptics(value: Boolean) { store.edit { it[HAPTICS] = value } }
-    suspend fun setOnboarded(value: Boolean = true) { store.edit { it[ONBOARDED] = value } }
+    suspend fun setTheme(value: ThemeChoice) = save { it[THEME] = value.name }
+    suspend fun setReduceMotion(value: MotionChoice) = save { it[MOTION] = value.name }
+    suspend fun setHaptics(value: Boolean) = save { it[HAPTICS] = value }
+    suspend fun setOnboarded(value: Boolean = true) = save { it[ONBOARDED] = value }
+
+    /** Returns false when the phone couldn't save it, for example because storage is full. The old value stays. */
+    private suspend fun save(change: (MutablePreferences) -> Unit): Boolean = try {
+        store.edit(change)
+        true
+    } catch (_: IOException) {
+        false
+    }
 
     private companion object {
         val THEME = stringPreferencesKey("theme")
