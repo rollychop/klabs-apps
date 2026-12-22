@@ -18,6 +18,5 @@ Updated 2026-12-22.
 - `apps/hourtally*`: thread "Build top-earning Android app".
 
 ## Next
-- [ ] Connect `core/ads` in the starter: banner in `StarterUi(adSlot)`, consent entry in `onAdPrivacy`
 - [ ] Not tried on a phone yet: screens are only checked in JVM tests
 - [ ] `core/testing`, CI
