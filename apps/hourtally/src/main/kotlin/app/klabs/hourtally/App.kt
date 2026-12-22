@@ -48,16 +48,19 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        ads = createKlabsAds(
-            this,
-            enabled = BuildConfig.ADS_ENABLED,
-            config = AdsConfig(
-                units = AdUnits(
-                    banner = BuildConfig.ADMOB_BANNER_ID,
-                    native = BuildConfig.ADMOB_NATIVE_ID,
-                    interstitial = BuildConfig.ADMOB_INTERSTITIAL_ID,
-                ),
-            ),
-        )
+        ads = newAds()
     }
+
+    /** What the installed app uses: Google's ads on a device. */
+    internal fun newAds() = createKlabsAds(
+        this,
+        enabled = BuildConfig.ADS_ENABLED,
+        config = AdsConfig(
+            units = AdUnits(
+                banner = BuildConfig.ADMOB_BANNER_ID,
+                native = BuildConfig.ADMOB_NATIVE_ID,
+                interstitial = BuildConfig.ADMOB_INTERSTITIAL_ID,
+            ),
+        ),
+    )
 }

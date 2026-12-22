@@ -2,6 +2,7 @@ package app.klabs.core.ads
 
 import android.app.Activity
 import android.app.Application
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -24,7 +25,13 @@ data class AdsState(
 interface KlabsAds {
     val state: StateFlow<AdsState>
 
-    /** Ask for consent if needed, then start ads. Call from the main activity's onCreate. */
+    /**
+     * Ask for consent if needed, then start ads. Call from the main activity's onCreate.
+     *
+     * Every activity must call enableEdgeToEdge() before super.onCreate(). super.onCreate() tells the
+     * ads SDK about the activity, and the SDK then asks for its window on a background thread. If the
+     * window isn't built by then, two threads build it at once and the launch can crash.
+     */
     fun start(activity: Activity)
 
     /** Turn every ad off for good, for example after a purchase. */
@@ -63,7 +70,12 @@ interface KlabsAds {
  * [enabled]: a release build without real AdMob ids then runs with no ads at all.
  */
 fun createKlabsAds(app: Application, enabled: Boolean, config: AdsConfig): KlabsAds =
-    if (enabled) GoogleAds(app, config) else FakeAds(showPlaceholders = false)
+    when {
+        !enabled -> FakeAds(showPlaceholders = false)
+        // JVM tests can't run the ads SDK, so journeys show placeholders at real ad size.
+        Build.FINGERPRINT == "robolectric" -> FakeAds()
+        else -> GoogleAds(app, config)
+    }
 
 /** Defaults to no ads, so previews and tests need no setup. */
 val LocalKlabsAds = staticCompositionLocalOf<KlabsAds> { FakeAds(showPlaceholders = false) }

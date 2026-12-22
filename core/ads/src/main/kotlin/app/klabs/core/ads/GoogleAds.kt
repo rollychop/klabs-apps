@@ -114,16 +114,27 @@ internal class GoogleAds(private val app: Application, internal val config: AdsC
     private fun onConsentKnown() {
         if (consent.canRequestAds() && !store.adsRemoved && !initStarted) {
             initStarted = true
-            thread(name = "ads-init") {
-                MobileAds.initialize(app, InitializationConfig.Builder(admobAppId()).setRequestConfiguration(requestConfiguration()).build()) {}
-                main.post {
-                    sdkReady = true
-                    refreshState()
-                    appOpen?.prepare()
-                }
+            // Starting the SDK is heavy, so let the first screen appear before it.
+            Looper.getMainLooper().queue.addIdleHandler {
+                initialize()
+                false
             }
         }
         refreshState()
+    }
+
+    private fun initialize() {
+        thread(name = "ads-init") {
+            val sdk = InitializationConfig.Builder(admobAppId())
+                .setRequestConfiguration(requestConfiguration())
+                .build()
+            MobileAds.initialize(app, sdk) {}
+            main.post {
+                sdkReady = true
+                refreshState()
+                appOpen?.prepare()
+            }
+        }
     }
 
     private fun refreshState() {

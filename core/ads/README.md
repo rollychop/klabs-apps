@@ -16,7 +16,10 @@ ads = createKlabsAds(
     ),
 )
 
-// MainActivity.onCreate: asks for consent if required, then starts ads
+// MainActivity.onCreate. This order matters: the ads SDK can crash a launch if super comes first.
+enableEdgeToEdge()
+super.onCreate(savedInstanceState)
+// Asks for consent if required, then starts ads
 ads.start(this)
 setContent {
     CompositionLocalProvider(LocalKlabsAds provides ads) { AppTheme { KlabsAdsHost { App() } } }
@@ -37,6 +40,7 @@ ads.maybeShowInterstitial(activity, ExportDone) { navController.popBackStack() }
 
 - Settings: show a "Privacy options" row while `state.privacyOptionsRequired` is true; it calls `showPrivacyOptions`.
 - Tests and screenshots: provide `FakeAds()`. It draws real-size placeholders and never uses the network.
+  `createKlabsAds` returns it by itself in JVM journeys. `TestAdsOnDeviceTest` loads Google's real test ads on an emulator. Google may have no native ad there; the card must then take no room.
 - Purchases: `setAdsRemoved(true)` turns every format off and is remembered.
 
 ## Data
