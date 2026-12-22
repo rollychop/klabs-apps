@@ -19,6 +19,5 @@ Updated 2026-12-22.
 - `apps/hourtally*`: thread "Build top-earning Android app".
 
 ## Next
-- [ ] Connect `core/ads` in the starter: banner in `StarterUi(adSlot)`, consent entry in `onAdPrivacy`
 - [ ] Not tried on a phone yet: screens are only checked in JVM tests
-- [ ] HourTally before release: real AdMob ids in `ads.properties`, a live privacy policy page, a Play and trademark name check, a recheck of the deduction limits against the final IRS form, and a run on a real phone
+- [ ] HourTally before release: real AdMob ids in `ads.properties`, a live privacy policy page, a Play and trademark name check, a recheck of the deduction limits against the final IRS form, and a run on a real phone, where the History and Deduction native ad cards need a look (no emulator has shown a real one)
