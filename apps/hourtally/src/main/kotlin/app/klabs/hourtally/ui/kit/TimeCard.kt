@@ -39,7 +39,9 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.klabs.hourtally.R
 import app.klabs.hourtally.engine.DayTally
 import app.klabs.core.designsystem.Kl
@@ -170,7 +172,8 @@ private fun DayRow(day: DayTally, drawn: Float, today: LocalDate?, onDay: ((Loca
         val c = Kl.colors
         Text(
             shortDay(day.date),
-            Modifier.widthIn(min = 58.dp),
+            // Grows with the text size, so the marks still start in one column.
+            Modifier.widthIn(min = with(LocalDensity.current) { 68.sp.toDp() }).padding(end = 6.dp),
             style = Kl.type.body,
             fontWeight = if (isToday) FontWeight.SemiBold else FontWeight.Normal,
             color = if (isToday) c.ink else c.inkMuted,
