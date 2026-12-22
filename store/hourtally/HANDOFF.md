@@ -25,7 +25,7 @@ Old punch clocks printed overtime in red on a manila card. Regular time is ink; 
 `claude/hourtally-v1` at 44adfd7, rechecked at 9b12865 and 5a0fe70 (adds an optional name for time sheets, now in the policy): code and merged release manifest read.
 
 Matches the policy:
-- [x] No server, analytics, crash reporting, mediation, account or purchase. The only Google libraries are the Next-Gen ads SDK 1.7.0, UMP 4.0.0 and Play in-app review 2.0.2.
+- [x] No server, analytics, crash reporting, account or purchase. The only Google libraries are the Next-Gen ads SDK 1.7.0, UMP 4.0.0 and Play in-app review 2.0.2.
 - [x] `allowBackup="false"`, and every domain excluded from cloud backup and device transfer
 - [x] Permissions: notifications, internet, network state, basic phone state, advertising ID, wake lock, foreground service. No location.
 - [x] Individual shifts and jobs can be deleted. "Delete all data" clears the database, tax figures, reminder and cached exports.
@@ -36,6 +36,13 @@ Fixed in 9b12865:
 - [x] Setup said "Everything stays on this phone", which the ads SDK made untrue
 - [x] "Delete all data" said it removes every setting, but theme, motion and haptics stay
 - [x] The ads SDK manifest removes `RECEIVE_BOOT_COMPLETED`, which WorkManager needs to restore the clock-out reminder after a restart. The app now declares it itself, and it is in the merged manifest. Not tried on a restarted phone.
+
+## Meta Audience Network, added at Rohit's request
+PR 5 adds Meta Audience Network 6.22.1 through AdMob bidding. The policy and Play answers already name it.
+
+- [ ] PR 5 is merged. If it is dropped, take Meta out of the policy and `play-console-answers.md`.
+- [ ] Merged manifest of the first build with Meta checked for new permissions
+- [ ] Rohit decides on countries: US only is recommended, see `play-console-answers.md`
 
 ## Todo
 - [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting
