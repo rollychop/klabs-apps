@@ -1,0 +1,90 @@
+@tu-01 nav1 -
+e How far before a turn should you start signaling?|About 100 feet|About 20 feet|About 500 feet|Signal at least 100 feet ahead so drivers and riders have time to react.
+s ¿A qué distancia antes de dar vuelta debe empezar a señalar?|Unos 100 pies|Unos 20 pies|Unos 500 pies|Señale al menos 100 pies antes para que conductores y ciclistas tengan tiempo de reaccionar.
+@tu-02 nav1 -
+e You are leaving a freeway. How early should you signal?|About 5 seconds before the exit|As your wheels cross into the exit lane|One full mile before the exit|At freeway speed, 5 seconds is roughly 400 feet. That gives people behind you time to adjust.
+s Va a salir de una autopista. ¿Con cuánta anticipación debe señalar?|Unos 5 segundos antes de la salida|Cuando sus ruedas cruzan al carril de salida|Una milla completa antes de la salida|A velocidad de autopista, 5 segundos son unos 400 pies. Así quienes van detrás tienen tiempo de ajustarse.
+@tu-03 nav1 -
+e You are waiting in an intersection to turn left. Which way should your front wheels point?|Straight ahead|To the left|To the right|If someone hits you from behind, straight wheels keep you from being pushed into oncoming traffic.
+s Está esperando en una intersección para dar vuelta a la izquierda. ¿Hacia dónde deben apuntar las ruedas delanteras?|Hacia adelante|Hacia la izquierda|Hacia la derecha|Si lo golpean por detrás, tener las ruedas rectas evita que lo empujen hacia el tráfico opuesto.
+@tu-04 nav1 -
+e You are finishing a right turn from a two-way street. Where should your car be?|In the first lane next to the curb|In whichever lane has no cars|In the lane beside the center line|Start close to the right edge and finish close to it. Do not swing wide.
+s Está terminando una vuelta a la derecha desde una calle de doble sentido. ¿Dónde debe quedar su auto?|En el primer carril junto a la banqueta|En el carril que no tenga autos|En el carril junto a la línea central|Empiece cerca del borde derecho y termine cerca de él. No se abra demasiado.
+@tu-05 nav1 -
+e You turn left from a two-way street onto another two-way street. Which lane should you turn from?|The lane closest to the center line|The right lane, for a wider turn|Any lane, if you signal|Begin and end the turn in the lane closest to the middle of the road, on your side.
+s Da vuelta a la izquierda de una calle de doble sentido a otra de doble sentido. ¿Desde qué carril debe hacerlo?|Desde el más cercano a la línea central|Desde el derecho, para abrirse más|Desde cualquiera, si señala|Empiece y termine la vuelta en el carril más cercano al centro de la calle, de su lado.
+@tu-06 nav1 -
+e How far may you drive in a center left turn lane?|200 feet|500 feet|A full block|The lane is only for starting or finishing a left turn. After 200 feet you are using it as a travel lane.
+s ¿Cuánto puede avanzar en un carril central para dar vuelta a la izquierda?|200 pies|500 pies|Una cuadra completa|El carril es solo para empezar o terminar una vuelta a la izquierda. Después de 200 pies, lo está usando como carril de circulación.
+@tu-07 nav1 -
+e Which of these is a legal use of a center left turn lane?|Waiting there to turn left into a driveway|Passing a line of slow cars|Stopping there to drop someone off|Both directions share this lane for left turns. It is never for passing or stopping.
+s ¿Cuál es un uso legal del carril central para dar vuelta a la izquierda?|Esperar ahí para entrar a la izquierda a una cochera|Rebasar una fila de autos lentos|Detenerse ahí para bajar a alguien|Ambos sentidos comparten este carril para dar vuelta a la izquierda. Nunca es para rebasar ni detenerse.
+@tu-08 nav1 -
+e Where is a U-turn always illegal?|On a railroad crossing|Across a double yellow line|At a green light|Never turn around on or next to the tracks. The other two are legal when no sign bans it and the way is clear.
+s ¿Dónde es siempre ilegal dar vuelta en U?|En un cruce de ferrocarril|A través de una línea amarilla doble|Con luz verde|Nunca dé la vuelta sobre las vías o junto a ellas. Las otras dos son legales si ninguna señal lo prohíbe y está libre.
+@tu-09 nav1 -
+e You want to make a U-turn in the middle of a block of houses. When is it legal?|When no vehicle is within 200 feet|When you turn on your hazard lights|Never, except at a light|In a residential area you may turn around if nobody is within 200 feet and you can see clearly both ways.
+s Quiere dar vuelta en U a media cuadra en una zona de casas. ¿Cuándo es legal?|Cuando no hay vehículos a menos de 200 pies|Cuando enciende las luces intermitentes|Nunca, excepto en un semáforo|En una zona residencial puede dar la vuelta si no viene nadie a menos de 200 pies y ve bien hacia ambos lados.
+@tu-10 nav1 -
+e In a business district, where may you make a U-turn?|At an intersection, unless a sign forbids it|In front of a fire station|In the middle of a block, if no cars are parked there|Shops and offices bring heavy traffic, so U-turns are limited to intersections and marked openings.
+s En una zona comercial, ¿dónde puede dar vuelta en U?|En una intersección, si ninguna señal lo prohíbe|Frente a una estación de bomberos|A la mitad de una cuadra, si no hay autos estacionados|Los comercios y oficinas atraen mucho tráfico, así que la vuelta en U se limita a intersecciones y aberturas señaladas.
+@tu-11 nav1 -
+e What is the last thing to do before you change lanes?|Look over your shoulder|Look at your center mirror|Look at your speedometer|Mirrors miss a vehicle right beside you. A quick look over your shoulder finds it.
+s ¿Qué es lo último que debe hacer antes de cambiar de carril?|Mirar sobre su hombro|Mirar el espejo central|Mirar el velocímetro|Los espejos no muestran a un vehículo justo al lado. Una mirada rápida sobre el hombro sí.
+@tu-12 nav1 -
+e You need to move across three freeway lanes. How should you do it?|One lane at a time, checking each time|All at once, while there is a gap|Slowly, along a long diagonal|Each lane has its own traffic. Signal and look again before every move.
+s Necesita cruzar tres carriles de una autopista. ¿Cómo debe hacerlo?|Un carril a la vez, revisando cada vez|Todos juntos, mientras haya espacio|Despacio, en una diagonal larga|Cada carril tiene su propio tráfico. Señale y vuelva a mirar antes de cada cambio.
+@tu-13 nav1 -
+e You are on a ramp entering a freeway. How fast should you be going when you merge?|About as fast as the cars already on it|Half the speed of freeway traffic|25 mph until you are fully in the lane|Matching the flow makes the gap easier to enter. Stopping at the end of the ramp is a last resort.
+s Va por una rampa para entrar a una autopista. ¿A qué velocidad debe ir al incorporarse?|Más o menos igual que los autos que ya van en ella|A la mitad de la velocidad del tráfico|A 25 mph hasta estar bien dentro del carril|Igualar el flujo facilita entrar en el espacio. Detenerse al final de la rampa es el último recurso.
+@tu-14 nav1 -
+e Who has the right-of-way when you merge onto a freeway?|Vehicles already on the freeway|You, because your lane is ending|Whoever is going faster|Pick a gap and fit into it. Others may make room but do not have to.
+s ¿Quién tiene el derecho de paso cuando se incorpora a una autopista?|Los vehículos que ya van en la autopista|Usted, porque su carril termina|Quien vaya más rápido|Elija un espacio e incorpórese. Los demás pueden dejarle lugar, pero no están obligados.
+@tu-15 nav1 -
+e How big a gap do you need to enter highway traffic from a full stop?|About a full block, or 300 feet|About three car lengths|About half a block, or 150 feet|Cars on a highway cover ground fast. Half a block is enough only on slower city streets.
+s ¿Qué espacio necesita para entrar al tráfico de una carretera desde un alto total?|Cerca de una cuadra completa, o 300 pies|Cerca de tres autos de largo|Cerca de media cuadra, o 150 pies|En una carretera los autos avanzan muy rápido. Media cuadra basta solo en calles de ciudad, más lentas.
+@tu-16 nav1 -
+e When may you pass another vehicle on the right?|When the driver ahead is turning left and you have a clear lane|When you are on a two-lane road|When the driver ahead is slow and the shoulder looks wide enough|Passing on the right is allowed when there is a proper lane for it. Leaving the pavement to pass is always illegal.
+s ¿Cuándo puede rebasar a otro vehículo por la derecha?|Cuando el de adelante da vuelta a la izquierda y usted tiene un carril libre|Cuando va por un camino de dos carriles|Cuando el de adelante va lento y el acotamiento parece bastante ancho|Se puede rebasar por la derecha si hay un carril adecuado. Salirse del pavimento para rebasar siempre es ilegal.
+@tu-17 nav1 -
+e Where should you never try to pass?|Within 100 feet of an intersection or railroad crossing|On a freeway with three lanes|On a straight road with a broken yellow center line near you|Vehicles may turn or stop there, and your view is limited. Bridges and tunnels have the same 100-foot rule.
+s ¿Dónde no debe intentar rebasar nunca?|A menos de 100 pies de una intersección o cruce de ferrocarril|En una autopista de tres carriles|En un camino recto con línea central amarilla discontinua de su lado|Ahí los vehículos pueden dar vuelta o detenerse y la vista es limitada. En puentes y túneles aplica la misma regla de 100 pies.
+@tu-18 nav1 -
+e Someone is passing you on a two-lane road. What should you do?|Keep your lane and your speed|Speed up so they give up|Move onto the shoulder and stop|A steady speed lets the other driver finish sooner. Speeding up keeps them in the oncoming lane.
+s Alguien lo está rebasando en un camino de dos carriles. ¿Qué debe hacer?|Mantener su carril y su velocidad|Acelerar para que desista|Salirse al acotamiento y detenerse|Una velocidad constante permite que el otro termine pronto. Si acelera, lo deja más tiempo en el carril contrario.
+@tu-19 nav1 -
+e You are driving slowly on a two-lane road where passing is unsafe. Five vehicles are stuck behind you. What must you do?|Use the next turnout so they can go by|Speed up to the limit, whatever the conditions|Wave them past on the next curve|With five or more vehicles behind, a slow driver has to pull into a turnout and let them pass.
+s Maneja despacio en un camino de dos carriles donde rebasar es peligroso. Cinco vehículos van atrapados detrás. ¿Qué debe hacer?|Usar el próximo apartadero para que pasen|Acelerar hasta el límite, sin importar las condiciones|Hacerles señas para que pasen en la próxima curva|Con cinco o más vehículos detrás, quien va lento debe entrar a un apartadero y dejarlos pasar.
+@tu-20 nav1 -
+e You miss your turn. What is the right thing to do?|Keep going and turn around where it is legal|Turn from the lane you are in|Stop on the shoulder and back up slowly to the corner|A longer trip costs a minute. Reversing or turning from the wrong lane can cost much more.
+s Se pasa de su vuelta. ¿Qué es lo correcto?|Seguir y dar la vuelta donde sea legal|Dar vuelta desde el carril en que va|Detenerse en el acotamiento y retroceder despacio hasta la esquina|Un viaje más largo cuesta un minuto. Retroceder o dar vuelta desde el carril equivocado puede costar mucho más.
+@tu-21 nav1 -
+e A freeway sign shows a carpool lane for 2 or more people from 6 to 10 a.m. When may you use it alone in a regular car?|Outside those hours, unless another sign says otherwise|Never, at any time|During those hours, if traffic is light and you keep moving|The sign sets both the number of people and the hours. Read both before you enter.
+s Una señal de autopista muestra un carril para 2 o más personas de 6 a 10 a.m. ¿Cuándo puede usarlo solo en un auto común?|Fuera de ese horario, salvo que otra señal diga otra cosa|Nunca, a ninguna hora|En ese horario, si hay poco tráfico y no se detiene|La señal fija tanto el número de personas como el horario. Lea ambos antes de entrar.
+@tu-22 nav1 -
+e Which vehicle may normally use a carpool lane with only one person on it?|A motorcycle|A pickup truck|A rental car|Motorcycles may use carpool lanes with one rider unless a sign says no.
+s ¿Qué vehículo puede usar normalmente un carril para autos compartidos con una sola persona?|Una motocicleta|Una camioneta pickup|Un auto rentado|Las motocicletas pueden usar esos carriles con una sola persona, salvo que una señal lo prohíba.
+@tu-23 nav1 -
+e You are behind a stopped car. How much space should you leave?|Enough to see its rear wheels touch the road|Enough for one person to walk through|As little as possible, to save room|If you can see the tires on the pavement, you have room to steer around or avoid being pushed into it.
+s Está detenido detrás de un auto. ¿Cuánto espacio debe dejar?|El suficiente para ver sus llantas traseras sobre el piso|El suficiente para que pase una persona|El menor posible, para ahorrar lugar|Si puede ver las llantas sobre el pavimento, tiene espacio para rodearlo o para no chocarlo si lo empujan.
+@tu-24 nav1 -
+e An oncoming car has its right signal on. You want to turn left in front of it. What is safest?|Wait until it actually starts to turn|Turn as soon as you see the signal|Flash your lights and turn|People forget to cancel signals or plan to turn later. Go by what the car does, not by its light.
+s Un auto que viene de frente lleva la direccional derecha. Usted quiere dar vuelta a la izquierda frente a él. ¿Qué es lo más seguro?|Esperar a que realmente empiece a dar vuelta|Dar vuelta en cuanto vea la direccional|Hacerle cambio de luces y dar vuelta|La gente olvida apagar la direccional o piensa dar vuelta después. Guíese por lo que hace el auto, no por su luz.
+@tu-25 nav1 -
+e Which lane should you use for passing on a road with three lanes in your direction?|The left lane|The right lane|The shoulder|Pass on the left, then move back when it is safe so others can pass too.
+s ¿Qué carril debe usar para rebasar en una vía con tres carriles en su dirección?|El izquierdo|El derecho|El acotamiento|Rebase por la izquierda y regrese cuando sea seguro para que otros también puedan pasar.
+@tu-26 nav1 -
+e A bus lane runs along the right side of the street. What may you do?|Cross it to make a right turn|Drive in it when no bus is coming|Stop in it for less than a minute|Bus lanes are for buses. Crossing one to turn right is the exception.
+s Hay un carril para autobuses del lado derecho de la calle. ¿Qué puede hacer?|Cruzarlo para dar vuelta a la derecha|Circular en él cuando no viene un autobús|Detenerse en él menos de un minuto|Ese carril es para autobuses. La excepción es cruzarlo para dar vuelta a la derecha.
+@tu-27 nav1 -
+e You want to pass on a two-lane road, but a hill hides the road ahead. How far ahead should the hill be to pass safely?|At least one-third of a mile|At least 100 feet|Any distance, if you are quick|A vehicle can come over the top at any moment. You need enough distance to finish and move back.
+s Quiere rebasar en un camino de dos carriles, pero una loma oculta el camino. ¿A qué distancia debe estar la loma para rebasar con seguridad?|Por lo menos a un tercio de milla|Por lo menos a 100 pies|A cualquier distancia, si es rápido|En cualquier momento puede aparecer un vehículo sobre la loma. Necesita distancia para terminar y regresar a su carril.
+@tu-28 nav1 -
+e Before you pass on a two-lane road, what must you be sure of?|That you will have room to return to your lane|That the car ahead will slow down for you|That the speed limit there is above 45 mph|An oncoming car closes the gap faster than it seems. If you are not sure there is enough space, stay behind and wait.
+s Antes de rebasar en un camino de dos carriles, ¿de qué debe estar seguro?|De que tendrá espacio para volver a su carril|De que el auto de adelante bajará la velocidad|De que el límite ahí es de más de 45 mph|Un auto que viene de frente se acerca más rápido de lo que parece. Si no está seguro de que hay espacio, quédese atrás y espere.
+@tu-29 nav1 -
+e You turn left from a one-way street onto a one-way street with three or more lanes. Which lane may you turn into?|Any lane that is safely open|Only the lane farthest right|Only the middle lane|Start from the far-left lane. With all traffic going the same way, you may finish in any open lane.
+s Da vuelta a la izquierda de una calle de un solo sentido a otra de un solo sentido con tres o más carriles. ¿A qué carril puede entrar?|A cualquiera que esté libre y sea seguro|Solo al de la extrema derecha|Solo al del centro|Empiece en el carril de la extrema izquierda. Como todos van en el mismo sentido, puede terminar en cualquier carril libre.
+@tu-30 nav1 -
+e Should you slow down before changing lanes on a freeway?|No, keep pace with traffic and move into a gap|Yes, until the car behind passes|Yes, always brake to 10 mph below the car beside you|Slowing down makes the speed gap bigger and the change harder. Hold your speed and find a space.
+s ¿Debe bajar la velocidad antes de cambiar de carril en una autopista?|No, siga el ritmo del tráfico y entre en un espacio|Sí, hasta que pase el auto de atrás|Sí, siempre frene hasta ir 10 mph por debajo del auto de al lado|Frenar aumenta la diferencia de velocidad y dificulta el cambio. Mantenga su velocidad y busque un espacio.

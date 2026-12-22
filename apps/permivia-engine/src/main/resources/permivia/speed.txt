@@ -1,0 +1,84 @@
+@sp-01 safe3 -
+e The limit is 65 mph, but there is thick fog. What does the law expect?|A speed that is safe for the fog, even if far below 65|No less than 55 mph|Exactly 65 mph, with your lights on and more space ahead|The posted number assumes good conditions. California's basic speed law makes you slow down whenever fog, rain or traffic calls for it.
+s El límite es de 65 mph, pero hay mucha neblina. ¿Qué exige la ley?|Una velocidad segura para la neblina, aunque sea muy inferior a 65|No menos de 55 mph|Exactamente 65 mph, con las luces encendidas y más distancia|El número de la señal supone buenas condiciones. La ley básica de velocidad de California le exige ir más despacio cuando la neblina, la lluvia o el tráfico lo piden.
+@sp-02 safe3 -
+e What is the top speed on most California highways when no other limit is posted?|65 mph|55 mph|75 mph|Some freeways are posted at 70, but 65 is the usual maximum.
+s ¿Cuál es la velocidad máxima en la mayoría de las carreteras de California si no hay otro límite señalado?|65 mph|55 mph|75 mph|Algunas autopistas indican 70, pero 65 es el máximo habitual.
+@sp-03 safe3 -
+e What is the maximum speed on a two-lane undivided highway, unless posted otherwise?|55 mph|65 mph|45 mph|With oncoming traffic only a line away, the limit is lower than on a divided freeway.
+s ¿Cuál es la velocidad máxima en una carretera de dos carriles sin división, salvo que se indique otra?|55 mph|65 mph|45 mph|Con el tráfico opuesto a solo una línea de distancia, el límite es menor que en una autopista dividida.
+@sp-04 safe3 -
+e You are towing a trailer on a freeway posted at 65 mph. How fast may you go?|55 mph|65 mph|60 mph|A trailer makes stopping and steering harder. The limit when towing is 55 mph.
+s Va remolcando en una autopista con límite de 65 mph. ¿A qué velocidad puede ir?|55 mph|65 mph|60 mph|Un remolque dificulta frenar y girar. El límite al remolcar es de 55 mph.
+@sp-05 laws2 -
+e What is the speed limit in a residential area with no sign?|25 mph|35 mph|15 mph|Homes and businesses have a 25 mph limit unless a sign gives another number.
+s ¿Cuál es el límite de velocidad en una zona residencial sin señal?|25 mph|35 mph|15 mph|En zonas de casas y de negocios el límite es de 25 mph, salvo que una señal indique otro.
+@sp-06 laws2 -
+e What is the speed limit in an alley?|15 mph|25 mph|10 mph|Alleys are narrow and full of blind corners, so the limit is 15 mph.
+s ¿Cuál es el límite de velocidad en un callejón?|15 mph|25 mph|10 mph|Los callejones son angostos y con esquinas ciegas, por eso el límite es de 15 mph.
+@sp-07 laws2 -
+e You approach an intersection with no stop signs and a building blocks your view of the cross street. How fast may you go?|15 mph|25 mph|30 mph|This is a blind intersection. If you still cannot see, creep forward until you can.
+s Se acerca a una intersección sin señales de alto y un edificio tapa la vista de la calle que cruza. ¿A qué velocidad puede ir?|15 mph|25 mph|30 mph|Es una intersección ciega. Si aún no puede ver, avance poco a poco hasta que pueda.
+@sp-08 laws2 -
+e You are near a railroad crossing with no gates and cannot see 400 feet down the tracks. What is the limit within 100 feet of it?|15 mph|25 mph|35 mph|If you cannot see a train coming, you need to be slow enough to stop for it.
+s Está cerca de un cruce de ferrocarril sin barreras y no puede ver 400 pies de vía. ¿Cuál es el límite a menos de 100 pies del cruce?|15 mph|25 mph|35 mph|Si no puede ver venir un tren, debe ir lo bastante despacio para detenerse.
+@sp-09 laws2 -
+e You are passing a streetcar that has stopped at a safety zone where people are waiting. What is your top speed?|10 mph|20 mph|25 mph|People may step out without looking. Never drive through the safety zone itself.
+s Va a pasar junto a un tranvía detenido en una zona de seguridad con gente esperando. ¿Cuál es su velocidad máxima?|10 mph|20 mph|25 mph|La gente puede bajar sin mirar. Nunca maneje por la zona de seguridad misma.
+@sp-10 safe1 -
+e How do you check that you are following at a safe distance?|Count at least three seconds between the car ahead and you|Stay one car length behind at any speed|Keep close enough to read the license plate|Pick a fixed object. When the car ahead passes it, count. If you reach it before three, back off.
+s ¿Cómo comprueba que sigue a una distancia segura?|Cuenta al menos tres segundos entre el auto de adelante y usted|Se queda a un auto de distancia a cualquier velocidad|Se mantiene tan cerca que puede leer la placa|Elija un objeto fijo. Cuando pase el auto de adelante, cuente. Si llega antes de tres, aléjese.
+@sp-11 safe1 -
+e A driver is following you too closely. What is the safest response?|Hold your speed, then move right when you can|Speed up until they fall behind|Tap your brakes hard so they know they are too close|Braking suddenly could cause the crash you want to avoid. Let them go past.
+s Un conductor lo sigue demasiado cerca. ¿Cuál es la respuesta más segura?|Mantener la velocidad y pasarse a la derecha cuando pueda|Acelerar hasta que se quede atrás|Frenar de golpe para que sepa que está demasiado cerca|Frenar de repente podría causar el choque que quiere evitar. Déjelo pasar.
+@sp-12 safe1 -
+e How far ahead should you scan the road?|About 10 seconds ahead|To the bumper of the car in front|About 2 seconds ahead|Looking well ahead lets you see problems while there is still time to slow down or change lanes.
+s ¿Hasta dónde debe observar el camino hacia adelante?|Unos 10 segundos adelante|Hasta la defensa del auto de enfrente|Unos 2 segundos adelante|Mirar lejos le permite ver los problemas cuando aún hay tiempo de frenar o cambiar de carril.
+@sp-13 safe1 -
+e The road is wet. How much should you slow down?|By 5 to 10 mph|By 1 to 2 mph|There is no need below 45 mph|Water between the tires and the road reduces grip. Go slower still if water is standing on the road.
+s El camino está mojado. ¿Cuánto debe bajar la velocidad?|De 5 a 10 mph|De 1 a 2 mph|No hace falta a menos de 45 mph|El agua entre las llantas y el camino reduce el agarre. Vaya aún más despacio si hay agua acumulada.
+@sp-14 safe1 -
+e You are on a road covered in packed snow. How should you adjust your speed?|Cut it by about half|Cut it by about 5 mph|Keep it the same with chains on|Snow makes stopping much longer. On ice, go no faster than about 5 mph.
+s Va por un camino cubierto de nieve compacta. ¿Cómo debe ajustar la velocidad?|Reducirla a cerca de la mitad|Reducirla unas 5 mph|Mantenerla igual si lleva cadenas|La nieve alarga mucho el frenado. Sobre hielo, no pase de unas 5 mph.
+@sp-15 safe1 -
+e When is a road most slippery?|In the first rain after a long dry spell|After it has rained for several hours|On a cool, dry morning|Oil and dust have built up. The first rain mixes with them before washing them off.
+s ¿Cuándo está más resbaloso un camino?|Con la primera lluvia después de mucho tiempo seco|Después de varias horas de lluvia|En una mañana fresca y seca|Se acumulan aceite y polvo. La primera lluvia se mezcla con ellos antes de lavarlos.
+@sp-16 safe1 -
+e Your tires lose contact with the road on standing water. What should you do?|Ease off the gas and do not brake|Brake hard until you feel grip|Turn sharply toward the shoulder|This is hydroplaning. Let the car slow down by itself until the tires grip again.
+s Sus llantas pierden contacto con el camino por el agua acumulada. ¿Qué debe hacer?|Soltar el acelerador y no frenar|Frenar fuerte hasta sentir agarre|Girar bruscamente hacia el acotamiento|Esto se llama hidroplaneo. Deje que el auto baje la velocidad solo hasta que las llantas vuelvan a agarrar.
+@sp-17 safe1 -
+e The back of your car slides on a slippery road. How should you steer?|Gently in the direction of the skid|Hard in the opposite direction|Not at all; hold the wheel still|Take your foot off the gas, stay off the brake and steer the way the car is sliding until you feel grip.
+s La parte trasera de su auto se desliza en un camino resbaloso. ¿Cómo debe girar el volante?|Suavemente en la dirección del derrape|Con fuerza en la dirección contraria|Nada; mantenerlo quieto|Suelte el acelerador, no frene y gire hacia donde se desliza el auto hasta sentir agarre.
+@sp-18 safe1 -
+e Your car has anti-lock brakes on all four wheels and you must stop fast. What do you do?|Press the brake firmly and keep pressing|Use only the parking brake|Pump the brake quickly until the car stops|The system pumps the brakes for you, and you can still steer. You may feel the pedal shake.
+s Su auto tiene frenos antibloqueo en las cuatro ruedas y debe frenar rápido. ¿Qué hace?|Pisar el freno con firmeza y mantenerlo pisado|Usar solo el freno de mano|Bombear el freno rápidamente hasta que el auto se detenga|El sistema bombea los frenos por usted y todavía puede girar. Quizá sienta vibrar el pedal.
+@sp-19 safe1 -
+e You are driving in fog. Which lights should you use?|Low beams|High beams|Parking lights only|High beams bounce off the fog and blind you. Parking lights alone are never enough while driving.
+s Va manejando con neblina. ¿Qué luces debe usar?|Luces bajas|Luces altas|Solo luces de estacionamiento|Las luces altas rebotan en la neblina y lo deslumbran. Las de estacionamiento solas nunca bastan para manejar.
+@sp-20 safe1 -
+e An oncoming driver does not dim their bright lights. Where should you look?|Toward the right edge of your lane|At the center line|Directly at the lights, so you know where they are|Looking right keeps you in your lane without being blinded.
+s Un conductor que viene de frente no baja las luces altas. ¿Hacia dónde debe mirar?|Hacia el borde derecho de su carril|Hacia la línea central|Directo a las luces, para saber dónde están|Mirar a la derecha lo mantiene en su carril sin deslumbrarse.
+@sp-21 safe1 -
+e At night, how fast is too fast?|When you could not stop within the distance your headlights show|When you are above 45 mph|When you are driving faster than most of the cars behind you|If something is in the road, you will see it only when your lights reach it.
+s De noche, ¿cuándo va demasiado rápido?|Cuando no podría detenerse en la distancia que alumbran sus faros|Cuando pasa de 45 mph|Cuando va más rápido que la mayoría de los autos que vienen atrás|Si hay algo en el camino, lo verá solo cuando lo alcancen sus luces.
+@sp-22 safe1 -
+e You cannot see more than 100 feet ahead because of rain or dust. What is the fastest you should drive?|30 mph|45 mph|55 mph|At higher speeds you would not be able to stop within what you can see.
+s No puede ver más de 100 pies por la lluvia o el polvo. ¿Cuál es lo más rápido que debe ir?|30 mph|45 mph|55 mph|A mayor velocidad no podría detenerse dentro de lo que alcanza a ver.
+@sp-23 safe1 -
+e You are driving in strong wind. Which of these is a mistake?|Using cruise control|Slowing down|Holding the wheel firmly|You need to feel and control your speed at every moment. Watch for objects blown into the road.
+s Va manejando con viento fuerte. ¿Cuál de estas acciones es un error?|Usar el control de crucero|Bajar la velocidad|Sujetar el volante con firmeza|Debe sentir y controlar la velocidad en todo momento. Cuidado con los objetos que el viento lance al camino.
+@sp-24 laws2 -
+e Can you get a ticket for driving too slowly?|Yes, if you block the normal flow of traffic|Only on a freeway with three lanes|No, driving below the limit is legal in every situation|Surprising other drivers with a very low speed causes crashes too. If you are slower, keep right.
+s ¿Pueden multarlo por manejar demasiado lento?|Sí, si bloquea el flujo normal del tráfico|Solo en una autopista de tres carriles|No, ir por debajo del límite es legal en toda situación|Sorprender a otros con una velocidad muy baja también causa choques. Si va más lento, manténgase a la derecha.
+@sp-25 safe3 -
+e A front tire bursts while you are driving. What should you do first?|Hold the wheel firmly and do not brake suddenly|Shift into reverse|Brake as hard as you can and turn toward the shoulder|Keep the car straight, let it slow down gradually and pull off when you have control.
+s Se revienta una llanta delantera mientras maneja. ¿Qué debe hacer primero?|Sujetar el volante con firmeza y no frenar de golpe|Poner la reversa|Frenar lo más fuerte posible y girar hacia el acotamiento|Mantenga el auto derecho, deje que baje la velocidad poco a poco y oríllese cuando tenga el control.
+@sp-26 safe3 -
+e Your right wheels drop off the edge of the pavement. What should you do?|Slow down gently, check traffic, then steer back carefully|Speed up to climb back on|Turn the wheel left quickly so you are back before anyone comes|A sudden pull can throw you across into oncoming traffic.
+s Sus ruedas derechas se salen del borde del pavimento. ¿Qué debe hacer?|Bajar la velocidad con suavidad, revisar el tráfico y regresar con cuidado|Acelerar para subir de nuevo|Girar rápido a la izquierda para volver antes de que venga alguien|Un tirón repentino puede lanzarlo contra el tráfico opuesto.
+@sp-27 safe1 -
+e Water covers the road and you cannot tell how deep it is. What is the best choice?|Find another route|Drive through fast to keep the engine dry|Follow the car ahead closely|Depth is hard to judge, and moving water can carry a car away.
+s El agua cubre el camino y no sabe qué tan profunda es. ¿Cuál es la mejor opción?|Buscar otra ruta|Pasar rápido para que no se moje el motor|Seguir de cerca al auto de adelante|Es difícil calcular la profundidad, y el agua en movimiento puede arrastrar un auto.
+@sp-28 safe1 -
+e A patrol car ahead has its lights on and is weaving slowly across all the lanes. What should you do?|Slow down and stay behind it|Pass it on the shoulder|Stop in your lane and wait|The officer is slowing traffic because of a problem ahead. Match its speed and do not pass.
+s Una patrulla adelante lleva las luces encendidas y va zigzagueando despacio por todos los carriles. ¿Qué debe hacer?|Bajar la velocidad y quedarse detrás|Rebasarla por el acotamiento|Detenerse en su carril y esperar|El oficial está frenando el tráfico por un problema más adelante. Iguale su velocidad y no lo rebase.

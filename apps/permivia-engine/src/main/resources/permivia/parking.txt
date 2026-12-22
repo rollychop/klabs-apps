@@ -1,0 +1,60 @@
+@pk-01 nav2 -
+e You park facing downhill next to a curb. Which way should you turn your front wheels?|Into the curb|Away from the curb|Straight ahead|If the brakes fail, the car rolls into the curb and stops instead of rolling into the street.
+s Se estaciona de bajada junto a una banqueta. ¿Hacia dónde debe girar las ruedas delanteras?|Hacia la banqueta|En dirección contraria a la banqueta|Rectas, hacia adelante|Si fallan los frenos, el auto rueda contra la banqueta y se detiene, en vez de irse a la calle.
+@pk-02 nav2 -
+e You park facing uphill next to a curb. Which way should you turn your front wheels?|Away from the curb|Into the curb|Straight ahead|Let the car roll back a few inches until the tire rests gently on the curb.
+s Se estaciona de subida junto a una banqueta. ¿Hacia dónde debe girar las ruedas delanteras?|En dirección contraria a la banqueta|Hacia la banqueta|Rectas, hacia adelante|Deje que el auto retroceda unas pulgadas hasta que la llanta se apoye suavemente en la banqueta.
+@pk-03 nav2 -
+e You park on a hill where there is no curb. Which way should the wheels point?|Toward the edge of the road|Toward the center of the road|Straight ahead|Without a curb to stop it, the car should roll away from traffic, whether it faces up or down.
+s Se estaciona en una pendiente donde no hay banqueta. ¿Hacia dónde deben apuntar las ruedas?|Hacia la orilla del camino|Hacia el centro del camino|Rectas, hacia adelante|Sin banqueta que lo detenga, el auto debe rodar lejos del tráfico, ya sea de subida o de bajada.
+@pk-04 nav2 -
+e What does a red curb mean?|No stopping, standing or parking|Loading and unloading only|Parking for a short time|A bus may stop at a red zone marked for buses. Everyone else keeps it clear.
+s ¿Qué significa una banqueta roja?|No detenerse, esperar ni estacionarse|Solo cargar y descargar|Estacionarse por poco tiempo|Un autobús puede detenerse en una zona roja marcada para autobuses. Los demás deben dejarla libre.
+@pk-05 nav2 -
+e What may you do at a white curb?|Stop briefly to pick up or drop off passengers|Park for up to one hour|Park if you have a disability placard only|White is for people getting in or out, and for mail where marked.
+s ¿Qué puede hacer junto a una banqueta blanca?|Detenerse brevemente para subir o bajar pasajeros|Estacionarse hasta por una hora|Estacionarse solo con distintivo de discapacidad|El blanco es para que la gente suba o baje, y para dejar correo donde esté marcado.
+@pk-06 nav2 -
+e What does a green curb mean?|You may park for a limited time|You may park as long as you like|You may park only an electric car|The time allowed is on a sign or painted on the curb.
+s ¿Qué significa una banqueta verde?|Puede estacionarse por tiempo limitado|Puede estacionarse todo el tiempo que quiera|Solo puede estacionar un auto eléctrico|El tiempo permitido está en una señal o pintado en la banqueta.
+@pk-07 nav2 -
+e What is a yellow curb for?|Loading and unloading people or goods|Buses only|Parking for up to one hour, after 6 p.m. only|Stop only as long as it takes or the posted time. Most drivers must stay with the vehicle.
+s ¿Para qué es una banqueta amarilla?|Para cargar y descargar personas o mercancía|Solo para autobuses|Para estacionarse hasta una hora, solo después de las 6 p.m.|Deténgase solo lo necesario o el tiempo indicado. La mayoría de los conductores debe quedarse con el vehículo.
+@pk-08 nav2 -
+e Who may park at a blue curb?|A person with a disabled placard or plate|A person dropping off mail|Any driver who stays in the car with the engine running|Blue spaces are reserved at all times, even if the rest of the street is empty.
+s ¿Quién puede estacionarse junto a una banqueta azul?|Una persona con placa o distintivo de discapacidad|Una persona que deja correo|Cualquier conductor que se quede en el auto con el motor encendido|Los espacios azules están reservados siempre, aunque el resto de la calle esté vacío.
+@pk-09 nav2 -
+e How close to a fire hydrant may you park when no curb markings say otherwise?|15 feet|5 feet|25 feet|Fire crews need room for hoses. The same 15 feet applies to a fire station driveway.
+s ¿A qué distancia de un hidrante puede estacionarse si no hay marcas que indiquen otra cosa?|15 pies|5 pies|25 pies|Los bomberos necesitan espacio para las mangueras. Los mismos 15 pies aplican a la entrada de una estación de bomberos.
+@pk-10 nav2 -
+e How far before a crosswalk, on the side where cars approach it, must you leave clear when you park, even if the curb is not painted?|20 feet|5 feet|50 feet|The clear space lets drivers and people on foot see each other. It is 15 feet where the curb is extended, and a city may mark a different distance.
+s Al estacionarse, ¿cuánto espacio debe dejar libre antes de un cruce peatonal, del lado por donde llegan los autos, aunque la banqueta no esté pintada?|20 pies|5 pies|50 pies|El espacio libre permite que conductores y peatones se vean. Son 15 pies donde la banqueta está extendida, y la ciudad puede marcar otra distancia.
+@pk-11 nav2 -
+e How close to the curb should you be when you park along a street?|Within 18 inches|Within 3 feet|Touching the curb|Farther out, your car narrows the lane for others.
+s ¿Qué tan cerca de la banqueta debe quedar al estacionarse en la calle?|A 18 pulgadas o menos|A 3 pies o menos|Tocando la banqueta|Si queda más lejos, su auto reduce el carril para los demás.
+@pk-12 nav2 -
+e You stop next to a parked car, with your hazard lights on, to run into a shop. This is:|Illegal double parking|Legal for five minutes|Legal if someone stays inside|Hazard lights do not turn a traffic lane into a parking space.
+s Se detiene junto a un auto estacionado, con las intermitentes encendidas, para entrar a una tienda. Esto es:|Estacionarse en doble fila, que es ilegal|Legal por cinco minutos|Legal si alguien se queda adentro|Las luces intermitentes no convierten un carril en estacionamiento.
+@pk-13 nav2 -
+e Which of these places is illegal to park, even for a moment?|The striped area next to a disabled space|A green curb|A metered space after the posted hours are over|People use the striped area to get a wheelchair in and out of a van.
+s ¿En cuál de estos lugares es ilegal estacionarse, aunque sea un momento?|El área rayada junto a un espacio para discapacitados|Una banqueta verde|Un espacio con parquímetro cuando ya terminó el horario indicado|El área rayada se usa para subir y bajar una silla de ruedas de una camioneta.
+@pk-14 nav2 -
+e Your car blocks part of the sidewalk in front of your own house. Is that allowed?|No, blocking any part of a sidewalk is illegal|Yes, because it is your house|Yes, if people can still step around it without trouble|People using wheelchairs or strollers would be forced into the street.
+s Su auto bloquea parte de la banqueta frente a su propia casa. ¿Está permitido?|No, bloquear cualquier parte de la banqueta es ilegal|Sí, porque es su casa|Sí, si la gente todavía puede rodearlo sin problema|Quienes usan silla de ruedas o carriola tendrían que bajar a la calle.
+@pk-15 nav2 -
+e What should you do every time you leave a parked car on a slope?|Set the parking brake and leave it in park or in gear|Leave it in neutral with the wheels straight|Leave the engine running|The brake and the transmission back each other up. Turn the wheels as well.
+s ¿Qué debe hacer siempre que deja el auto estacionado en una pendiente?|Poner el freno de mano y dejarlo en Park o con una marcha puesta|Dejarlo en neutral con las ruedas rectas|Dejar el motor encendido|El freno y la transmisión se respaldan entre sí. Gire también las ruedas.
+@pk-16 nav2 -
+e You are choosing a space to parallel park. How long should it be?|At least 3 feet longer than your car|Exactly as long as your car|Twice as long as your car, or a little more|You need a little room to swing in and to pull out again.
+s Está buscando un espacio para estacionarse en paralelo. ¿Qué tan largo debe ser?|Al menos 3 pies más largo que su auto|Exactamente del largo de su auto|El doble del largo de su auto, o un poco más|Necesita un poco de espacio para entrar y para volver a salir.
+@pk-17 nav2 -
+e Your car breaks down on a freeway and you get it off the pavement. If you leave it, how soon may it be towed?|After 4 hours|After 24 hours|After 3 days|A car left on a freeway for more than four hours may be removed.
+s Su auto se descompone en una autopista y logra sacarlo del pavimento. Si lo deja ahí, ¿a partir de cuándo pueden remolcarlo?|Después de 4 horas|Después de 24 horas|Después de 3 días|Un auto dejado en una autopista más de cuatro horas puede ser retirado.
+@pk-18 laws2 -
+e You have parked next to moving traffic. What should you do before you open your door?|Look for cars, bicycles and motorcycles|Turn on the interior light|Open it quickly so it takes less time|Opening a door into someone's path is dangerous. Wait until the way is clear.
+s Se estacionó junto al tráfico en movimiento. ¿Qué debe hacer antes de abrir la puerta?|Fijarse si vienen autos, bicicletas o motocicletas|Encender la luz interior|Abrirla rápido para tardar menos|Abrir la puerta en el camino de alguien es peligroso. Espere hasta que esté libre.
+@pk-19 nav2 -
+e Which way must your car face when you park on a two-way street?|The same direction as traffic on that side|Toward the closest corner|Either direction, as long as you are close to the curb|Parking on the wrong side makes you drive against traffic to get in and out.
+s ¿Hacia dónde debe quedar su auto al estacionarse en una calle de doble sentido?|En la misma dirección que el tráfico de ese lado|Hacia la esquina más cercana|En cualquier dirección, si queda cerca de la banqueta|Estacionarse del lado equivocado lo obliga a manejar contra el tráfico para entrar y salir.
+@pk-20 nav2 -
+e You need to stop in a tunnel to check your phone. When is that allowed?|Only where a sign permits it|When traffic is light|When you use your hazard lights|Tunnels and bridges have no spare room. Drive on until you can leave the road.
+s Necesita detenerse en un túnel para revisar el teléfono. ¿Cuándo se permite?|Solo donde una señal lo permita|Cuando hay poco tráfico|Cuando usa las luces intermitentes|En túneles y puentes no hay espacio de sobra. Siga hasta que pueda salir de la vía.

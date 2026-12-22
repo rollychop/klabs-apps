@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name" translatable="false">Permivia</string>
+
+    <!-- Must be a live page before the app goes on Play. -->
+    <string name="privacy_url" translatable="false">https://rollychop.github.io/klabs-apps/permivia/privacy/</string>
+    <string name="support_email" translatable="false">hello@klabs.in</string>
+
+    <string name="tab_practice">Practice</string>
+    <string name="tab_mock">Mock test</string>
+    <string name="tab_signs">Signs</string>
+
+    <string name="welcome_title">Get ready for the California permit test</string>
+    <string name="welcome_body">250 questions with the reason behind every answer. Works without internet.</string>
+    <string name="welcome_language">Study in</string>
+    <string name="welcome_switch">You can switch on any question without losing your place.</string>
+    <string name="welcome_unofficial_title">Not an official app</string>
+    <string name="welcome_unofficial">Permivia is not made by, approved by or connected to the California DMV or any government. The questions are our own practice questions, not the ones on the real test.</string>
+    <string name="welcome_start">Start studying</string>
+    <string name="english" translatable="false">English</string>
+    <string name="spanish" translatable="false">Español</string>
+
+    <string name="learned_of">of %1$d questions learned</string>
+    <string name="learned_label">%1$d of %2$d learned</string>
+    <string name="continue_set">Continue: question %1$d of %2$d</string>
+    <string name="practice_next">Practice: %1$s</string>
+    <string name="missed_title">Fix your misses</string>
+    <plurals name="missed_body">
+        <item quantity="one">%1$d question. It leaves this list after you get it right twice.</item>
+        <item quantity="other">%1$d questions. Each one leaves this list after you get it right twice.</item>
+    </plurals>
+    <string name="topics">Topics</string>
+
+    <string name="topic_signs">Road signs</string>
+    <string name="topic_lights">Lights and lane lines</string>
+    <string name="topic_right_of_way">Right-of-way</string>
+    <string name="topic_turns">Turns, lanes and passing</string>
+    <string name="topic_speed">Speed and conditions</string>
+    <string name="topic_parking">Parking and curbs</string>
+    <string name="topic_sharing">Sharing the road</string>
+    <string name="topic_alcohol">Alcohol and penalties</string>
+    <string name="topic_safety">Safety and permit rules</string>
+
+    <string name="mock_intro">Like the real thing: no hints until the end. You need 80 percent to pass, the same mark California uses.</string>
+    <string name="mock_short">Short test</string>
+    <string name="mock_long">Long test</string>
+    <string name="mock_rule">%1$d questions, %2$d right to pass</string>
+    <string name="mock_note">The DMV does not publish how many questions the test has. Many people report 36 for adults and 46 for under 18.</string>
+    <string name="mock_running">Test in progress</string>
+    <string name="mock_restart">Start over</string>
+    <string name="restart_title">Start a new test?</string>
+    <string name="restart_body">Your answers in this test will be lost.</string>
+    <string name="mock_recent">Your last tests</string>
+    <string name="passed">Passed</string>
+    <string name="not_passed">Not passed</string>
+
+    <string name="signs_intro">What each sign means. Shapes and colors tell you a lot before you can read the words.</string>
+    <string name="signs_all">All</string>
+    <string name="signs_rules">Rules</string>
+    <string name="signs_warnings">Warnings</string>
+    <string name="signs_work">Road work</string>
+    <string name="signs_guide">Guide</string>
+
+    <string name="close">Close</string>
+    <string name="question_of">%1$d of %2$d</string>
+    <string name="switch_language">Cambiar a español</string>
+    <string name="switch_short">ES</string>
+    <string name="right_answer">Right answer</string>
+    <string name="your_answer">Your answer</string>
+    <string name="correct">Correct</string>
+    <string name="incorrect">Not quite</string>
+    <string name="check_source">Check the source</string>
+    <string name="next">Next</string>
+    <string name="finish">See result</string>
+
+    <string name="result_passed">You passed</string>
+    <string name="result_not_passed">Not yet</string>
+    <string name="result_set">Set finished</string>
+    <string name="result_out_of">out of %1$d</string>
+    <string name="result_needed">You needed %1$d to pass.</string>
+    <string name="result_misses">The ones you missed are waiting under Fix your misses.</string>
+    <string name="result_perfect">Every answer was right.</string>
+    <string name="by_topic">By topic</string>
+    <string name="review_answers">Review answers</string>
+    <string name="done">Done</string>
+    <string name="review_only_missed">Missed</string>
+    <string name="report_mistake">Report a mistake</string>
+    <string name="cannot_open">No app on this phone can open this: %1$s</string>
+    <string name="report_label">Report a mistake in question %1$d</string>
+    <string name="nothing_missed_title">Nothing missed</string>
+    <string name="nothing_missed_body">You got every question in this set right.</string>
+
+    <string name="settings_study">Study</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_sources">Sources and disclaimer</string>
+    <string name="settings_erase">Erase my progress</string>
+    <string name="erase_title">Erase your progress?</string>
+    <string name="erase_body">Learned questions, misses, open sets and test results will be deleted. This can\'t be undone.</string>
+    <string name="erase_confirm">Erase</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="sources_unofficial">Permivia is an independent study app. It is not made by, approved by or connected to the California DMV or any government.</string>
+    <string name="sources_questions">The questions are written by us from public rules. They are not copied from the DMV handbook or its tests, and the real test will use different ones. Rules can change, so check the official handbook before your test. This app is not legal advice.</string>
+    <string name="sources_checked">Rules last checked on December 22, 2026.</string>
+    <string name="sources_official">Official pages</string>
+    <string name="source_handbook">California Driver\'s Handbook</string>
+    <string name="source_permit">Permit rules and pass mark</string>
+    <string name="source_law">California Vehicle Code</string>
+    <string name="source_signs">Federal road sign manual</string>
+    <string name="source_retry">Failed tests and trying again</string>
+
+    <string name="sign_text">%1$s. It reads: %2$s</string>
+    <string name="sign_picture">%1$s with a drawing</string>
+    <string name="sign_ban">%1$s with a drawing crossed out by a red circle and line</string>
+    <string name="plate_octagon">Eight-sided red sign</string>
+    <string name="plate_triangle">Red and white triangle pointing down</string>
+    <string name="plate_diamond_yellow">Yellow diamond sign</string>
+    <string name="plate_diamond_lime">Yellow-green diamond sign</string>
+    <string name="plate_diamond_orange">Orange diamond sign</string>
+    <string name="plate_house">Five-sided yellow-green sign</string>
+    <string name="plate_white">White sign</string>
+    <string name="plate_red">Red sign</string>
+    <string name="plate_black">Black and white sign</string>
+    <string name="plate_orange">Orange sign</string>
+    <string name="plate_green">Green sign</string>
+    <string name="plate_blue">Blue sign</string>
+    <string name="plate_disc">Round yellow sign</string>
+    <string name="plate_pennant">Yellow pennant pointing right</string>
+    <string name="plate_crossbuck">Two crossed white boards</string>
+    <string name="plate_slow">Orange triangle with a red edge</string>
+</resources>
