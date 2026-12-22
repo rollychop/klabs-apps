@@ -53,6 +53,27 @@ object PayEngine {
         return (0L..6L).map { d -> byDate[weekStart.plusDays(d)].orEmpty().sumOf { it.minutes } }
     }
 
+    /**
+     * Regular and overtime minutes for each of the seven days, for drawing the time card.
+     * Weekly overtime lands on the hours worked last. The seven days add up to the week's totals.
+     */
+    fun dayTallies(weekStart: LocalDate, shifts: List<WorkShift>, terms: JobTerms): List<DayTally> {
+        val byDate = slices(shifts, terms.rule).filter { weekStartFor(it.date, terms) == weekStart }.groupBy { it.date }
+        val limit = terms.rule.weekly?.afterMinutes ?: Int.MAX_VALUE
+        var notDaily = 0
+        return (0L..6L).map { offset ->
+            var overtime = 0
+            var total = 0
+            for (slice in byDate[weekStart.plusDays(offset)].orEmpty()) {
+                val plain = slice.minutes - slice.dailyOvertime
+                overtime += slice.dailyOvertime + pastLimit(notDaily, notDaily + plain, limit)
+                notDaily += plain
+                total += slice.minutes
+            }
+            DayTally(weekStart.plusDays(offset), total - overtime, overtime)
+        }
+    }
+
     /** Newest period first. Periods without work or premium are left out. */
     fun periods(shifts: List<WorkShift>, terms: JobTerms): List<PeriodSummary> {
         val byPeriod = slices(shifts, terms.rule).groupBy { periodFor(it.date, terms) }

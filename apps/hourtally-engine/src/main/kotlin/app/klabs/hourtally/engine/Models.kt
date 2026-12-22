@@ -82,3 +82,7 @@ data class PeriodSummary(
 ) {
     val gross: BigDecimal get() = straightPay + premiumPay
 }
+
+data class DayTally(val date: LocalDate, val regularMinutes: Int, val overtimeMinutes: Int) {
+    val totalMinutes: Int get() = regularMinutes + overtimeMinutes
+}

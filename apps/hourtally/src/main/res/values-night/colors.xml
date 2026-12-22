@@ -1,4 +1,4 @@
 <resources>
-    <!-- Keep it equal to the brand's dark `bg`. -->
-    <color name="window_bg">#0D1513</color>
+    <!-- Keep it equal to HourTallyBrand's dark background. -->
+    <color name="window_bg">#0E1433</color>
 </resources>

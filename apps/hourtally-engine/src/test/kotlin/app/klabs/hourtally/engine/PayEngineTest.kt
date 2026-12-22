@@ -135,4 +135,20 @@ class PayEngineTest {
         val out = CsvExport.write(listOf(CsvRow("Dock, \"A\"", shift("2026-06-08T22:00", "2026-06-09T06:30", 30), "=1+1")))
         assertEquals("\"Dock, \"\"A\"\"\",2026-06-08,22:00,06:30,30,8.00,20,0,160.00,'=1+1", out.lines()[1].trimEnd())
     }
+
+    @Test fun dayTalliesPutWeeklyOvertimeLast() {
+        val d = PayEngine.dayTallies(sunday, fifty, weeklyOnly)
+        assertEquals(listOf(0, 0, 0, 0, 600, 0, 0), d.map { it.overtimeMinutes })
+        assertEquals(listOf(600, 600, 600, 600, 0, 0, 0), d.map { it.regularMinutes })
+    }
+
+    @Test fun dayTalliesMatchTheWeek() {
+        for (terms in listOf(weeklyOnly, daily8, daily812)) {
+            val s = days(13, 9, 8, 8, 11, 8)
+            val w = PayEngine.week(sunday, s, terms)
+            val d = PayEngine.dayTallies(sunday, s, terms)
+            assertEquals(w.overtimeMinutes, d.sumOf { it.overtimeMinutes })
+            assertEquals(w.totalMinutes, d.sumOf { it.totalMinutes })
+        }
+    }
 }
