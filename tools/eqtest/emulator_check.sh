@@ -28,9 +28,11 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 for mode in PHONE_EQ PHONE_DP PER_APP; do
   adb shell am force-stop $PKG
   adb shell run-as $PKG rm -f files/log.txt
-  adb shell am start -W -n $PKG/.MainActivity --es mode $mode --ez tone true
+  adb shell am start -W -n $PKG/app.klabs.eqtest.MainActivity --es mode $mode --ez tone true
   sleep 10
   snap "$mode-started"
+  # A run where the app never came up must fail, not pass with empty results.
+  adb shell run-as $PKG grep -q "service started" files/log.txt || { echo "FAILED: $mode did not start"; exit 1; }
   adb shell input keyevent HOME
   sleep 5
   snap "$mode-home"
