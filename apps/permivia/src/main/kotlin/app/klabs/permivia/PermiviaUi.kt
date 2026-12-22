@@ -188,11 +188,13 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
 private val Session.isFullSet get() = items.size >= Picker.SET_SIZE
 
 /** Runs [action] only while this page is fully in place, so a second quick tap can't act on a page that is leaving or arriving. */
-private fun NavBackStackEntry.ifSettled(action: () -> Unit) {
-    if (lifecycle.currentState == Lifecycle.State.RESUMED) action()
+private fun NavBackStackEntry.ifSettled(action: () -> Unit): Boolean {
+    val settled = lifecycle.currentState == Lifecycle.State.RESUMED
+    if (settled) action()
+    return settled
 }
 
-private fun NavBackStackEntry.once(action: () -> Unit): () -> Unit = { ifSettled(action) }
+private fun NavBackStackEntry.once(action: () -> Unit): () -> Unit = { ifSettled(action); Unit }
 
 /** A page restored after an update may find its set gone; it then goes back to the start. */
 @Composable

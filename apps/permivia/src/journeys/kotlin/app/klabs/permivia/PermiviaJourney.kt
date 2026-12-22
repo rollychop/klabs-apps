@@ -2,6 +2,7 @@ package app.klabs.permivia
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
@@ -52,7 +53,11 @@ class PermiviaJourney {
         step("Open the first topic") { tap("Practice: Road signs"); see("1 of 10") }
         step("Choose the right answer") { choose(right = true); see("Correct") }
         step("Go to the next question") { tap("Next"); see("2 of 10") }
-        step("Choose a wrong answer") { choose(right = false); see("Not quite") }
+        step("Choose a wrong answer") {
+            choose(right = false)
+            compose.onNodeWithText("Right answer").assertIsDisplayed()
+            see("Not quite")
+        }
         step("Finish the set") {
             tap("Next")
             repeat(7) { choose(right = true); tap("Next") }

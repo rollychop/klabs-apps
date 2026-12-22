@@ -48,6 +48,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -58,6 +59,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -98,7 +101,8 @@ fun QuestionScreen(
     session: Session,
     onClose: () -> Unit,
     onLanguage: (Language) -> Unit,
-    onChoose: (questionId: String, answer: Int) -> Unit,
+    /** Returns false if the tap came too early to count. */
+    onChoose: (questionId: String, answer: Int) -> Boolean,
     onNext: () -> Unit,
     onSource: (String) -> Unit,
     onReport: (String) -> Unit,
@@ -137,9 +141,8 @@ fun QuestionScreen(
                 val item = session.items[i]
                 val question = bank[item.questionId] ?: return@AnimatedContent
                 QuestionBody(question, item, session.mode != Mode.MOCK && item.chosen != null, onSource, onReport) { answer ->
-                    if (i != index) return@QuestionBody
+                    if (i != index || !onChoose(question.id, answer)) return@QuestionBody
                     if (session.mode == Mode.MOCK) haptics.tick() else if (answer == 0) haptics.confirm() else haptics.reject()
-                    onChoose(question.id, answer)
                 }
             }
             KlButton(
@@ -170,9 +173,13 @@ private fun LanguageSwitch(onClick: () -> Unit) {
 private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSource: (String) -> Unit, onReport: (String) -> Unit, onChoose: (Int) -> Unit) {
     val words = question.wording(LocalLanguage.current)
     val scroll = rememberScrollState()
+    var answersTop by remember { mutableIntStateOf(0) }
+    var rightAnswerTop by remember { mutableIntStateOf(Int.MAX_VALUE) }
     LaunchedEffect(revealed) {
-        // The explanation unfolds below the answers, so keep its end in view while it grows.
-        if (revealed) withTimeoutOrNull(1_200) { snapshotFlow { scroll.maxValue }.collectLatest { scroll.animateScrollTo(it) } }
+        // The explanation unfolds below the answers. Follow it down, but never so far that the right answer leaves the screen.
+        if (revealed) withTimeoutOrNull(1_200) {
+            snapshotFlow { minOf(scroll.maxValue, rightAnswerTop) }.collectLatest { scroll.animateScrollTo(it) }
+        }
     }
     Column(
         Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = KlSpace.margin).padding(top = KlSpace.s, bottom = KlSpace.l),
@@ -182,12 +189,16 @@ private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSo
             RoadSignImage(sign, signLook(sign), Modifier.size(156.dp).align(Alignment.CenterHorizontally).padding(vertical = KlSpace.s))
         }
         Text(spoken(words.prompt), Modifier.padding(bottom = KlSpace.xs), style = Kl.type.title, color = Kl.colors.ink)
-        Column(Modifier.selectableGroup(), Arrangement.spacedBy(KlSpace.s)) {
+        Column(
+            Modifier.onPlaced { answersTop = it.positionInParent().y.toInt() }.selectableGroup(),
+            Arrangement.spacedBy(KlSpace.s),
+        ) {
             item.order.forEachIndexed { place, answer ->
                 AnswerOption(
                     "ABC"[place], words.answers[answer], chosen = item.chosen == answer,
                     verdict = if (!revealed) null else if (answer == 0) true else if (item.chosen == answer) false else null,
                     enabled = !revealed,
+                    modifier = if (answer != 0) Modifier else Modifier.onPlaced { rightAnswerTop = answersTop + it.positionInParent().y.toInt() },
                 ) { onChoose(answer) }
             }
         }
@@ -220,7 +231,7 @@ private fun QuestionLinks(question: Question, onSource: (String) -> Unit, onRepo
 
 /** [verdict] is true for the right answer, false for a wrong choice, null while nothing is told. */
 @Composable
-private fun AnswerOption(letter: Char, text: String, chosen: Boolean, verdict: Boolean?, enabled: Boolean, onClick: () -> Unit) {
+private fun AnswerOption(letter: Char, text: String, chosen: Boolean, verdict: Boolean?, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val c = Kl.colors
     val source = remember { MutableInteractionSource() }
     val shape = RoundedCornerShape(Kl.shapes.control)
@@ -237,7 +248,7 @@ private fun AnswerOption(letter: Char, text: String, chosen: Boolean, verdict: B
         null -> null
     }
     Row(
-        Modifier.pressScale(source, 0.985f).fillMaxWidth().heightIn(min = 60.dp).clip(shape).background(c.surface).border(2.dp, edge, shape)
+        modifier.pressScale(source, 0.985f).fillMaxWidth().heightIn(min = 60.dp).clip(shape).background(c.surface).border(2.dp, edge, shape)
             .selectable(chosen, source, ripple(), enabled, Role.RadioButton, onClick)
             .then(if (note != null) Modifier.semantics { stateDescription = note } else Modifier)
             .padding(KlSpace.m),

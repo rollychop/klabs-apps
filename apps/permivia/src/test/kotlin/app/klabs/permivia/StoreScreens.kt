@@ -59,7 +59,8 @@ class StoreScreens {
             compose.waitForIdle()
         }
         ActivityScenario.launch(MainActivity::class.java).use {
-            compose.waitForIdle()
+            // What was saved is read in the background before the first page shows.
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText(continueSet)).fetchSemanticsNodes().isNotEmpty() }
             shot("practice")
             tap(signsTab)
             shot("signs")
