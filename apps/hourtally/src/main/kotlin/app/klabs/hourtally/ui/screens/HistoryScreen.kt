@@ -5,16 +5,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import app.klabs.core.ads.KlabsNativeCard
 import app.klabs.core.ads.LocalKlabsAds
 import app.klabs.core.designsystem.ButtonKind
@@ -34,6 +40,7 @@ import app.klabs.hourtally.data.Job
 import app.klabs.hourtally.data.Shift
 import app.klabs.hourtally.engine.PayEngine
 import app.klabs.hourtally.engine.PeriodSummary
+import app.klabs.hourtally.export.endDate
 import app.klabs.hourtally.export.startDate
 import app.klabs.hourtally.ui.HourState
 import app.klabs.hourtally.ui.HourViewModel
@@ -50,12 +57,14 @@ import java.time.LocalDate
 
 /** Pay periods, newest first. */
 @Composable
-fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDate) -> Unit, onAddShift: () -> Unit, onExport: () -> Unit) {
-    val job = state.job ?: return
+fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDate) -> Unit, onAddShift: (Long) -> Unit, onExport: (Long) -> Unit) {
+    // The running job stays on the clock, but another job's history can still be read here.
+    var viewed by rememberSaveable { mutableLongStateOf(0) }
+    val job = state.jobs.firstOrNull { state.open != null && it.id == viewed } ?: state.job ?: return
     val periods = remember(state.shifts, job) { PayEngine.periods(state.workOf(job.id), job.terms()) }
     val today = LocalDate.now()
     val title = if (state.jobs.size > 1) stringResource(R.string.history_of, job.name) else stringResource(R.string.history)
-    KlPageFrame(title, actions = { JobSwitch(state, job, vm::selectJob) }) {
+    KlPageFrame(title, actions = { JobSwitch(state, job) { if (state.open == null) vm.selectJob(it) else viewed = it } }) {
         val adsState by LocalKlabsAds.current.state.collectAsState()
         val canShowAds = adsState.canShowAds
         LazyColumn(
@@ -64,7 +73,7 @@ fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDat
             verticalArrangement = Arrangement.spacedBy(KlSpace.m),
         ) {
             if (periods.isEmpty()) {
-                item { EmptyState(stringResource(R.string.history_empty), stringResource(R.string.history_empty_text), stringResource(R.string.add_past_shift), onAddShift) }
+                item { EmptyState(stringResource(R.string.history_empty), stringResource(R.string.history_empty_text), stringResource(R.string.add_past_shift), { onAddShift(job.id) }) }
             } else {
                 periods.forEachIndexed { i, p ->
                     item(key = p.period.start.toEpochDay()) {
@@ -72,7 +81,7 @@ fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDat
                     }
                     if (i == AD_AFTER && canShowAds) item(key = "ad") { KlabsNativeCard(Ads.HistoryNative) }
                 }
-                item { KlButton(stringResource(R.string.export_hours), onExport, Modifier.fillMaxWidth(), ButtonKind.SECONDARY) }
+                item { KlButton(stringResource(R.string.export_hours), { onExport(job.id) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY) }
             }
         }
     }
@@ -128,10 +137,12 @@ fun PeriodScreen(state: HourState, jobId: Long, start: LocalDate, onBack: () -> 
                 Line(stringResource(R.string.straight_pay_all), money(summary.straightPay))
                 Line(stringResource(R.string.overtime_premium), money(summary.premiumPay), overtime = summary.premiumPay.signum() > 0)
                 Line(stringResource(R.string.gross_estimate), money(summary.gross), strong = true)
+                if (summary.unratedMinutes > 0) Note(stringResource(R.string.unrated_hours, clockHours(summary.unratedMinutes)))
             }
             Line(stringResource(R.string.payday_label), fullDate(period.payday))
             Note(stringResource(R.string.period_note))
         }
+        KlButton(stringResource(R.string.export_period), { onExport(period.start, period.end) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
         for (w in weeks) {
             PunchCard {
                 Text(range(w.start, w.end), style = Kl.type.titleS, color = Kl.colors.ink)
@@ -140,8 +151,10 @@ fun PeriodScreen(state: HourState, jobId: Long, start: LocalDate, onBack: () -> 
             }
         }
         SectionTitle(stringResource(R.string.shifts), Modifier.padding(top = KlSpace.s))
+        if (shifts.any { startDate(it) != endDate(it) }) Note(stringResource(R.string.midnight_note))
         Column { for (s in shifts) ShiftRow(s) { onShift(s.id) } }
-        KlButton(stringResource(R.string.export_period), { onExport(period.start, period.end) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
+        // Keeps the last shift well clear of the banner below.
+        Spacer(Modifier.height(48.dp))
     }
 }
 

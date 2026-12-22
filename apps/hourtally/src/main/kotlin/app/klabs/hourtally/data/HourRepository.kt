@@ -1,8 +1,23 @@
 package app.klabs.hourtally.data
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.ZoneId
+
+/** What happened to the running clock. It only stops for [Saved] and [TooShort]. */
+sealed interface ClockOut {
+    data class Saved(val shift: Shift) : ClockOut
+    data object TooShort : ClockOut
+    /** The phone's clock is earlier than the start time. */
+    data object ClockBehind : ClockOut
+    data object Overlaps : ClockOut
+    data object NotRunning : ClockOut
+}
+
+enum class StartChange { DONE, IN_FUTURE, OVERLAPS, BREAK_TOO_LONG }
 
 class HourRepository(
     private val dao: HourDao,
@@ -15,6 +30,10 @@ class HourRepository(
     val openShift: Flow<OpenShift?> = dao.openShift()
     val prefs: Flow<AppPrefs> = prefsStore.prefs
 
+    /** Goes up when a restore or delete replaces all records, so half-typed fields start again. */
+    val replaced = MutableStateFlow(0)
+    private val setup = Mutex()
+
     suspend fun updatePrefs(change: (AppPrefs) -> AppPrefs) = prefsStore.update(change)
 
     suspend fun openNow(): OpenShift? = dao.openShiftNow()
@@ -23,8 +42,17 @@ class HourRepository(
     suspend fun job(id: Long) = dao.job(id)
     suspend fun shift(id: Long) = dao.shift(id)
 
-    suspend fun saveJob(job: Job): Long {
+    /** The first job. A second tap on the button changes nothing. */
+    suspend fun finishSetup(job: Job) = setup.withLock {
+        if (prefsNow().onboarded) return@withLock
+        val id = saveJob(job)
+        prefsStore.update { it.copy(onboarded = true, currentJobId = id) }
+    }
+
+    /** [fillRates] also gives the job's rate to its shifts that have none. */
+    suspend fun saveJob(job: Job, fillRates: Boolean = false): Long {
         val id = if (job.id == 0L) dao.insertJob(job) else job.id.also { dao.updateJob(job) }
+        if (fillRates) dao.fillMissingRates(id, job.rateMilli)
         prefsStore.update { if (it.currentJobId == 0L) it.copy(currentJobId = id) else it }
         return id
     }
@@ -48,26 +76,36 @@ class HourRepository(
         )
     }
 
-    suspend fun setOpenStart(startMillis: Long) {
-        dao.openShiftNow()?.let { dao.setOpenShift(it.copy(startMillis = floorMinute(startMillis))) }
+    suspend fun setOpenStart(startMillis: Long): StartChange {
+        val open = dao.openShiftNow() ?: return StartChange.DONE
+        val start = floorMinute(startMillis)
+        val t = now()
+        val breakMillis = open.breakMillisAt(t)
+        return when {
+            start > t -> StartChange.IN_FUTURE
+            dao.countOverlapping(open.jobId, start, t) > 0 -> StartChange.OVERLAPS
+            breakMillis > 0 && breakMillis >= t - start -> StartChange.BREAK_TOO_LONG
+            else -> StartChange.DONE.also { dao.setOpenShift(open.copy(startMillis = start)) }
+        }
     }
 
     suspend fun setOpenDifferential(on: Boolean) {
         dao.openShiftNow()?.let { dao.setOpenShift(it.copy(withDifferential = on)) }
     }
 
-    /** Returns the saved shift, or null when nothing was running or less than a minute was worked. */
-    suspend fun clockOut(): Shift? {
-        val open = dao.openShiftNow() ?: return null
-        val job = dao.job(open.jobId) ?: return null
+    suspend fun clockOut(): ClockOut {
+        val open = dao.openShiftNow() ?: return ClockOut.NotRunning
+        val job = dao.job(open.jobId) ?: return ClockOut.NotRunning
         val t = now()
+        if (t < open.startMillis) return ClockOut.ClockBehind
         if (t - open.startMillis < MINUTE) {
             dao.clearOpenShift()
-            return null
+            return ClockOut.TooShort
         }
         // Saved to the minute, like a punch clock prints it.
         val start = floorMinute(open.startMillis)
         val end = floorMinute(t)
+        if (dao.countOverlapping(job.id, start, end) > 0) return ClockOut.Overlaps
         val elapsed = ((end - start) / MINUTE).toInt()
         val shift = Shift(
             jobId = job.id,
@@ -78,8 +116,8 @@ class HourRepository(
             rateMilli = job.rateMilli,
             differentialMilli = if (open.withDifferential) job.differentialMilli else 0,
         )
-        val id = dao.finish(shift) ?: return null
-        return shift.copy(id = id)
+        val id = dao.finish(shift) ?: return ClockOut.NotRunning
+        return ClockOut.Saved(shift.copy(id = id))
     }
 
     suspend fun discardOpenShift() {
@@ -90,6 +128,13 @@ class HourRepository(
         if (shift.id == 0L) dao.insertShift(shift) else shift.id.also { dao.updateShift(shift) }
 
     suspend fun deleteShift(id: Long) = dao.deleteShift(id)
+
+    /** Puts a deleted shift back, unless another one has taken its place. */
+    suspend fun undoDelete(shift: Shift): Boolean {
+        if (dao.countOverlapping(shift.jobId, shift.startMillis, shift.endMillis) > 0) return false
+        dao.insertShift(shift.copy(id = 0))
+        return true
+    }
 
     suspend fun backup(): Backup =
         Backup(jobs = dao.allJobs(), shifts = dao.allShifts(), open = dao.openShiftNow(), prefs = prefs.first())
@@ -103,11 +148,13 @@ class HourRepository(
                 currentJobId = backup.prefs.currentJobId.takeIf { it in ids } ?: ids.firstOrNull() ?: 0,
             )
         }
+        replaced.value++
     }
 
     suspend fun deleteEverything() {
         dao.replaceAll(emptyList(), emptyList(), null)
         prefsStore.update { AppPrefs() }
+        replaced.value++
     }
 
     companion object {

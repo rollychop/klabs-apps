@@ -1,8 +1,6 @@
 package app.klabs.hourtally.ui.screens
 
-import android.Manifest
 import android.content.ActivityNotFoundException
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.ColumnScope
@@ -13,14 +11,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.klabs.core.appshell.Group
 import app.klabs.core.designsystem.KlRow
 import app.klabs.core.designsystem.KlSpace
 import app.klabs.core.designsystem.KlSwitchRow
 import app.klabs.hourtally.R
-import app.klabs.hourtally.reminder.Reminder
 import app.klabs.hourtally.ui.HourState
 import app.klabs.hourtally.ui.HourViewModel
 import app.klabs.hourtally.ui.Message
@@ -34,11 +30,10 @@ import java.time.LocalDate
 @Composable
 fun ColumnScope.HourSettings(state: HourState, vm: HourViewModel, onJob: (Long) -> Unit, onExport: () -> Unit, onSources: () -> Unit) {
     var asking by rememberSaveable { mutableStateOf<String?>(null) }
-    val context = LocalContext.current
     val hours = state.prefs.reminderHours
-    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) vm.setReminder(DEFAULT_REMINDER) else vm.say(Message(R.string.msg_notifications_off))
-    }
+    val setReminder = rememberReminderSwitch(vm)
+    // A restored backup or a withdrawn permission can leave the reminder on where Android won't show it.
+    val reminding = hours > 0 && rememberNotificationsAllowed()
     val saveBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { it?.let(vm::saveBackup) }
     val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(vm::restore) }
     fun tryTo(launch: () -> Unit) = try {
@@ -52,15 +47,8 @@ fun ColumnScope.HourSettings(state: HourState, vm: HourViewModel, onJob: (Long) 
         KlRow(stringResource(R.string.add_job), { onJob(0) })
     }
     Group(stringResource(R.string.reminder)) {
-        KlSwitchRow(stringResource(R.string.reminder_switch), hours > 0, { on ->
-            when {
-                !on -> vm.setReminder(0)
-                Reminder.allowed(context) -> vm.setReminder(DEFAULT_REMINDER)
-                Build.VERSION.SDK_INT >= 33 -> askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-                else -> vm.say(Message(R.string.msg_notifications_off))
-            }
-        }, detail = stringResource(R.string.reminder_detail))
-        if (hours > 0) StepperRow(
+        KlSwitchRow(stringResource(R.string.reminder_switch), reminding, setReminder, detail = stringResource(R.string.reminder_detail))
+        if (reminding) StepperRow(
             stringResource(R.string.reminder_after), stringResource(R.string.hours_count, hours),
             { vm.setReminder(hours - 1) }.takeIf { hours > 1 }, { vm.setReminder(hours + 1) }.takeIf { hours < 24 },
             Modifier.padding(horizontal = KlSpace.xl),
@@ -88,5 +76,3 @@ fun ColumnScope.HourSettings(state: HourState, vm: HourViewModel, onJob: (Long) 
         )
     }
 }
-
-private const val DEFAULT_REMINDER = 10

@@ -19,6 +19,9 @@ How `apps/hourtally-engine` turns shifts into hours, pay and the overtime deduct
 - The regular rate is the week's straight pay divided by its hours. The overtime extra is based on that rate.
 - Overtime belongs to the pay period in which its workweek ends.
 
+- Hours without a pay rate are left out of pay and of the regular rate, and the app says how many there are.
+- A time sheet for any dates uses these same rules, so it always matches the app's own pay period.
+
 ## Deduction
 - Only the "half" of federal time and a half counts: half the regular rate for the hours past 40 in a week, and never more than the extra that was really paid.
 - Daily overtime in a week of 40 hours or less doesn't count.

@@ -13,10 +13,12 @@ import app.klabs.hourtally.R
 import app.klabs.hourtally.data.AppPrefs
 import app.klabs.hourtally.data.BackupCodec
 import app.klabs.hourtally.data.BadBackupException
+import app.klabs.hourtally.data.ClockOut
 import app.klabs.hourtally.data.DeductionPrefs
 import app.klabs.hourtally.data.Job
 import app.klabs.hourtally.data.OpenShift
 import app.klabs.hourtally.data.Shift
+import app.klabs.hourtally.data.StartChange
 import app.klabs.hourtally.data.milli
 import app.klabs.hourtally.engine.PayEngine
 import app.klabs.hourtally.engine.WorkShift
@@ -47,6 +49,8 @@ data class HourState(
     val shifts: List<Shift>,
     val open: OpenShift?,
     val prefs: AppPrefs,
+    /** Changes when a restore or delete replaced everything. */
+    val replaced: Int = 0,
 ) {
     /** The job on the home screen. A running clock always wins, so it can't be hidden. */
     val job: Job? = jobs.firstOrNull { it.id == open?.jobId }
@@ -79,7 +83,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = app.repository
 
     val state: StateFlow<HourState?> =
-        combine(repository.jobs, repository.shifts, repository.openShift, repository.prefs, ::HourState)
+        combine(repository.jobs, repository.shifts, repository.openShift, repository.prefs, repository.replaced, ::HourState)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Every second while the clock runs, else twice a minute so "today" stays right. */
@@ -105,21 +109,32 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun clockOut() = launch {
-        val saved = repository.clockOut()
-        if (saved != null) app.ads.recordAction()
-        app.reminder.cancel()
-        say(
-            if (saved == null) Message(R.string.msg_too_short)
-            else Message(R.string.msg_shift_saved, clockHours(PayEngine.workedMinutes(saved.work())), editShift = saved.id),
-        )
+        when (val result = repository.clockOut()) {
+            is ClockOut.Saved -> {
+                app.ads.recordAction()
+                app.reminder.cancel()
+                say(Message(R.string.msg_shift_saved, clockHours(PayEngine.workedMinutes(result.shift.work())), editShift = result.shift.id))
+            }
+            ClockOut.TooShort -> {
+                app.reminder.cancel()
+                say(Message(R.string.msg_too_short))
+            }
+            ClockOut.ClockBehind -> say(Message(R.string.msg_clock_behind))
+            ClockOut.Overlaps -> say(Message(R.string.msg_clock_overlap))
+            ClockOut.NotRunning -> Unit
+        }
     }
 
     fun toggleBreak() = launch { repository.toggleBreak() }
     fun setOpenDifferential(on: Boolean) = launch { repository.setOpenDifferential(on) }
 
     fun setOpenStart(millis: Long) = launch {
-        repository.setOpenStart(millis)
-        refreshReminder()
+        when (repository.setOpenStart(millis)) {
+            StartChange.DONE -> refreshReminder()
+            StartChange.IN_FUTURE -> say(Message(R.string.msg_start_future))
+            StartChange.OVERLAPS -> say(Message(R.string.msg_start_overlap))
+            StartChange.BREAK_TOO_LONG -> say(Message(R.string.msg_start_break))
+        }
     }
 
     fun discardOpen() = launch {
@@ -141,10 +156,12 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         say(Message(R.string.msg_shift_deleted, undo = shift))
     }
 
-    fun undoDelete(shift: Shift) = launch { repository.saveShift(shift.copy(id = 0)) }
+    fun undoDelete(shift: Shift) = launch {
+        if (!repository.undoDelete(shift)) say(Message(R.string.problem_overlap))
+    }
 
-    fun saveJob(job: Job, select: Boolean = false, then: () -> Unit) = launch {
-        val id = repository.saveJob(job)
+    fun saveJob(job: Job, select: Boolean = false, fillRates: Boolean = false, then: () -> Unit) = launch {
+        val id = repository.saveJob(job, fillRates)
         if (select) repository.updatePrefs { it.copy(currentJobId = id) }
         then()
     }
@@ -155,10 +172,9 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         then()
     }
 
-    fun finishOnboarding(job: Job) = launch {
-        val id = repository.saveJob(job)
-        repository.updatePrefs { it.copy(onboarded = true, currentJobId = id) }
-    }
+    fun finishOnboarding(job: Job) = launch { repository.finishSetup(job) }
+
+    fun setWorkerName(name: String) = launch { repository.updatePrefs { it.copy(workerName = name) } }
 
     fun finishW2(then: () -> Unit) {
         app.ads.recordAction()
@@ -170,9 +186,11 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setReminder(hours: Int) = launch {
-        repository.updatePrefs { it.copy(reminderHours = hours) }
+        repository.updatePrefs { it.copy(reminderHours = hours, reminderAsked = true) }
         refreshReminder(hours)
     }
+
+    fun declineReminder() = launch { repository.updatePrefs { it.copy(reminderAsked = true) } }
 
     fun deleteEverything() = launch {
         repository.deleteEverything()
@@ -238,7 +256,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun render(sheet: Timesheet, kind: ExportKind, out: java.io.OutputStream) = when (kind) {
-        ExportKind.CSV -> out.write(sheet.csv().toByteArray())
+        ExportKind.CSV -> out.write((BYTE_ORDER_MARK + sheet.csv()).toByteArray())
         ExportKind.PDF -> TimesheetPdf(app, TimeText(android.text.format.DateFormat.is24HourFormat(app))).write(sheet, out)
     }
 
@@ -255,6 +273,8 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
 
     companion object {
         val Factory = viewModelFactory { initializer { HourViewModel(this[APPLICATION_KEY]!!) } }
+        /** Older Excel versions read accents wrong without it. */
+        private const val BYTE_ORDER_MARK = "\uFEFF"
         private const val MAX_BACKUP = 20 * 1024 * 1024
     }
 }

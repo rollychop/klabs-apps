@@ -133,7 +133,29 @@ class PayEngineTest {
 
     @Test fun csv() {
         val out = CsvExport.write(listOf(CsvRow("Dock, \"A\"", shift("2026-06-08T22:00", "2026-06-09T06:30", 30), "=1+1")))
-        assertEquals("\"Dock, \"\"A\"\"\",2026-06-08,22:00,06:30,30,8.00,20,0,160.00,'=1+1", out.lines()[1].trimEnd())
+        assertEquals("\"Dock, \"\"A\"\"\",2026-06-08,22:00,2026-06-09,06:30,30,8.00,20,0,160.00,'=1+1", out.lines()[1].trimEnd())
+    }
+
+    @Test fun hoursWithoutARateStayOutOfPay() {
+        val s = days(10, 10, 10, 10, 10).mapIndexed { i, w -> if (i < 2) w.copy(baseRate = BigDecimal.ZERO) else w }
+        val w = PayEngine.weeks(s, weeklyOnly).single()
+        assertEquals(1200, w.unratedMinutes)
+        assertEquals(BigDecimal("600.00"), w.straightPay)
+        assertEquals(BigDecimal("100.00"), w.premiumPay)
+        assertEquals(1200, PayEngine.periods(s, weeklyOnly).sumOf { it.unratedMinutes })
+    }
+
+    @Test fun anyDatesMatchThePayPeriod() {
+        val terms = JobTerms(payPeriod = PayPeriodType.SEMI_MONTHLY)
+        val s = (0L until 40).map { d ->
+            val start = LocalDate.of(2026, 11, 1).plusDays(d).atTime(22, 0)
+            shift(start.toString(), start.plusHours(9).toString(), 30, "20.125")
+        }
+        for (p in PayEngine.periods(s, terms)) {
+            val b = PayEngine.between(p.period.start, p.period.end, s, terms)
+            assertEquals(p.copy(period = b.period), b)
+            assertEquals(p.totalMinutes, s.sumOf { PayEngine.minutesBetween(it, p.period.start, p.period.end) })
+        }
     }
 
     @Test fun dayTalliesPutWeeklyOvertimeLast() {

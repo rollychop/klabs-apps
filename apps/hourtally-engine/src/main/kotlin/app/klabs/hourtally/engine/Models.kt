@@ -63,6 +63,8 @@ data class WeekSummary(
     val qualifiedPremium: BigDecimal,
     /** Minutes left before weekly overtime starts, or null when the job has no weekly tier. */
     val minutesToWeeklyOvertime: Int?,
+    /** Hours logged without a pay rate. They are left out of all pay figures. */
+    val unratedMinutes: Int = 0,
 ) {
     val end: LocalDate get() = start.plusDays(6)
     val regularMinutes: Int get() = totalMinutes - overtimeMinutes
@@ -79,6 +81,7 @@ data class PeriodSummary(
     val straightPay: BigDecimal,
     val premiumPay: BigDecimal,
     val qualifiedPremium: BigDecimal,
+    val unratedMinutes: Int = 0,
 ) {
     val gross: BigDecimal get() = straightPay + premiumPay
 }

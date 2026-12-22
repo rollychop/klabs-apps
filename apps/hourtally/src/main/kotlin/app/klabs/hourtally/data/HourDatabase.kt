@@ -28,6 +28,8 @@ interface HourDao {
     @Insert suspend fun insertShift(shift: Shift): Long
     @Update suspend fun updateShift(shift: Shift)
     @Query("DELETE FROM shifts WHERE id = :id") suspend fun deleteShift(id: Long)
+    @Query("UPDATE shifts SET rateMilli = :rateMilli WHERE jobId = :jobId AND rateMilli = 0") suspend fun fillMissingRates(jobId: Long, rateMilli: Long)
+    @Query("SELECT COUNT(*) FROM shifts WHERE jobId = :jobId AND startMillis < :end AND endMillis > :start") suspend fun countOverlapping(jobId: Long, start: Long, end: Long): Int
 
     @Query("SELECT * FROM open_shift WHERE id = 1") fun openShift(): Flow<OpenShift?>
     @Query("SELECT * FROM open_shift WHERE id = 1") suspend fun openShiftNow(): OpenShift?

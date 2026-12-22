@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -52,18 +53,18 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
-/** Adds a shift, or edits [shift]. */
+/** Adds a shift, or edits [shift]. Without a [date] it suggests the last day a 9 to 5 shift could have ended. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate, vm: HourViewModel, onClose: () -> Unit) {
+fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate?, forJob: Long, vm: HourViewModel, onClose: () -> Unit) {
     val zone = ZoneId.of(shift?.zone ?: ZoneId.systemDefault().id)
     val first = shift?.let { Instant.ofEpochMilli(it.startMillis).atZone(zone) }
     val last = shift?.let { Instant.ofEpochMilli(it.endMillis).atZone(zone) }
     val haptics = rememberHaptics()
     val time = rememberTimeText()
 
-    var jobId by rememberSaveable { mutableLongStateOf(shift?.jobId ?: state.job?.id ?: 0) }
-    var day by rememberSaveable { mutableLongStateOf((first?.toLocalDate() ?: date).toEpochDay()) }
+    var jobId by rememberSaveable { mutableLongStateOf(shift?.jobId ?: forJob.takeIf { it > 0 } ?: state.job?.id ?: 0) }
+    var day by rememberSaveable { mutableLongStateOf((first?.toLocalDate() ?: date ?: LocalDate.now().minusDays(if (LocalTime.now().hour < 17) 1 else 0)).toEpochDay()) }
     var start by rememberSaveable { mutableIntStateOf(first?.toLocalTime()?.toMinute() ?: (9 * 60)) }
     var end by rememberSaveable { mutableIntStateOf(last?.toLocalTime()?.toMinute() ?: (17 * 60)) }
     var endDays by rememberSaveable { mutableIntStateOf(if (first == null || last == null) 0 else ChronoUnit.DAYS.between(first.toLocalDate(), last.toLocalDate()).toInt()) }
@@ -72,6 +73,7 @@ fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate, vm: HourViewMo
     var rateText by rememberSaveable { mutableStateOf(milliToField(shift?.rateMilli ?: job.rateMilli)) }
     var extra by rememberSaveable { mutableStateOf((shift?.differentialMilli ?: 0) > 0) }
     var note by rememberSaveable { mutableStateOf(shift?.note.orEmpty()) }
+    var saved by remember { mutableStateOf(false) }
     var touched by rememberSaveable { mutableStateOf(false) }
     var asking by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -79,10 +81,14 @@ fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate, vm: HourViewMo
     val rateMilli = if (rateText.isBlank()) 0L else parseMilli(rateText, MAX_RATE)
     // Keep the extra pay a saved shift already had, even if the job's amount has changed since.
     val extraMilli = if (!extra) 0L else shift?.differentialMilli?.takeIf { it > 0 && shift.jobId == jobId } ?: job.differentialMilli
+    // Times nobody touched keep their exact instant: 1:30 AM happens twice when clocks go back.
+    val sameStart = first != null && startDate == first.toLocalDate() && start == first.toLocalTime().toMinute()
+    val endDate = startDate.plusDays(endDays.toLong())
+    val sameEnd = last != null && endDate == last.toLocalDate() && end == last.toLocalTime().toMinute()
     val draft = Shift(
         id = shift?.id ?: 0, jobId = jobId,
-        startMillis = startDate.atTime(start.toTime()).atZone(zone).toInstant().toEpochMilli(),
-        endMillis = startDate.plusDays(endDays.toLong()).atTime(end.toTime()).atZone(zone).toInstant().toEpochMilli(),
+        startMillis = if (sameStart && shift != null) shift.startMillis else startDate.atTime(start.toTime()).atZone(zone).toInstant().toEpochMilli(),
+        endMillis = if (sameEnd && shift != null) shift.endMillis else endDate.atTime(end.toTime()).atZone(zone).toInstant().toEpochMilli(),
         zone = zone.id, breakMinutes = breakMinutes, rateMilli = rateMilli ?: 0, differentialMilli = extraMilli, note = note.trim(),
     )
     val others = state.shiftsOf(jobId).filter { it.id != draft.id }
@@ -103,7 +109,13 @@ fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate, vm: HourViewMo
     FormPage(
         stringResource(if (shift == null) R.string.add_shift else R.string.edit_shift), close,
         bar = {
-            KlButton(stringResource(R.string.save_shift), { haptics.confirm(); vm.saveShift(draft, onClose) }, Modifier.fillMaxWidth(), enabled = ready)
+            KlButton(stringResource(R.string.save_shift), {
+                if (!saved) {
+                    saved = true
+                    haptics.confirm()
+                    vm.saveShift(draft, onClose)
+                }
+            }, Modifier.fillMaxWidth(), enabled = ready)
         },
     ) {
         if (state.jobs.size > 1) {
@@ -135,7 +147,7 @@ fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate, vm: HourViewMo
             { breakMinutes = ((breakMinutes - 1) / 5 * 5).coerceAtLeast(0); touched = true }.takeIf { breakMinutes > 0 },
             { breakMinutes = (breakMinutes / 5 + 1) * 5; touched = true }.takeIf { breakMinutes < 600 },
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s), verticalArrangement = Arrangement.spacedBy(KlSpace.s)) {
             for (m in listOf(0, 30, 45, 60)) KlChip(stringResource(R.string.minutes, m), breakMinutes == m, { breakMinutes = m; touched = true })
         }
         if (job.differentialMilli > 0 || extra) {

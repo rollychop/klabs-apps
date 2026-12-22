@@ -20,12 +20,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import app.klabs.core.designsystem.ButtonKind
 import app.klabs.core.designsystem.Kl
 import app.klabs.core.designsystem.KlButton
+import app.klabs.core.designsystem.KlCard
 import app.klabs.core.designsystem.KlIconButton
 import app.klabs.core.designsystem.KlPage
 import app.klabs.core.designsystem.KlSpace
@@ -57,7 +59,7 @@ import java.time.ZoneId
 
 /** The clock and this week's card. No ads here, ever: people open it with one thing to do. */
 @Composable
-fun HomeScreen(state: HourState, now: Long, vm: HourViewModel, onAddShift: (LocalDate) -> Unit, onEditJob: (Long) -> Unit) {
+fun HomeScreen(state: HourState, now: Long, vm: HourViewModel, onAddShift: (LocalDate?) -> Unit, onEditJob: (Long) -> Unit) {
     val job = state.job ?: return
     val today = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate()
     val running = state.running(now)
@@ -68,7 +70,7 @@ fun HomeScreen(state: HourState, now: Long, vm: HourViewModel, onAddShift: (Loca
     val week = remember(work, terms, today) { PayEngine.week(today, work, terms) }
     val days = remember(work, terms, today) { PayEngine.dayTallies(week.start, work, terms) }
 
-    KlPage(job.name, actions = { JobSwitch(state, job, vm::selectJob) }) {
+    KlPage(job.name, actions = { if (state.open == null) JobSwitch(state, job, vm::selectJob) }) {
         Clock(state, job, now, runningMinutes, week.totalMinutes, vm)
 
         PunchCard(Modifier.padding(top = KlSpace.s)) {
@@ -85,12 +87,13 @@ fun HomeScreen(state: HourState, now: Long, vm: HourViewModel, onAddShift: (Loca
             if (state.open != null) Line(stringResource(R.string.week_total), clockHours(week.totalMinutes), strong = true)
             if (job.rateMilli > 0) {
                 Line(stringResource(R.string.gross_estimate), money(week.gross), strong = true)
+                if (week.unratedMinutes > 0) Note(stringResource(R.string.unrated_hours, clockHours(week.unratedMinutes)))
             }
         }
         if (job.rateMilli == 0L) {
             KlButton(stringResource(R.string.add_rate), { onEditJob(job.id) }, Modifier.fillMaxWidth(), ButtonKind.QUIET)
         }
-        KlButton(stringResource(R.string.add_past_shift), { onAddShift(today) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY, icon(R.drawable.ic_plus))
+        KlButton(stringResource(R.string.add_past_shift), { onAddShift(null) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY, icon(R.drawable.ic_plus))
     }
 }
 
@@ -127,6 +130,7 @@ private fun Clock(state: HourState, job: Job, now: Long, shiftMinutes: Int, week
             }
         }
     }
+    if (open != null && now < open.startMillis - 60_000) Problem(stringResource(R.string.msg_clock_behind))
     if (open != null && now - open.startMillis > LONG_SHIFT) Problem(stringResource(R.string.long_shift), serious = false)
 
     if (open == null) {
@@ -145,6 +149,7 @@ private fun Clock(state: HourState, job: Job, now: Long, shiftMinutes: Int, week
             KlButton(stringResource(R.string.change_start), { asking = "start" }, kind = ButtonKind.QUIET)
             KlButton(stringResource(R.string.discard), { asking = "discard" }, kind = ButtonKind.QUIET)
         }
+        if (state.prefs.reminderHours == 0 && !state.prefs.reminderAsked) ReminderOffer(vm)
     }
 
     if (open != null && asking == "start") {
@@ -168,13 +173,26 @@ private fun Clock(state: HourState, job: Job, now: Long, shiftMinutes: Int, week
     }
 }
 
+/** Shown once, at the first clock-in, when a forgotten clock-out starts to matter. */
+@Composable
+private fun ReminderOffer(vm: HourViewModel) {
+    val setReminder = rememberReminderSwitch(vm)
+    KlCard {
+        Text(stringResource(R.string.reminder_offer, DEFAULT_REMINDER), style = Kl.type.body, color = Kl.colors.ink)
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(KlSpace.s), Alignment.CenterVertically) {
+            KlButton(stringResource(R.string.reminder_yes), { setReminder(true) }, kind = ButtonKind.SECONDARY)
+            KlButton(stringResource(R.string.reminder_no), vm::declineReminder, kind = ButtonKind.QUIET)
+        }
+    }
+}
+
 private val Kl_fade = androidx.compose.animation.core.tween<Float>(160)
 private const val LONG_SHIFT = 16 * 60 * 60 * 1000L
 
-/** Changes the job. Locked while the clock runs, because the running job is the one that matters. */
+/** Changes the job on the screen. */
 @Composable
 fun JobSwitch(state: HourState, job: Job, onSelect: (Long) -> Unit) {
-    if (state.jobs.size < 2 || state.open != null) return
+    if (state.jobs.size < 2) return
     var expanded by remember { mutableStateOf(false) }
     Box {
         KlIconButton(icon(R.drawable.ic_down), stringResource(R.string.change_job), { expanded = true })

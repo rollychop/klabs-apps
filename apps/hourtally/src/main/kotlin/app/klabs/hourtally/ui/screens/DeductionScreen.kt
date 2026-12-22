@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,7 +59,7 @@ import java.time.LocalDate
 @Composable
 fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, onW2: (Int) -> Unit) {
     val years = remember { Deduction.LIMITS.keys.sorted().filter { it <= LocalDate.now().year.coerceAtLeast(2026) }.ifEmpty { listOf(2026) } }
-    var year by rememberSaveable { mutableIntStateOf(years.last()) }
+    var year by rememberSaveable { mutableIntStateOf(likelyTaxYear(LocalDate.now(), years)) }
     val p = state.prefs.deduction
     val logged = remember(state.shifts, state.jobs, year) { state.loggedPremium(year) }
     val r = state.estimate(year, logged)
@@ -99,7 +100,6 @@ fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, 
                 value = w2?.let { money(cents(it)) },
             )
         }
-        KlabsNativeCard(Ads.DeductionNative, Modifier.padding(top = KlSpace.s))
 
         SectionTitle(stringResource(R.string.your_return), Modifier.padding(top = KlSpace.m))
         RadioRows(
@@ -111,14 +111,22 @@ fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, 
             p.filing, { f -> vm.setDeduction { it.copy(filing = f) } },
         )
         Text(stringResource(R.string.bracket), style = Kl.type.label, color = Kl.colors.ink)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s), verticalArrangement = Arrangement.spacedBy(KlSpace.s)) {
             for (b in listOf(10, 12, 22, 24, 32, 35, 37)) KlChip("$b%", b == p.bracket, { vm.setDeduction { it.copy(bracket = b) } })
         }
-        AmountEntry("income", p.incomeCents, stringResource(R.string.income), stringResource(R.string.income_help)) { v -> vm.setDeduction { it.copy(incomeCents = v) } }
+        AmountEntry("income-${state.replaced}", p.incomeCents, stringResource(R.string.income), stringResource(R.string.income_help)) { v -> vm.setDeduction { it.copy(incomeCents = v) } }
         if (p.filing == Filing.JOINT) {
-            AmountEntry("spouse", p.spouseCents, stringResource(R.string.spouse), stringResource(R.string.spouse_help)) { v -> vm.setDeduction { it.copy(spouseCents = v) } }
+            AmountEntry("spouse-${state.replaced}", p.spouseCents, stringResource(R.string.spouse), stringResource(R.string.spouse_help)) { v -> vm.setDeduction { it.copy(spouseCents = v) } }
         }
+        // Last on the page and only once there is a result, so it never sits between the inputs and the answer.
+        if (logged.signum() > 0 || p.w2Cents[year] != null) KlabsNativeCard(Ads.DeductionNative, Modifier.padding(top = KlSpace.xl))
     }
+}
+
+/** Until the filing deadline in April people have last year's W-2 in hand. */
+internal fun likelyTaxYear(today: LocalDate, years: List<Int>): Int {
+    val filing = today.year - 1
+    return if (filing in years && today <= LocalDate.of(today.year, 4, 15)) filing else years.last()
 }
 
 private fun HourState.loggedPremium(year: Int): BigDecimal =
@@ -141,7 +149,7 @@ fun W2Screen(state: HourState, vm: HourViewModel, year: Int, onBack: () -> Unit,
         bar = { KlButton(stringResource(R.string.done), { vm.finishW2(onDone) }, Modifier.fillMaxWidth(), enabled = w2 != null) },
     ) {
         Text(stringResource(if (state.jobs.size > 1) R.string.w2_text_jobs else R.string.w2_text), style = Kl.type.body, color = Kl.colors.ink)
-        AmountEntry("w2-$year", w2, stringResource(R.string.w2_field)) { v ->
+        AmountEntry("w2-$year-${state.replaced}", w2, stringResource(R.string.w2_field)) { v ->
             vm.setDeduction { it.copy(w2Cents = if (v == null) it.w2Cents - year else it.w2Cents + (year to v)) }
         }
         KlCard {
@@ -157,10 +165,10 @@ fun W2Screen(state: HourState, vm: HourViewModel, year: Int, onBack: () -> Unit,
     }
 }
 
-/** An optional dollar amount that saves as it is typed. */
+/** An optional dollar amount that saves as it is typed. A new [key] starts it again from [saved], even when the tab is reopened. */
 @Composable
-private fun AmountEntry(key: String, saved: Long?, label: String, help: String? = null, onSave: (Long?) -> Unit) {
-    var text by rememberSaveable(key) { mutableStateOf(saved?.let { if (it == 0L) "0" else milliToField(it * 10) }.orEmpty()) }
+private fun AmountEntry(key: String, saved: Long?, label: String, help: String? = null, onSave: (Long?) -> Unit) = key(key) {
+    var text by rememberSaveable { mutableStateOf(saved?.let { if (it == 0L) "0" else milliToField(it * 10) }.orEmpty()) }
     val value = parseMilli(text)
     MoneyField(
         text, { t ->

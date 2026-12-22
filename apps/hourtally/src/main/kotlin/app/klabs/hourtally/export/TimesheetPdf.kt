@@ -7,13 +7,14 @@ import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import androidx.core.content.res.ResourcesCompat
 import app.klabs.hourtally.R
-import app.klabs.hourtally.engine.PayEngine
+import app.klabs.hourtally.engine.PeriodSummary
 import app.klabs.hourtally.ui.TimeText
 import app.klabs.hourtally.ui.clockHours
-import app.klabs.hourtally.ui.fullDate
+import app.klabs.hourtally.ui.dateYear
 import app.klabs.hourtally.ui.money
-import app.klabs.hourtally.ui.range
+import app.klabs.hourtally.ui.rangeYear
 import java.io.OutputStream
+import java.math.BigDecimal
 
 /** A plain US Letter time sheet that a payroll office can read. */
 class TimesheetPdf(private val context: Context, private val time: TimeText) {
@@ -53,47 +54,90 @@ class TimesheetPdf(private val context: Context, private val time: TimeText) {
         fun draw(sheet: Timesheet) {
             next()
             canvas.drawText(context.getString(R.string.pdf_title), LEFT, y + 10, title)
-            y += 32
-            canvas.drawText(range(sheet.from, sheet.to), LEFT, y, body)
+            y += 34
+            canvas.drawText(rangeYear(sheet.from, sheet.to), LEFT, y, strong)
+            y += 20
+            val name = context.getString(R.string.pdf_name)
+            canvas.drawText(name, LEFT, y, body)
+            val after = LEFT + body.measureText(name) + 6
+            // Without a name there is a line to write it on.
+            if (sheet.worker.isBlank()) canvas.drawLine(after, y + 2, after + 200, y + 2, rule)
+            else canvas.drawText(fit(sheet.worker, body, RIGHT - after), after, y, body)
             y += 28
             columns()
-            for (s in sheet.rows) {
-                room(if (s.note.isBlank()) 18f else 31f) { columns() }
-                val w = s.work()
-                canvas.drawText(fullDate(startDate(s)), X_DATE, y, body)
+            for (r in sheet.rows) {
+                val s = r.shift
+                val notes = listOfNotNull(context.getString(R.string.pdf_partial).takeIf { r.partial }, s.note.takeIf { it.isNotBlank() })
+                room(18f + 13f * notes.size) { columns() }
+                canvas.drawText(dateYear(startDate(s)), X_DATE, y, body)
                 canvas.drawText(fit(sheet.jobOf(s).name, body, X_START - X_JOB - 8), X_JOB, y, body)
                 canvas.drawText(time(s.startMillis, s.zone), X_START, y, body)
                 canvas.drawText(time(s.endMillis, s.zone), X_END, y, body)
                 canvas.drawText(s.breakMinutes.toString(), X_BREAK, y, bodyRight)
-                canvas.drawText(clockHours(PayEngine.workedMinutes(w)), X_HOURS, y, bodyRight)
-                canvas.drawText(money(sheet.straightPay(s)), RIGHT, y, bodyRight)
-                if (s.note.isNotBlank()) {
+                canvas.drawText(clockHours(r.minutes), X_HOURS, y, bodyRight)
+                canvas.drawText(money(r.pay), RIGHT, y, bodyRight)
+                for (n in notes) {
                     y += 13
-                    canvas.drawText(fit(s.note, note, RIGHT - X_JOB), X_JOB, y, note)
+                    canvas.drawText(fit(n, note, RIGHT - X_JOB), X_JOB, y, note)
                 }
-                y += 6
-                canvas.drawLine(LEFT, y, RIGHT, y, rule)
-                y += 13
+                line()
             }
-            for ((job, weeks) in sheet.weeks()) {
-                room(70f) {}
+            for (j in sheet.perJob) {
+                room(150f) {}
                 y += 16
-                canvas.drawText(context.getString(R.string.pdf_weeks, fit(job.name, strong, 260f)), LEFT, y, strong)
+                canvas.drawText(context.getString(R.string.pdf_totals, fit(j.job.name, strong, 260f)), LEFT, y, strong)
                 y += 18
+                totals(j.total)
+                if (j.weeks.isEmpty()) continue
+                y += 8
                 weekColumns()
-                for (w in weeks) {
+                for (w in j.weeks) {
                     room(20f) { weekColumns() }
-                    canvas.drawText(range(w.start, w.end), X_DATE, y, body)
+                    canvas.drawText(rangeYear(w.start, w.end), X_DATE, y, body)
                     canvas.drawText(clockHours(w.totalMinutes), X_W_HOURS, y, bodyRight)
                     canvas.drawText(clockHours(w.overtimeMinutes), X_W_OVER, y, bodyRight)
-                    canvas.drawText(money(w.premiumPay), X_W_PREMIUM, y, bodyRight)
-                    canvas.drawText(money(w.gross), RIGHT, y, bodyRight)
-                    y += 6
-                    canvas.drawLine(LEFT, y, RIGHT, y, rule)
-                    y += 13
+                    canvas.drawText(money(w.premiumPay), RIGHT, y, bodyRight)
+                    line()
+                }
+                if (j.weeks.any { it.start < sheet.from }) {
+                    canvas.drawText(context.getString(R.string.pdf_week_note), LEFT, y, note)
+                    y += 14
                 }
             }
+            if (sheet.perJob.size > 1) {
+                room(60f) {}
+                y += 16
+                amount(R.string.pdf_all_hours, clockHours(sheet.perJob.sumOf { it.total.totalMinutes }), strong)
+                val gross = sheet.perJob.fold(BigDecimal.ZERO) { a, j -> a + j.total.gross }
+                if (gross.signum() > 0) amount(R.string.pdf_all_gross, money(gross), strong)
+            }
             finish()
+        }
+
+        private fun totals(t: PeriodSummary) {
+            amount(R.string.pdf_total_hours, clockHours(t.totalMinutes), strong)
+            amount(R.string.overtime_hours, clockHours(t.overtimeMinutes), body)
+            if (t.straightPay.signum() > 0) {
+                amount(R.string.straight_pay_all, money(t.straightPay), body)
+                amount(R.string.overtime_premium, money(t.premiumPay), body)
+                amount(R.string.gross_estimate, money(t.gross), strong)
+                if (t.unratedMinutes > 0) {
+                    canvas.drawText(context.getString(R.string.unrated_hours, clockHours(t.unratedMinutes)), LEFT, y, note)
+                    y += 14
+                }
+            }
+        }
+
+        private fun amount(label: Int, value: String, paint: Paint) {
+            canvas.drawText(context.getString(label), LEFT, y, paint)
+            canvas.drawText(value, X_TOTAL - paint.measureText(value), y, paint)
+            y += 16
+        }
+
+        private fun line() {
+            y += 6
+            canvas.drawLine(LEFT, y, RIGHT, y, rule)
+            y += 13
         }
 
         private fun columns() {
@@ -111,8 +155,7 @@ class TimesheetPdf(private val context: Context, private val time: TimeText) {
             canvas.drawText(context.getString(R.string.pdf_week), X_DATE, y, head)
             canvas.drawText(context.getString(R.string.pdf_hours), X_W_HOURS, y, headRight)
             canvas.drawText(context.getString(R.string.pdf_overtime), X_W_OVER, y, headRight)
-            canvas.drawText(context.getString(R.string.pdf_premium), X_W_PREMIUM, y, headRight)
-            canvas.drawText(context.getString(R.string.pdf_gross), RIGHT, y, headRight)
+            canvas.drawText(context.getString(R.string.pdf_premium), RIGHT, y, headRight)
             underline()
         }
 
@@ -164,8 +207,8 @@ class TimesheetPdf(private val context: Context, private val time: TimeText) {
         const val X_BREAK = 436f
         const val X_HOURS = 490f
         const val X_W_HOURS = 270f
-        const val X_W_OVER = 350f
-        const val X_W_PREMIUM = 460f
+        const val X_W_OVER = 400f
+        const val X_TOTAL = 270f
         const val INK = 0xFF1B2559.toInt()
         const val MUTED = 0xFF4A5075.toInt()
         const val LINE = 0xFFCFC9BC.toInt()

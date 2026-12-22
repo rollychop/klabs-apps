@@ -31,21 +31,22 @@ import org.junit.runner.RunWith
 private fun rule() = JourneyRule(MainActivity::class, failOn = Issue.entries.toSet() - Issue.FAINT_TEXT - Issue.CROWDED_TARGET)
 
 /** Lets a message at the bottom time out, so it isn't in the way of the next tap. */
-private fun JourneyScope.messageGone() {
+internal fun JourneyScope.messageGone() {
     compose.mainClock.advanceTimeBy(12_000)
     compose.waitForIdle()
 }
 
 internal fun JourneyScope.tab(name: String) {
-    await("Settings")
-    compose.onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
+    val tab = compose.onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab))
+    eventually { tab.assertExists() }
+    tab.performClick()
 }
 
 /** Records load and save in the background, so what a step expects may take a moment to appear. */
 internal fun JourneyScope.await(label: String) = eventually { see(label) }
-private fun JourneyScope.gone(label: String) = eventually { dontSee(label) }
+internal fun JourneyScope.gone(label: String) = eventually { dontSee(label) }
 
-private fun JourneyScope.eventually(check: () -> Unit) {
+internal fun JourneyScope.eventually(check: () -> Unit) {
     val end = System.currentTimeMillis() + 8_000
     while (true) {
         val result = runCatching(check)
@@ -80,6 +81,7 @@ class FirstDayJourney {
         step("Coverage") { tap("Next"); tap("Next"); await("Step 3 of 3"); tap("Yes") }
         step("Start tracking") { tap("Start tracking"); await("Clock in"); await("Off the clock") }
         step("Clock in") { tap("Clock in"); await("On the clock") }
+        step("Turn down the reminder") { await("Remind me"); tap("No thanks"); gone("Remind me") }
         step("Start a break") { tap("Start break"); await("On break") }
         step("End the break") { tap("End break"); await("On the clock") }
         step("Clock out at once") { tap("Clock out"); await("Off the clock"); await("Less than a minute, so nothing was saved") }
@@ -108,7 +110,7 @@ class PaydayJourney {
             compose.onAllNodes(hasText("Paid", substring = true)).onFirst().performClick()
             await("Pay for all hours")
         }
-        step("Its shifts") { await("Export this pay period") }
+        step("Its shifts", changesScreen = false) { await("Shifts") }
         step("Open a shift") {
             compose.onAllNodes(hasText("Truck late", substring = true)).onFirst().performScrollTo().performClick()
             await("Edit shift")
@@ -117,7 +119,7 @@ class PaydayJourney {
         step("Back asks first") { back(); await("Leave without saving?") }
         step("Keep editing") { tap("Keep editing"); await("Edit shift") }
         step("Save the shift") { tap("Save shift"); await("Shift saved: 10:00 hours") }
-        step("Export this period") { messageGone(); tap("Export this pay period"); await("Save file") }
+        step("Export this period") { messageGone(); tap("Export this pay period"); await("10 shifts in these dates") }
         step("Choose CSV") { tap("CSV spreadsheet") }
         step("Back to the period") { back(); await("Pay for all hours") }
         step("Back to history") { back(); await("Current") }
@@ -144,7 +146,7 @@ class TaxTimeJourney {
         step("Open the W-2 check") { tap("Compare it with your log"); await("In your log") }
         step("W-2 is short") { type("Box 12, code TT", "100") ; await("On your W-2") }
         step("Finish the check") { tap("Done"); await("Overtime deduction") }
-        step("Official sources") { tap("How this works and official sources"); await("Not a government app") }
+        step("Official sources") { tap("How this works and sources"); await("Not a government app") }
         step("The links", changesScreen = false) { await("Department of Labor overtime rules") }
     }
 }

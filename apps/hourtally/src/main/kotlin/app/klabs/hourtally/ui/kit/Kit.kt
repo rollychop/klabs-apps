@@ -143,13 +143,13 @@ fun MoneyField(value: String, onChange: (String) -> Unit, label: String, modifie
 }
 
 @Composable
-fun Confirm(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit) {
+fun Confirm(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit, onDismiss: () -> Unit = onNo, kind: ButtonKind = ButtonKind.DANGER) {
     AlertDialog(
-        onDismissRequest = onNo,
+        onDismissRequest = onDismiss,
         containerColor = Kl.colors.bg,
         title = { Text(title, style = Kl.type.headline, color = Kl.colors.ink) },
         text = { Text(text, style = Kl.type.body, color = Kl.colors.ink) },
-        confirmButton = { KlButton(yes, onYes, kind = ButtonKind.DANGER) },
+        confirmButton = { KlButton(yes, onYes, kind = kind) },
         dismissButton = { KlButton(no, onNo, kind = ButtonKind.QUIET) },
     )
 }

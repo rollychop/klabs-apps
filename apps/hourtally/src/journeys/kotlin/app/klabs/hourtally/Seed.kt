@@ -24,7 +24,7 @@ object Seed {
         id = 1, name = "Warehouse", rateMilli = 22_500, differentialMilli = 2_000, eligibility = Eligibility.YES,
         periodAnchorDay = thisWeek.minusWeeks(1).toEpochDay(),
     )
-    private val cafe = Job(id = 2, name = "Cafe", rateMilli = 16_000, periodAnchorDay = thisWeek.toEpochDay())
+    val cafe = Job(id = 2, name = "Cafe", rateMilli = 16_000, periodAnchorDay = thisWeek.toEpochDay())
 
     /** An empty app with fake ads, or none, as after install. */
     fun nothing(context: Context, ads: Boolean = true) {
@@ -33,6 +33,12 @@ object Seed {
         val app = context.applicationContext as App
         app.ads = FakeAds(showPlaceholders = ads)
         runBlocking { app.repository.deleteEverything() }
+    }
+
+    /** One job and only the given records. */
+    fun with(context: Context, shifts: List<Shift> = emptyList(), open: OpenShift? = null, jobs: List<Job> = listOf(warehouse), prefs: AppPrefs = AppPrefs(onboarded = true, currentJobId = 1)) {
+        nothing(context)
+        runBlocking { (context.applicationContext as App).repository.restore(Backup(jobs = jobs, shifts = shifts, open = open, prefs = prefs)) }
     }
 
     /** Eight weeks at the warehouse, most of them past 40 hours, and a second job. */

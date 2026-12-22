@@ -13,10 +13,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import app.klabs.core.designsystem.ButtonKind
@@ -99,6 +101,7 @@ private fun badRate(text: String): String? =
 @Composable
 private fun WeekAndRule(job: Job, onChange: (Job) -> Unit) {
     var picking by rememberSaveable { mutableStateOf(false) }
+    if (job.id != 0L) Note(stringResource(R.string.rules_change_past))
     Text(stringResource(R.string.week_starts), style = Kl.type.label, color = Kl.colors.ink)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s), verticalArrangement = Arrangement.spacedBy(KlSpace.s)) {
         for (d in listOf(7, 1, 2, 3, 4, 5, 6).map(DayOfWeek::of)) KlChip(d.getDisplayName(TextStyle.SHORT, Locale.US), d.value == job.weekStart, {
@@ -168,19 +171,29 @@ private fun Job.withRates(rate: String, extra: String): Job? {
 }
 
 @Composable
-fun JobEditor(existing: Job?, canDelete: Boolean, vm: HourViewModel, onClose: () -> Unit) {
+fun JobEditor(existing: Job?, canDelete: Boolean, unrated: Int, vm: HourViewModel, onClose: () -> Unit) {
     var job by rememberSaveable(stateSaver = JobSaver) { mutableStateOf(existing ?: newJob("")) }
     var rate by rememberSaveable { mutableStateOf(milliToField(existing?.rateMilli ?: 0)) }
     var extra by rememberSaveable { mutableStateOf(milliToField(existing?.differentialMilli ?: 0)) }
+    var saved by remember { mutableStateOf(false) }
     var touched by rememberSaveable { mutableStateOf(false) }
     var asking by rememberSaveable { mutableStateOf<String?>(null) }
     val ready = job.withRates(rate, extra)
+    fun save(fillRates: Boolean) {
+        if (saved || ready == null) return
+        saved = true
+        asking = null
+        vm.saveJob(ready, select = existing == null, fillRates, onClose)
+    }
     val change = { j: Job -> job = j; touched = true }
 
     BackHandler(touched) { asking = "leave" }
     FormPage(
         stringResource(if (existing == null) R.string.new_job else R.string.edit_job), { if (touched) asking = "leave" else onClose() },
-        bar = { KlButton(stringResource(R.string.save_job), { ready?.let { vm.saveJob(it, select = existing == null, onClose) } }, Modifier.fillMaxWidth(), enabled = ready != null) },
+        bar = { KlButton(stringResource(R.string.save_job), {
+            val newRate = ready != null && ready.rateMilli > 0 && ready.rateMilli != existing?.rateMilli
+            if (unrated > 0 && newRate) asking = "rates" else save(false)
+        }, Modifier.fillMaxWidth(), enabled = ready != null) },
     ) {
         NameAndRate(job, change, rate, { rate = it; touched = true }, extra, { extra = it; touched = true })
         SectionTitle(stringResource(R.string.pay_week), Modifier.padding(top = KlSpace.m))
@@ -193,6 +206,11 @@ fun JobEditor(existing: Job?, canDelete: Boolean, vm: HourViewModel, onClose: ()
         "leave" -> Confirm(
             stringResource(R.string.leave_title), stringResource(R.string.leave_text), stringResource(R.string.leave_yes), stringResource(R.string.keep_editing),
             { asking = null; onClose() }, { asking = null },
+        )
+        "rates" -> Confirm(
+            stringResource(R.string.fill_rates_title), pluralStringResource(R.plurals.fill_rates_text, unrated, unrated),
+            stringResource(R.string.fill_rates_yes), stringResource(R.string.fill_rates_no),
+            { save(true) }, { save(false) }, onDismiss = { asking = null }, kind = ButtonKind.PRIMARY,
         )
         "delete" -> if (existing != null) Confirm(
             stringResource(R.string.delete_job_title, existing.name), stringResource(R.string.delete_job_text), stringResource(R.string.delete), stringResource(R.string.keep),

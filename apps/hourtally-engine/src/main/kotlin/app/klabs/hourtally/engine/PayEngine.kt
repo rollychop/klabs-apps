@@ -24,6 +24,7 @@ object PayEngine {
         val hourlyPay: BigDecimal,
     ) {
         val dailyOvertime get() = dailyFirst + dailySecond
+        val rated get() = hourlyPay.signum() > 0
         val straight: BigDecimal get() = hourlyPay * BigDecimal(minutes)
     }
 
@@ -78,19 +79,38 @@ object PayEngine {
     fun periods(shifts: List<WorkShift>, terms: JobTerms): List<PeriodSummary> {
         val byPeriod = slices(shifts, terms.rule).groupBy { periodFor(it.date, terms) }
         val weeksByPeriod = weeks(shifts, terms).groupBy { periodFor(it.end, terms) }
-        return (byPeriod.keys + weeksByPeriod.keys).map { period ->
-            val parts = byPeriod[period].orEmpty()
-            val weeks = weeksByPeriod[period].orEmpty()
-            PeriodSummary(
-                period = period,
-                totalMinutes = parts.sumOf { it.minutes },
-                overtimeMinutes = weeks.sumOf { it.overtimeMinutes },
-                straightPay = cents(parts.fold(BigDecimal.ZERO) { a, s -> a + s.straight }.divide(SIXTY, MC)),
-                premiumPay = weeks.fold(cents(BigDecimal.ZERO)) { a, w -> a + w.premiumPay },
-                qualifiedPremium = weeks.fold(cents(BigDecimal.ZERO)) { a, w -> a + w.qualifiedPremium },
-            )
-        }.sortedByDescending { it.period.start }
+        return (byPeriod.keys + weeksByPeriod.keys)
+            .map { total(it, byPeriod[it].orEmpty(), weeksByPeriod[it].orEmpty()) }
+            .sortedByDescending { it.period.start }
     }
+
+    /** The same totals for any dates, so an export of a pay period always matches the app. */
+    fun between(from: LocalDate, to: LocalDate, shifts: List<WorkShift>, terms: JobTerms): PeriodSummary = total(
+        PayPeriod(from, to, to),
+        slices(shifts, terms.rule).filter { it.date in from..to },
+        weeks(shifts, terms).filter { it.end in from..to },
+    )
+
+    /** Paid minutes of one shift on the days [from]..[to]. A night shift can be partly outside them. */
+    fun minutesBetween(shift: WorkShift, from: LocalDate, to: LocalDate): Int =
+        slices(listOf(shift), OvertimeRule(weekly = null)).filter { it.date in from..to }.sumOf { it.minutes }
+
+    /** Pay before overtime for [minutes] of a shift. Zero when it has no pay rate. */
+    fun straightPay(shift: WorkShift, minutes: Int): BigDecimal = cents(hourlyPay(shift) * BigDecimal(minutes).divide(SIXTY, MC))
+
+    /** Extra pay alone isn't a wage, so a shift without a base rate counts as having no rate. */
+    private fun hourlyPay(shift: WorkShift): BigDecimal =
+        if (shift.baseRate.signum() == 0) BigDecimal.ZERO else shift.baseRate + shift.differentialRate
+
+    private fun total(period: PayPeriod, parts: List<Slice>, weeks: List<WeekSummary>) = PeriodSummary(
+        period = period,
+        totalMinutes = parts.sumOf { it.minutes },
+        overtimeMinutes = weeks.sumOf { it.overtimeMinutes },
+        straightPay = cents(parts.fold(BigDecimal.ZERO) { a, s -> a + s.straight }.divide(SIXTY, MC)),
+        premiumPay = weeks.fold(cents(BigDecimal.ZERO)) { a, w -> a + w.premiumPay },
+        qualifiedPremium = weeks.fold(cents(BigDecimal.ZERO)) { a, w -> a + w.qualifiedPremium },
+        unratedMinutes = parts.filterNot { it.rated }.sumOf { it.minutes },
+    )
 
     fun periodFor(date: LocalDate, terms: JobTerms): PayPeriod {
         val (start, end) = when (terms.payPeriod) {
@@ -125,7 +145,9 @@ object PayEngine {
         val weekly = rule.weekly?.let { (notDaily - it.afterMinutes).coerceAtLeast(0) } ?: 0
 
         val straightTimes60 = parts.fold(BigDecimal.ZERO) { a, s -> a + s.straight }
-        val regularRate = if (total == 0) BigDecimal.ZERO else straightTimes60.divide(BigDecimal(total), MC)
+        // Hours without a rate would pull the average down, so only rated hours set it.
+        val rated = parts.filter { it.rated }.sumOf { it.minutes }
+        val regularRate = if (rated == 0) BigDecimal.ZERO else straightTimes60.divide(BigDecimal(rated), MC)
         fun premium(tier: OvertimeTier?, minutes: Int): BigDecimal =
             if (tier == null || minutes == 0) BigDecimal.ZERO
             else (tier.multiplier - BigDecimal.ONE).coerceAtLeast(BigDecimal.ZERO) *
@@ -146,6 +168,7 @@ object PayEngine {
             premiumPay = cents(premium),
             qualifiedPremium = cents(qualified),
             minutesToWeeklyOvertime = rule.weekly?.let { (it.afterMinutes - notDaily).coerceAtLeast(0) },
+            unratedMinutes = total - rated,
         )
     }
 
@@ -178,7 +201,7 @@ object PayEngine {
                     val after = before + minutes
                     val pastSecond = pastLimit(before, after, secondAfter)
                     val pastFirst = pastLimit(before, after, firstAfter) - pastSecond
-                    out += Slice(date, minutes, pastFirst, pastSecond, shift.baseRate + shift.differentialRate)
+                    out += Slice(date, minutes, pastFirst, pastSecond, hourlyPay(shift))
                     workedByStartDate[startDate] = after
                 }
                 elapsedDone = upTo

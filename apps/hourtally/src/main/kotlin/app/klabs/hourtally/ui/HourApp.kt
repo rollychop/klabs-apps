@@ -106,12 +106,12 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
             KlNavHost(nav, Routes.HOME, Routes.tabs) {
                 composable(Routes.HOME) {
                     val now by vm.now.collectAsStateWithLifecycle()
-                    HomeScreen(state, now, vm, { nav.go("${Routes.SHIFT}?date=${it.toEpochDay()}") }, { nav.go("${Routes.JOB}?id=$it") })
+                    HomeScreen(state, now, vm, { nav.go("${Routes.SHIFT}?date=${it?.toEpochDay() ?: 0}") }, { nav.go("${Routes.JOB}?id=$it") })
                 }
                 composable(Routes.HISTORY) {
                     HistoryScreen(
                         state, vm, { job, start -> nav.go("${Routes.PERIOD}?job=$job&start=${start.toEpochDay()}") },
-                        { nav.go("${Routes.SHIFT}?date=${LocalDate.now().toEpochDay()}") }, { nav.openExport(state) },
+                        { nav.go("${Routes.SHIFT}?job=$it") }, { nav.openExport(state, it) },
                     )
                 }
                 composable(Routes.DEDUCTION) { DeductionScreen(state, vm, { nav.go(Routes.SOURCES) }, { nav.go("${Routes.W2}?year=$it") }) }
@@ -123,24 +123,24 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
                 composable("${Routes.PERIOD}?job={job}&start={start}", listOf(long("job"), long("start"))) { entry ->
                     PeriodScreen(
                         state, entry.arguments!!.getLong("job"), LocalDate.ofEpochDay(entry.arguments!!.getLong("start")), nav::back,
-                        { nav.go("${Routes.SHIFT}?id=$it") }, { from, to -> nav.go("${Routes.EXPORT}?from=${from.toEpochDay()}&to=${to.toEpochDay()}") },
+                        { nav.go("${Routes.SHIFT}?id=$it") }, { from, to -> nav.go("${Routes.EXPORT}?from=${from.toEpochDay()}&to=${to.toEpochDay()}&job=${entry.arguments!!.getLong("job")}") },
                     )
                 }
-                composable("${Routes.SHIFT}?id={id}&date={date}", listOf(long("id"), long("date"))) { entry ->
+                composable("${Routes.SHIFT}?id={id}&date={date}&job={job}", listOf(long("id"), long("date"), long("job"))) { entry ->
                     val id = entry.arguments!!.getLong("id")
                     val date = entry.arguments!!.getLong("date")
                     // Held, so the form doesn't blink out while a deleted shift's page slides away.
                     val shift = remember(id) { state.shifts.firstOrNull { it.id == id } }
-                    ShiftEditor(state, shift, if (date > 0) LocalDate.ofEpochDay(date) else LocalDate.now(), vm, nav::back)
+                    ShiftEditor(state, shift, if (date > 0) LocalDate.ofEpochDay(date) else null, entry.arguments!!.getLong("job"), vm, nav::back)
                 }
                 composable("${Routes.JOB}?id={id}", listOf(long("id"))) { entry ->
                     val id = entry.arguments!!.getLong("id")
-                    JobEditor(remember(id) { state.jobs.firstOrNull { it.id == id } }, state.jobs.size > 1, vm, nav::back)
+                    JobEditor(remember(id) { state.jobs.firstOrNull { it.id == id } }, state.jobs.size > 1, state.shiftsOf(id).count { it.rateMilli == 0L }, vm, nav::back)
                 }
-                composable("${Routes.EXPORT}?from={from}&to={to}", listOf(long("from"), long("to"))) { entry ->
+                composable("${Routes.EXPORT}?from={from}&to={to}&job={job}", listOf(long("from"), long("to"), long("job"))) { entry ->
                     Preload(Ads.ExportDone)
                     ExportScreen(
-                        state, vm, LocalDate.ofEpochDay(entry.arguments!!.getLong("from")), LocalDate.ofEpochDay(entry.arguments!!.getLong("to")),
+                        state, vm, LocalDate.ofEpochDay(entry.arguments!!.getLong("from")), LocalDate.ofEpochDay(entry.arguments!!.getLong("to")), entry.arguments!!.getLong("job"),
                         nav::back, outside.shareFile, { outside.onFinished(Ads.ExportDone, nav::back) },
                     )
                 }
@@ -193,10 +193,10 @@ private fun NavHostController.back() {
 }
 
 /** Exports open on the pay period people usually hand in: the latest one with shifts. */
-private fun NavHostController.openExport(state: HourState) {
-    val job = state.job
-    val latest = state.shifts.maxByOrNull { it.startMillis }?.let(::startDate) ?: LocalDate.now()
+private fun NavHostController.openExport(state: HourState, jobId: Long = 0) {
+    val job = state.jobs.firstOrNull { it.id == jobId } ?: state.job
+    val latest = state.shifts.filter { jobId == 0L || it.jobId == jobId }.maxByOrNull { it.startMillis }?.let(::startDate) ?: LocalDate.now()
     val period = job?.let { PayEngine.periodFor(latest, it.terms()) }
     val from = period?.start ?: latest
-    go("${Routes.EXPORT}?from=${from.toEpochDay()}&to=${(period?.end ?: latest).toEpochDay()}")
+    go("${Routes.EXPORT}?from=${from.toEpochDay()}&to=${(period?.end ?: latest).toEpochDay()}&job=$jobId")
 }

@@ -45,6 +45,10 @@ fun spokenDate(d: LocalDate): String = SPOKEN.format(d)
 fun range(start: LocalDate, end: LocalDate): String =
     if (start.year == LocalDate.now().year) "${monthDay(start)} \u2013 ${monthDay(end)}"
     else "${monthDay(start)} \u2013 ${monthDay(end)}, ${end.year}"
+fun dateYear(d: LocalDate): String = FULL_YEAR.format(d)
+fun rangeYear(start: LocalDate, end: LocalDate): String =
+    if (start.year == end.year) "${monthDay(start)} \u2013 ${monthDay(end)}, ${end.year}"
+    else "${monthDay(start)}, ${start.year} \u2013 ${monthDay(end)}, ${end.year}"
 fun range(p: PayPeriod): String = range(p.start, p.end)
 
 class TimeText(is24: Boolean) {

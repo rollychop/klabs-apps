@@ -32,6 +32,10 @@ data class AppPrefs(
     val currentJobId: Long = 0,
     /** Hours after clock-in when the app asks "still working?". Zero is off. */
     val reminderHours: Int = 0,
+    /** Whether the worker has already said yes or no to the reminder. */
+    val reminderAsked: Boolean = false,
+    /** Printed on time sheets. Optional. */
+    val workerName: String = "",
     val deduction: DeductionPrefs = DeductionPrefs(),
 )
 
@@ -50,6 +54,8 @@ class PrefsStore(private val store: DataStore<Preferences>) {
         onboarded = p[ONBOARDED] ?: false,
         currentJobId = p[JOB] ?: 0,
         reminderHours = p[REMINDER] ?: 0,
+        reminderAsked = p[ASKED] ?: false,
+        workerName = p[NAME].orEmpty(),
         deduction = DeductionPrefs(
             filing = Filing.entries.firstOrNull { it.name == p[FILING] } ?: Filing.SINGLE,
             bracket = p[BRACKET] ?: 12,
@@ -66,6 +72,8 @@ class PrefsStore(private val store: DataStore<Preferences>) {
         p[ONBOARDED] = v.onboarded
         p[JOB] = v.currentJobId
         p[REMINDER] = v.reminderHours
+        p[ASKED] = v.reminderAsked
+        p[NAME] = v.workerName
         p[FILING] = v.deduction.filing.name
         p[BRACKET] = v.deduction.bracket
         v.deduction.incomeCents?.let { p[INCOME] = it } ?: p.remove(INCOME)
@@ -77,6 +85,8 @@ class PrefsStore(private val store: DataStore<Preferences>) {
         val ONBOARDED = booleanPreferencesKey("onboarded")
         val JOB = longPreferencesKey("current_job")
         val REMINDER = intPreferencesKey("reminder_hours")
+        val ASKED = booleanPreferencesKey("reminder_asked")
+        val NAME = stringPreferencesKey("worker_name")
         val FILING = stringPreferencesKey("filing")
         val BRACKET = intPreferencesKey("bracket")
         val INCOME = longPreferencesKey("income_cents")
