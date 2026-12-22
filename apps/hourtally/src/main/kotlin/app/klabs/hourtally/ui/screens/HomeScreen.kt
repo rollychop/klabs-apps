@@ -60,17 +60,16 @@ import java.time.ZoneId
 fun HomeScreen(state: HourState, now: Long, vm: HourViewModel, onAddShift: (LocalDate) -> Unit, onEditJob: (Long) -> Unit) {
     val job = state.job ?: return
     val today = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate()
-    val minute = now / 60_000
     val running = state.running(now)
-    val work = remember(state.shifts, job.id, state.open, minute) {
-        state.workOf(job.id) + listOfNotNull(state.running(minute * 60_000 + 59_999))
-    }
+    val runningMinutes = running?.let(PayEngine::workedMinutes) ?: 0
+    // The ticking second changes nothing until a whole minute has passed.
+    val work = remember(state.shifts, job.id, state.open, runningMinutes) { state.workOf(job.id) + listOfNotNull(running) }
     val terms = remember(job) { job.terms() }
     val week = remember(work, terms, today) { PayEngine.week(today, work, terms) }
     val days = remember(work, terms, today) { PayEngine.dayTallies(week.start, work, terms) }
 
     KlPage(job.name, actions = { JobSwitch(state, job, vm::selectJob) }) {
-        Clock(state, job, now, running?.let(PayEngine::workedMinutes) ?: 0, week.totalMinutes, vm)
+        Clock(state, job, now, runningMinutes, week.totalMinutes, vm)
 
         PunchCard(Modifier.padding(top = KlSpace.s)) {
             Text(stringResource(R.string.week_of, monthDay(week.start)), style = Kl.type.titleS, color = Kl.colors.ink)

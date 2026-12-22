@@ -4,7 +4,10 @@ import android.app.Application
 import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import app.klabs.hourtally.App
 import app.klabs.hourtally.R
 import app.klabs.hourtally.data.AppPrefs
@@ -250,8 +253,9 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { block() }
     }
 
-    private companion object {
-        const val MAX_BACKUP = 20 * 1024 * 1024
+    companion object {
+        val Factory = viewModelFactory { initializer { HourViewModel(this[APPLICATION_KEY]!!) } }
+        private const val MAX_BACKUP = 20 * 1024 * 1024
     }
 }
 

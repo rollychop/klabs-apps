@@ -1,6 +1,7 @@
 package app.klabs.hourtally
 
 import android.content.Context
+import androidx.work.testing.WorkManagerTestInitHelper
 import app.klabs.core.ads.FakeAds
 import app.klabs.hourtally.data.Backup
 import app.klabs.hourtally.data.AppPrefs
@@ -27,6 +28,8 @@ object Seed {
 
     /** An empty app with fake ads, as after install. */
     fun nothing(context: Context) {
+        // The reminder needs WorkManager, which a JVM test doesn't start by itself.
+        WorkManagerTestInitHelper.initializeTestWorkManager(context)
         val app = context.applicationContext as App
         app.ads = FakeAds()
         runBlocking { app.repository.deleteEverything() }

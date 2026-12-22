@@ -36,7 +36,7 @@ class HourRepository(
     }
 
     suspend fun clockIn(jobId: Long, withDifferential: Boolean): Boolean = dao.startOpenShift(
-        OpenShift(jobId = jobId, startMillis = floorMinute(now()), zone = zone().id, withDifferential = withDifferential),
+        OpenShift(jobId = jobId, startMillis = now(), zone = zone().id, withDifferential = withDifferential),
     ) != -1L
 
     suspend fun toggleBreak() {
@@ -61,18 +61,20 @@ class HourRepository(
         val open = dao.openShiftNow() ?: return null
         val job = dao.job(open.jobId) ?: return null
         val t = now()
-        val end = floorMinute(t)
-        if (end <= open.startMillis) {
+        if (t - open.startMillis < MINUTE) {
             dao.clearOpenShift()
             return null
         }
-        val worked = ((end - open.startMillis) / MINUTE).toInt()
+        // Saved to the minute, like a punch clock prints it.
+        val start = floorMinute(open.startMillis)
+        val end = floorMinute(t)
+        val elapsed = ((end - start) / MINUTE).toInt()
         val shift = Shift(
             jobId = job.id,
-            startMillis = open.startMillis,
+            startMillis = start,
             endMillis = end,
             zone = open.zone,
-            breakMinutes = Math.round(open.breakMillisAt(t) / MINUTE.toDouble()).toInt().coerceIn(0, worked - 1),
+            breakMinutes = Math.round(open.breakMillisAt(t) / MINUTE.toDouble()).toInt().coerceIn(0, elapsed - 1),
             rateMilli = job.rateMilli,
             differentialMilli = if (open.withDifferential) job.differentialMilli else 0,
         )

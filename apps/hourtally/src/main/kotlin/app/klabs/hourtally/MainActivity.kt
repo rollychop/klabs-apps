@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 class MainActivity : ComponentActivity() {
-    private val vm: HourViewModel by viewModels()
+    private val vm: HourViewModel by viewModels { HourViewModel.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

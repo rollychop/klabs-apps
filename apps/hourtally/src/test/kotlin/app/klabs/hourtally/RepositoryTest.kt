@@ -49,6 +49,15 @@ class RepositoryTest {
 
     private fun minutes(n: Int) { now += n * 60_000L }
 
+    @Test fun `a few seconds across a minute mark are not saved as a shift`() = runBlocking {
+        val id = repo.saveJob(job)
+        now += 35_000
+        repo.clockIn(id, withDifferential = false)
+        now += 10_000
+        assertNull(repo.clockOut())
+        assertNull(repo.openNow())
+    }
+
     @Test fun `a shift with breaks is saved with the job's rates`() = runBlocking {
         val id = repo.saveJob(job)
         repo.clockIn(id, withDifferential = true)
