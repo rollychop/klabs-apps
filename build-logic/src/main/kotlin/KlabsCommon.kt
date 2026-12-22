@@ -1,0 +1,44 @@
+import com.android.build.api.dsl.CommonExtension
+import org.gradle.api.JavaVersion
+import org.gradle.api.Project
+import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+
+internal val Project.libs: VersionCatalog
+    get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
+
+internal fun Project.versionInt(name: String): Int = libs.findVersion(name).get().requiredVersion.toInt()
+
+/** Settings every module shares: SDK levels, Java 17, Compose, and JVM tests that can read resources. */
+internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>) {
+    android.apply {
+        compileSdk = versionInt("compileSdk")
+        defaultConfig { minSdk = versionInt("minSdk") }
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_17
+            targetCompatibility = JavaVersion.VERSION_17
+        }
+        buildFeatures { compose = true }
+        testOptions {
+            unitTests {
+                isIncludeAndroidResources = true
+                all { it.maxHeapSize = "3g" }
+            }
+        }
+    }
+    extensions.configure<KotlinAndroidProjectExtension> {
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+    }
+    dependencies {
+        val bom = platform(libs.findLibrary("compose-bom").get())
+        add("implementation", bom)
+        add("testImplementation", bom)
+        add("testImplementation", libs.findLibrary("junit").get())
+        add("testImplementation", libs.findLibrary("kotlinx-coroutines-test").get())
+    }
+}

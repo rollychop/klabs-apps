@@ -1,0 +1,102 @@
+import com.android.build.api.dsl.ApplicationExtension
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.dependencies
+import java.util.Properties
+
+/**
+ * An app. The folder name decides both ids: `apps/starter` has code in `app.klabs.starter`
+ * ("in" is a Kotlin keyword) and the Play package id `in.klabs.starter`.
+ *
+ * `apps/<name>/ads.properties` holds the real AdMob ids. Debug builds always use Google's test ids.
+ * A release build without real ids has ads switched off, so test ads can never ship.
+ */
+class KlabsAppPlugin : Plugin<Project> {
+    override fun apply(target: Project) = with(target) {
+        pluginManager.apply("com.android.application")
+        pluginManager.apply("org.jetbrains.kotlin.android")
+        pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
+
+        val ads = Properties().apply {
+            val f = file("ads.properties")
+            if (f.exists()) f.inputStream().use(::load)
+        }
+
+        extensions.configure<ApplicationExtension> {
+            namespace = "app.klabs.${project.name}"
+            configureAndroid(this)
+            defaultConfig {
+                applicationId = "in.klabs.${project.name}"
+                targetSdk = versionInt("targetSdk")
+            }
+            buildFeatures { buildConfig = true }
+
+            signingConfigs {
+                // Shared debug key, so each debug APK installs over the last one from any machine.
+                getByName("debug") {
+                    storeFile = rootProject.file("config/debug.keystore")
+                    storePassword = "android"
+                    keyAlias = "androiddebugkey"
+                    keyPassword = "android"
+                }
+                // The Play upload key comes from the environment and is never kept in the repo.
+                val store = System.getenv("KLABS_UPLOAD_KEYSTORE")
+                if (!store.isNullOrBlank()) {
+                    create("release") {
+                        storeFile = file(store)
+                        storePassword = System.getenv("KLABS_KEYSTORE_PASSWORD")
+                        keyAlias = System.getenv("KLABS_KEY_ALIAS")
+                        keyPassword = System.getenv("KLABS_KEY_PASSWORD") ?: System.getenv("KLABS_KEYSTORE_PASSWORD")
+                    }
+                }
+            }
+
+            buildTypes {
+                getByName("debug") {
+                    applicationIdSuffix = ".debug"
+                    versionNameSuffix = "-debug"
+                    signingConfig = signingConfigs.getByName("debug")
+                    adIds(TEST_IDS, enabled = true)
+                }
+                getByName("release") {
+                    // -PdebugSignedRelease=true makes an installable release APK without the upload key.
+                    signingConfig = signingConfigs.findByName("release")
+                        ?: signingConfigs.getByName("debug").takeIf { project.findProperty("debugSignedRelease") == "true" }
+                    isMinifyEnabled = true
+                    isShrinkResources = true
+                    proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+                    if (project.file("proguard-rules.pro").exists()) proguardFiles("proguard-rules.pro")
+                    val real = AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
+                    val complete = real.values.all { it.isNotEmpty() }
+                    adIds(if (complete) real else TEST_IDS, enabled = complete)
+                }
+            }
+        }
+
+        dependencies {
+            listOf("common", "designsystem", "ads", "appshell")
+                .filter { rootProject.file("core/$it/build.gradle.kts").exists() }
+                .forEach { add("implementation", project(":core:$it")) }
+        }
+    }
+
+    private fun com.android.build.api.dsl.ApplicationBuildType.adIds(ids: Map<String, String>, enabled: Boolean) {
+        manifestPlaceholders["admobAppId"] = ids.getValue("appId")
+        buildConfigField("boolean", "ADS_ENABLED", enabled.toString())
+        buildConfigField("String", "ADMOB_APP_ID", "\"${ids.getValue("appId")}\"")
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"${ids.getValue("banner")}\"")
+        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${ids.getValue("interstitial")}\"")
+    }
+
+    private companion object {
+        val AD_KEYS = listOf("appId", "banner", "interstitial")
+
+        /** Google's public test ids: https://developers.google.com/admob/android/test-ads */
+        val TEST_IDS = mapOf(
+            "appId" to "ca-app-pub-3940256099942544~3347511713",
+            "banner" to "ca-app-pub-3940256099942544/9214589741",
+            "interstitial" to "ca-app-pub-3940256099942544/1033173712",
+        )
+    }
+}

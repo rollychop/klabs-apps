@@ -1,0 +1,4 @@
+<resources>
+    <!-- Keep it equal to the brand's dark `bg`. -->
+    <color name="window_bg">#0D1513</color>
+</resources>
