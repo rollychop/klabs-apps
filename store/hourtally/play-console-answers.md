@@ -4,7 +4,7 @@ Drafted 2026-12-22 from the v1 spec, not a finished build. Confirm the facts in 
 
 | Section | Answer |
 |---|---|
-| Privacy policy | The public address of `docs/hourtally/privacy/index.html`. It must be a public web page, not a PDF, and also linked inside the app. |
+| Privacy policy | https://rollychop.github.io/klabs-apps/hourtally/privacy/ (live only after GitHub Pages is switched on, see `HANDOFF.md`). Source: `docs/hourtally/privacy/index.html`. It must be a public web page, not a PDF, and also linked inside the app. |
 | Ads | Yes, the app contains ads. |
 | Sign-in details | Nothing is restricted. No login. |
 | Target audience | 18 and over only (judgement: the app is for employed adults, and this keeps it outside the Families rules). |

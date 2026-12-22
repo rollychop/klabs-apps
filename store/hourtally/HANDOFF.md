@@ -35,8 +35,9 @@ App thread confirmed on 2026-12-22 that it is building to these: no server or an
 ## Todo
 - [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting (crash logs are declared as a precaution)
 - [ ] Ads thread confirms its facts above
-- [ ] Rohit supplies the developer name as shown on Play, a public privacy email and the effective date
-- [ ] Publish the policy page and put its address in the app and Play Console
+- [x] Developer name (Kitewise) and public privacy email (hello@klabs.in), from Rohit on 2026-12-22. Effective date set to the same day; change it if the policy changes.
+- [ ] Merge PR 1, then GitHub repo Settings > Pages > Deploy from a branch > `main`, `/docs`. The page is then https://rollychop.github.io/klabs-apps/hourtally/privacy/. Hosting there is our proposal; Rohit has not confirmed it.
+- [ ] Open that address signed out, then put it in the app and Play Console
 - [ ] Publish the European and US state messages in AdMob
 - [ ] Screenshots from the release build, captions in `play-console-answers.md`
 - [ ] Rohit or a lawyer reads the policy before launch
