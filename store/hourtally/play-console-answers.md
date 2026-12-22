@@ -35,7 +35,7 @@ Data types. Each one is **collected and shared**, **not** processed ephemerally,
 | App info and performance: diagnostics | Launch time, hang rate, energy use | Same three |
 | Device or other IDs | Advertising ID, app set ID | Same three |
 
-Crash logs: Google's page for the older ads SDK (25.6.0) now lists them. The page for the Next-Gen SDK, which this repo uses, listed only launch time, hang rate and energy use when last read (updated 2026-11-12). Declaring them is the cautious answer. Recheck that page just before submitting.
+Crash logs: the ads module leaves the ads SDK's crash reporting on, and the ads thread read a 10 December copy of Google's Next-Gen page that lists crash logs. An earlier copy (updated 2026-11-12) did not. Recheck that page just before submitting.
 
 Not declared, and why:
 

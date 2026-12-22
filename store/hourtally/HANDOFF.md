@@ -22,7 +22,7 @@ Old punch clocks printed overtime in red on a manila card. Regular time is ink; 
 | Night | 0E1433 | Dark background | |
 
 ## Facts the policy assumes. Confirm against the release build
-App thread confirmed on 2026-12-22 that it is building to these: no server or analytics, cloud backup off, WorkManager reminder (no exact alarms, no foreground service of ours, no location), "Delete all data" in Settings, no purchase. The ads module facts are still unconfirmed.
+App thread confirmed on 2026-12-22 that it is building to these: no server or analytics, cloud backup off, WorkManager reminder (no exact alarms, no foreground service of ours, no location), "Delete all data" in Settings, no purchase. Ads thread confirmed on 2026-12-22, module not merged yet: Next-Gen SDK 1.7.0 and UMP 4.0.0, no mediation or analytics, AD_ID kept, default data settings, PG maximum ad rating, and an on-device `klabs_ads` preferences file for ad limits. The SDK adds INTERNET, ACCESS_NETWORK_STATE and READ_BASIC_PHONE_STATE.
 
 - [ ] No server, analytics, crash reporting or mediation; only the Google Mobile Ads Next-Gen SDK (version catalog: 1.7.0) and its consent SDK (4.0.0)
 - [ ] AD_ID permission kept, ads SDK data settings left at default
@@ -33,8 +33,9 @@ App thread confirmed on 2026-12-22 that it is building to these: no server or an
 - [ ] No in-app purchase
 
 ## Todo
-- [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting (crash logs are declared as a precaution)
-- [ ] Ads thread confirms its facts above
+- [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting
+- [x] Ads thread confirmed its facts above
+- [ ] App thread replaces the template's `allowBackup="true"` and include rules, which still copy user data and `klabs_ads` off the device
 - [x] Developer name (Kitewise) and public privacy email (hello@klabs.in), from Rohit on 2026-12-22. Effective date set to the same day; change it if the policy changes.
 - [ ] Merge PR 1, then GitHub repo Settings > Pages > Deploy from a branch > `main`, `/docs`. The page is then https://rollychop.github.io/klabs-apps/hourtally/privacy/. Hosting there is our proposal; Rohit has not confirmed it.
 - [ ] Open that address signed out, then put it in the app and Play Console
