@@ -23,7 +23,7 @@
     <string name="learned_label">%1$d of %2$d learned</string>
     <string name="continue_set">Continue: question %1$d of %2$d</string>
     <string name="see_result">See your result</string>
-    <string name="practice_next">Practice %1$s</string>
+    <string name="practice_next">Practice: %1$s</string>
     <string name="missed_title">Fix your misses</string>
     <plurals name="missed_body">
         <item quantity="one">%1$d question. It leaves this list after you get it right twice.</item>

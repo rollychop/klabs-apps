@@ -158,7 +158,7 @@ class RoadSign private constructor(
             s("no_parking", SignKind.RULE, "No parking", "No estacionarse", Art(Plate.SQUARE, White, Black, words = listOf(Words("P", 52f, 62f)), banned = true)),
             s(
                 "no_turn_on_red", SignKind.RULE, "No turn on red", "No dar vuelta en rojo",
-                rule(dot(50, 76, 10, Red), words = listOf(Words("NO", 18f, 17f), Words("TURN", 36f, 17f), Words("ON RED", 54f, 15f))),
+                rule(dot(50, 76, 10, Red), words = listOf(Words("NO", 18f, 17f), Words("TURN", 36f, 17f), Words("ON RED", 54f, 13.5f))),
             ),
             s(
                 "one_way", SignKind.RULE, "One way", "Un solo sentido",
@@ -174,8 +174,8 @@ class RoadSign private constructor(
                 rule(
                     Mark("M22,3H78Q82,3 82,7V23H18V7Q18,3 22,3z", color = Lime),
                     words = listOf(
-                        Words("SCHOOL", 14f, 13f), Words("SPEED LIMIT", 31f, 9.5f), Words("25", 56f, 38f),
-                        Words("WHEN CHILDREN", 80f, 7f), Words("ARE PRESENT", 88f, 7f),
+                        Words("SCHOOL", 14f, 13f), Words("SPEED LIMIT", 31f, 8.5f), Words("25", 56f, 38f),
+                        Words("WHEN CHILDREN", 79f, 6.3f), Words("ARE PRESENT", 87f, 6.3f),
                     ),
                 ),
             ),
@@ -188,7 +188,7 @@ class RoadSign private constructor(
                 "right_must_turn", SignKind.RULE, "Right lane must turn right", "El carril derecho debe dar vuelta",
                 rule(
                     line("M42,46V34Q42,27 49,27H56", 7f), head(71, 27, 90, 10),
-                    words = listOf(Words("RIGHT LANE", 58f, 10f), Words("MUST", 71f, 13f), Words("TURN RIGHT", 85f, 10f)),
+                    words = listOf(Words("RIGHT LANE", 58f, 8.8f), Words("MUST", 71f, 13f), Words("TURN RIGHT", 85f, 8.8f)),
                 ),
             ),
             s(
@@ -196,12 +196,12 @@ class RoadSign private constructor(
                 rule(
                     line("M58,66V48Q58,38 48,38H45", 6f), head(33, 38, -90, 8),
                     line("M42,22V42Q42,54 52,54H55", 6f), head(67, 54, 90, 8),
-                    words = listOf(Words("CENTER", 13f, 10f), Words("LANE", 80f, 10f), Words("ONLY", 90f, 10f)),
+                    words = listOf(Words("CENTER", 14f, 10f), Words("LANE", 77f, 10f), Words("ONLY", 87.5f, 10f)),
                 ),
             ),
             s(
                 "left_yield_green", SignKind.RULE, "Left turn yield on green", "Vuelta a la izquierda: ceda con luz verde",
-                rule(dot(50, 78, 11, Color(0xFF00995E)), words = listOf(Words("LEFT TURN", 17f, 11f), Words("YIELD", 33f, 17f), Words("ON GREEN", 53f, 11.5f))),
+                rule(dot(50, 78, 11, Color(0xFF00995E)), words = listOf(Words("LEFT TURN", 17f, 9.6f), Words("YIELD", 33f, 17f), Words("ON GREEN", 53f, 10f))),
             ),
             s(
                 "hov", SignKind.RULE, "Carpool lane", "Carril para autos compartidos",
@@ -328,7 +328,7 @@ class RoadSign private constructor(
             ),
             s(
                 "no_passing", SignKind.WARNING, "No passing zone", "Zona de no rebasar",
-                Art(Plate.PENNANT, Yellow, Black, words = listOf(Words("NO", 34f, 11f, x = 25f), Words("PASSING", 50f, 11f, x = 34f), Words("ZONE", 66f, 11f, x = 28f))),
+                Art(Plate.PENNANT, Yellow, Black, words = listOf(Words("NO", 36f, 10f, x = 24f), Words("PASSING", 50f, 10f, x = 34f), Words("ZONE", 64f, 10f, x = 27f))),
             ),
             s(
                 "slow_vehicle", SignKind.WARNING, "Slow-moving vehicle", "Vehículo lento",
@@ -342,7 +342,7 @@ class RoadSign private constructor(
                 ),
             ),
             s(
-                "flagger", SignKind.WORK, "Flagger ahead", "Bandera de obras adelante",
+                "flagger", SignKind.WORK, "Flagger ahead", "Banderero adelante",
                 warning(
                     dot(46, 26, 6), line("M46,37V58", 10f), line("M43,58L39,80M49,58L53,80", 6f), line("M48,40L62,44", 5f),
                     line("M43,40L36,54", 5f), line("M62,56V28", 3f), Mark("M57,14H67L72,19V27L67,32H57L52,27V19z"), fill = Orange,
@@ -358,7 +358,7 @@ class RoadSign private constructor(
             s("road_closed", SignKind.WORK, "Road closed", "Camino cerrado", rule(words = listOf(Words("ROAD", 41f, 19f), Words("CLOSED", 61f, 19f)), plate = Plate.WIDE)),
             s(
                 "exit_guide", SignKind.GUIDE, "Freeway exit", "Salida de autopista",
-                Art(Plate.WIDE, Green, White, listOf(line("M78,64L86,44", 4f), head(90, 34, 22, 6)), listOf(Words("Ocean Ave", 41f, 13f, x = 40f), Words("EXIT 24", 60f, 13f, x = 40f))),
+                Art(Plate.WIDE, Green, White, listOf(line("M78,64L86,44", 4f), head(90, 34, 22, 6)), listOf(Words("Ocean Ave", 41f, 11.5f, x = 41f), Words("EXIT 24", 60f, 11.5f, x = 41f))),
             ),
             s("hospital", SignKind.GUIDE, "Hospital", "Hospital", Art(Plate.SQUARE, Blue, White, words = listOf(Words("H", 52f, 70f)))),
             s(
@@ -423,7 +423,11 @@ private fun DrawScope.crossbuck(measurer: TextMeasurer, type: TextStyle) {
         if (text) {
             words(measurer, type, Words("RAIL", 50.5f, 15f, x = 20f), Black)
             words(measurer, type, Words("ROAD", 50.5f, 15f, x = 80f), Black)
-        } else words(measurer, type, Words("CROSSING", 50.5f, 15f, x = 50f), Black)
+        } else {
+            // The other board covers the middle, so the word is split around it.
+            words(measurer, type, Words("CROSS", 50.5f, 11.5f, x = 19f), Black)
+            words(measurer, type, Words("ING", 50.5f, 11.5f, x = 77f), Black)
+        }
     }
     board(-40f, false)
     board(40f, true)

@@ -40,9 +40,9 @@ class PermiviaJourney {
     private fun firstUse(variant: JourneyVariant) = journey("First use", variant, seed(Study())) {
         step("Open the app") { see("Not an official app") }
         step("See the language choice", changesScreen = false) { see("Español") }
-        step("Start studying") { tap("Start studying"); see("of 250 questions learned"); see("Practice Road signs") }
+        step("Start studying") { tap("Start studying"); see("of 250 questions learned"); see("Practice: Road signs") }
         step("See the topics") { see("Topics"); see("Safety and permit rules") }
-        step("Open the first topic") { tap("Practice Road signs"); see("1 of 10") }
+        step("Open the first topic") { tap("Practice: Road signs"); see("1 of 10") }
         step("Choose the right answer") { choose(right = true); see("Correct") }
         step("Go to the next question") { tap("Next"); see("2 of 10") }
         step("Choose a wrong answer") { choose(right = false); see("Not quite") }
@@ -87,7 +87,7 @@ class PermiviaJourney {
                 see(if (passes) "You passed" else "Not yet")
                 see("You needed ${if (size == 36) 29 else 37} to pass.")
             }
-            step("See the topics") { see("By topic"); see("Safety and permit rules") }
+            step("See the topics", changesScreen = false) { see("By topic"); see("Safety and permit rules") }
             step("Done") { tap("Done"); see("Your last tests"); see("$right of $size"); see(if (passes) "Passed" else "Not passed") }
         }
 
@@ -156,7 +156,7 @@ class PermiviaJourney {
     /** Ads: never on a question, asked for only after Done, and never on Back. */
     @Test fun adsStayAwayFromQuestions() = journey("Ads keep their place", beforeLaunch = seed(Study(Language.ENGLISH, welcomed = true))) {
         val ads = app.ads as? FakeAds
-        step("Practice shows one after three topics") { see(if (ads != null) "Test native ad" else "Topics") }
+        step("Practice shows one after three topics") { see("Turns, lanes and passing"); if (ads != null) compose.onNodeWithText("Test native ad").assertExists() }
         step("Open a question") { tap("Parking and curbs"); dontSee("Test native ad"); dontSee("Test banner") }
         step("Answer it") { choose(right = true); dontSee("Test native ad"); dontSee("Test banner") }
         step("Finish the set") {

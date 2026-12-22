@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -197,7 +198,7 @@ private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSo
                     style = Kl.type.title, color = if (item.isRight) Kl.colors.positive else Kl.colors.error,
                 )
                 Text(spoken(words.why), style = Kl.type.body, color = Kl.colors.ink)
-                KlButton(stringResource(R.string.check_source), { onSource(question.source.url) }, kind = ButtonKind.QUIET)
+                KlButton(stringResource(R.string.check_source), { onSource(question.source.url) }, Modifier.offset(x = -KlSpace.m), ButtonKind.QUIET)
             }
         }
     }
@@ -329,7 +330,7 @@ fun ReviewScreen(bank: QuestionBank, session: Session, onBack: () -> Unit, onRep
                     val report = stringResource(R.string.report_label, number + 1)
                     KlButton(
                         stringResource(R.string.report_mistake), { onReport(question.id) },
-                        Modifier.semantics { contentDescription = report }, ButtonKind.QUIET,
+                        Modifier.offset(x = -KlSpace.m).semantics { contentDescription = report }, ButtonKind.QUIET,
                     )
                 }
             }

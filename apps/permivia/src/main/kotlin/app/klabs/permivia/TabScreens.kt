@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.klabs.core.ads.KlabsNativeCard
@@ -119,9 +120,15 @@ fun PracticeScreen(
 @Composable
 private fun TopicCard(topic: Topic, learned: Int, total: Int, onClick: () -> Unit) {
     KlCard(onClick = onClick) {
-        Text(topicName(topic), style = Kl.type.title, color = Kl.colors.ink)
+        val label = stringResource(R.string.learned_label, learned, total)
+        Row(horizontalArrangement = Arrangement.spacedBy(KlSpace.m), verticalAlignment = Alignment.CenterVertically) {
+            Text(topicName(topic), Modifier.weight(1f), style = Kl.type.title, color = Kl.colors.ink)
+            Text(
+                stringResource(R.string.question_of, learned, total), Modifier.semantics { contentDescription = label },
+                style = Kl.type.bodyS, color = Kl.colors.inkMuted,
+            )
+        }
         RoadProgress(learned / total.toFloat())
-        Text(stringResource(R.string.learned_label, learned, total), style = Kl.type.bodyS, color = Kl.colors.inkMuted)
     }
 }
 
