@@ -2,18 +2,22 @@ package app.klabs.hourtally.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.klabs.hourtally.engine.Filing
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
+import java.io.IOException
 
 /** What the worker typed on the Deduction tab. Money is in cents; null means not given. */
 @Serializable
@@ -39,12 +43,14 @@ data class AppPrefs(
     val deduction: DeductionPrefs = DeductionPrefs(),
 )
 
-private val Context.hourPrefs: DataStore<Preferences> by preferencesDataStore("hourtally")
+private val Context.hourPrefs: DataStore<Preferences> by preferencesDataStore(
+    "hourtally", corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 class PrefsStore(private val store: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.hourPrefs)
 
-    val prefs: Flow<AppPrefs> = store.data.map(::read)
+    val prefs: Flow<AppPrefs> = store.data.catch { if (it is IOException) emit(emptyPreferences()) else throw it }.map(::read)
 
     suspend fun update(change: (AppPrefs) -> AppPrefs) {
         store.edit { p -> write(p, change(read(p))) }

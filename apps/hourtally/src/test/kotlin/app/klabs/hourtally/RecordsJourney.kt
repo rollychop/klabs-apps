@@ -116,6 +116,29 @@ class RecordsJourney {
         assertEquals(saved, shifts())
     }
 
+    /** A trigger that refuses new rows stands in for a phone without free storage. */
+    private fun fullPhone(table: String, full: Boolean) = context.openOrCreateDatabase("hourtally.db", Context.MODE_PRIVATE, null).use {
+        it.execSQL(if (full) "CREATE TRIGGER full_phone BEFORE INSERT ON $table BEGIN SELECT RAISE(FAIL, 'full'); END" else "DROP TRIGGER full_phone")
+    }
+
+    @Test fun aFullPhoneLosesNothing() = journey("Full phone", beforeLaunch = { Seed.with(it) }) {
+        step("Fill in a shift") { await("Add a past shift"); tap("Add a past shift"); await("Paid hours") }
+        fullPhone("shifts", true)
+        step("It can't be saved") { tap("Save shift"); await("That couldn't be saved. This phone may be out of storage."); await("Add shift") }
+        fullPhone("shifts", false)
+        assertEquals(0, shifts().size)
+        step("Try again") { messageGone(); tap("Save shift"); await("Shift saved: 8:00 hours") }
+        assertEquals(1, shifts().size)
+    }
+
+    @Test fun aFullPhoneAtSetup() = journey("Full phone at setup", beforeLaunch = { Seed.nothing(it) }) {
+        step("Set up") { await("Skip setup") }
+        fullPhone("jobs", true)
+        step("It can't be saved") { tap("Skip setup"); await("That couldn't be saved. This phone may be out of storage.") }
+        fullPhone("jobs", false)
+        step("Try again") { messageGone(); tap("Skip setup"); await("Clock in") }
+    }
+
     @Test fun rateAddedLater() {
         val now = System.currentTimeMillis()
         val old = Shift(1, 1, now - 30_000_000, now - 1_200_000, zone, rateMilli = 0)

@@ -183,7 +183,7 @@ fun JobEditor(existing: Job?, canDelete: Boolean, unrated: Int, vm: HourViewMode
         if (saved || ready == null) return
         saved = true
         asking = null
-        vm.saveJob(ready, select = existing == null, fillRates, onClose)
+        vm.saveJob(ready, select = existing == null, fillRates, failed = { saved = false }, onClose)
     }
     val change = { j: Job -> job = j; touched = true }
 

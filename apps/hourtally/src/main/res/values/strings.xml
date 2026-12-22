@@ -228,6 +228,7 @@
     <string name="msg_shift_deleted">Shift deleted</string>
     <string name="msg_export_saved">File saved</string>
     <string name="msg_backup_saved">Backup saved</string>
+    <string name="msg_not_saved">That couldn\'t be saved. This phone may be out of storage.</string>
     <string name="msg_write_failed">The file couldn\'t be saved. Try another place.</string>
     <string name="msg_restore_failed">That file isn\'t a HourTally backup this version can read. Nothing was changed.</string>
     <string name="msg_restored">Restored %1$s shifts</string>

@@ -1,6 +1,7 @@
 package app.klabs.hourtally.ui
 
 import android.app.Application
+import android.database.sqlite.SQLiteException
 import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
@@ -144,7 +145,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
 
     fun selectJob(id: Long) = launch { repository.updatePrefs { it.copy(currentJobId = id) } }
 
-    fun saveShift(shift: Shift, then: () -> Unit) = launch {
+    fun saveShift(shift: Shift, failed: () -> Unit, then: () -> Unit) = launch(failed) {
         repository.saveShift(shift)
         app.ads.recordAction()
         say(Message(R.string.msg_shift_saved, clockHours(PayEngine.workedMinutes(shift.work()))))
@@ -160,7 +161,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         if (!repository.undoDelete(shift)) say(Message(R.string.problem_overlap))
     }
 
-    fun saveJob(job: Job, select: Boolean = false, fillRates: Boolean = false, then: () -> Unit) = launch {
+    fun saveJob(job: Job, select: Boolean = false, fillRates: Boolean = false, failed: () -> Unit, then: () -> Unit) = launch(failed) {
         val id = repository.saveJob(job, fillRates)
         if (select) repository.updatePrefs { it.copy(currentJobId = id) }
         then()
@@ -267,8 +268,19 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         if (open == null) app.reminder.cancel() else app.reminder.schedule(open.startMillis, hours ?: repository.prefsNow().reminderHours)
     }
 
-    private fun launch(block: suspend () -> Unit) {
-        viewModelScope.launch { block() }
+    /** A full phone makes any write fail. The records stay as they were, the person is told, and [failed] lets them try again. */
+    private fun launch(failed: () -> Unit = {}, block: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                block()
+            } catch (_: IOException) {
+                say(Message(R.string.msg_not_saved))
+                failed()
+            } catch (_: SQLiteException) {
+                say(Message(R.string.msg_not_saved))
+                failed()
+            }
+        }
     }
 
     companion object {

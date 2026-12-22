@@ -44,7 +44,7 @@ class HourRepository(
 
     /** The first job. A second tap on the button changes nothing. */
     suspend fun finishSetup(job: Job) = setup.withLock {
-        if (prefsNow().onboarded) return@withLock
+        if (dao.allJobs().isNotEmpty()) return@withLock
         val id = saveJob(job)
         prefsStore.update { it.copy(onboarded = true, currentJobId = id) }
     }

@@ -83,13 +83,20 @@ class Outside(
 @Composable
 fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: SettingsActions, outside: Outside) {
     val state = vm.state.collectAsStateWithLifecycle().value ?: return
-    if (!state.prefs.onboarded || state.jobs.isEmpty()) {
-        KlAppFrame { Onboarding(vm) }
+    val snackbar = remember { SnackbarHostState() }
+    // Having a job is what counts, so setup can't come back when only the "done" mark failed to save.
+    if (state.jobs.isEmpty()) {
+        Messages(vm, snackbar) {}
+        KlAppFrame {
+            Box(Modifier.fillMaxSize()) {
+                Onboarding(vm)
+                MessageBar(snackbar, Modifier.align(Alignment.BottomCenter))
+            }
+        }
         return
     }
     val nav = rememberNavController()
     val route = nav.currentBackStackEntryAsState().value?.destination?.route?.substringBefore('?') ?: Routes.HOME
-    val snackbar = remember { SnackbarHostState() }
     Messages(vm, snackbar) { nav.go("${Routes.SHIFT}?id=$it") }
 
     val tabs = listOf(
@@ -150,10 +157,15 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
                 }
                 composable(Routes.SOURCES) { SourcesScreen(nav::back, outside.openWeb) }
             }
-            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(KlSpace.s)) {
-                Snackbar(it, containerColor = Kl.colors.ink, contentColor = Kl.colors.bg, actionColor = Kl.colors.bg)
-            }
+            MessageBar(snackbar, Modifier.align(Alignment.BottomCenter))
         }
+    }
+}
+
+@Composable
+private fun MessageBar(host: SnackbarHostState, modifier: Modifier) {
+    SnackbarHost(host, modifier.padding(KlSpace.s)) {
+        Snackbar(it, containerColor = Kl.colors.ink, contentColor = Kl.colors.bg, actionColor = Kl.colors.bg)
     }
 }
 

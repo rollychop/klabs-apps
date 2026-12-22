@@ -113,7 +113,7 @@ fun ShiftEditor(state: HourState, shift: Shift?, date: LocalDate?, forJob: Long,
                 if (!saved) {
                     saved = true
                     haptics.confirm()
-                    vm.saveShift(draft, onClose)
+                    vm.saveShift(draft, failed = { saved = false }, onClose)
                 }
             }, Modifier.fillMaxWidth(), enabled = ready)
         },
