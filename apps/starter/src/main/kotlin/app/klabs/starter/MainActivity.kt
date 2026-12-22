@@ -15,8 +15,8 @@ import app.klabs.core.appshell.rememberSettingsActions
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge() // Before super: see KlabsAds.start.
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         val app = application as App
         app.ads.start(this)
         setContent {

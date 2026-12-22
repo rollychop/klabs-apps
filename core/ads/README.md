@@ -16,7 +16,10 @@ ads = createKlabsAds(
     ),
 )
 
-// MainActivity.onCreate: asks for consent if required, then starts ads
+// MainActivity.onCreate. This order matters: the ads SDK can crash a launch if super comes first.
+enableEdgeToEdge()
+super.onCreate(savedInstanceState)
+// Asks for consent if required, then starts ads
 ads.start(this)
 setContent {
     CompositionLocalProvider(LocalKlabsAds provides ads) { AppTheme { KlabsAdsHost { App() } } }
