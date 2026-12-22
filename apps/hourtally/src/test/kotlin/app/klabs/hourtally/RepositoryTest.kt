@@ -1,7 +1,10 @@
 package app.klabs.hourtally
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import app.klabs.hourtally.data.AppPrefs
@@ -18,6 +21,7 @@ import app.klabs.hourtally.data.Shift
 import app.klabs.hourtally.data.StartChange
 import app.klabs.hourtally.engine.PayEngine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -32,6 +36,7 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.IOException
 import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
@@ -142,6 +147,17 @@ class RepositoryTest {
         assertEquals(ClockOut.Overlaps, repo.clockOut())
         assertTrue(repo.openNow() != null)
         assertEquals(1, repo.shifts.first().size)
+    }
+
+    @Test fun `a job is saved once even when the settings can't be`() = runBlocking {
+        val broken = object : DataStore<Preferences> {
+            override val data = flowOf(emptyPreferences())
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences = throw IOException("full")
+        }
+        val full = HourRepository(db.dao(), PrefsStore(broken))
+        full.finishSetup(job)
+        full.saveJob(job.copy(name = "Second"), select = true)
+        assertEquals(listOf("Dock", "Second"), full.jobs.first().map { it.name })
     }
 
     @Test fun `finishing setup twice makes one job`() = runBlocking {

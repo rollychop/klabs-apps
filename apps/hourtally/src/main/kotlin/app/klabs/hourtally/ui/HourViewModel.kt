@@ -162,8 +162,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun saveJob(job: Job, select: Boolean = false, fillRates: Boolean = false, failed: () -> Unit, then: () -> Unit) = launch(failed) {
-        val id = repository.saveJob(job, fillRates)
-        if (select) repository.updatePrefs { it.copy(currentJobId = id) }
+        repository.saveJob(job, select, fillRates)
         then()
     }
 

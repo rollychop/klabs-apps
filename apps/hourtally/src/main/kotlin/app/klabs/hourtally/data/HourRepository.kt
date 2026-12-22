@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.io.IOException
 import java.time.ZoneId
 
 /** What happened to the running clock. It only stops for [Saved] and [TooShort]. */
@@ -46,15 +47,24 @@ class HourRepository(
     suspend fun finishSetup(job: Job) = setup.withLock {
         if (dao.allJobs().isNotEmpty()) return@withLock
         val id = saveJob(job)
-        prefsStore.update { it.copy(onboarded = true, currentJobId = id) }
+        afterSaving { it.copy(onboarded = true, currentJobId = id) }
     }
 
-    /** [fillRates] also gives the job's rate to its shifts that have none. */
-    suspend fun saveJob(job: Job, fillRates: Boolean = false): Long {
+    /** [select] shows the job on the home screen. [fillRates] also gives its rate to its shifts that have none. */
+    suspend fun saveJob(job: Job, select: Boolean = false, fillRates: Boolean = false): Long {
         val id = if (job.id == 0L) dao.insertJob(job) else job.id.also { dao.updateJob(job) }
         if (fillRates) dao.fillMissingRates(id, job.rateMilli)
-        prefsStore.update { if (it.currentJobId == 0L) it.copy(currentJobId = id) else it }
+        afterSaving { if (select || it.currentJobId == 0L) it.copy(currentJobId = id) else it }
         return id
+    }
+
+    /** The job is already saved here. Failing now would make the person save it again and get two. */
+    private suspend fun afterSaving(change: (AppPrefs) -> AppPrefs) {
+        try {
+            prefsStore.update(change)
+        } catch (_: IOException) {
+            // The app falls back to a job that exists.
+        }
     }
 
     suspend fun deleteJob(job: Job) {
