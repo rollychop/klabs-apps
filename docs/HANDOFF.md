@@ -6,9 +6,10 @@ Updated 2026-12-22.
 - Build setup, convention plugins, `tools/new_app.py`, and the empty `apps/hourtally` with `apps/hourtally-engine`.
 - `core/designsystem`, `core/common`, `core/appshell`, and the full `apps/starter` built on them. Its shrunk release build works too.
 - `core/ads`: consent, banner, native, interstitial, app open and rewarded ads with limits, wired into `apps/starter`. How to use it: `core/ads/README.md`. Where ads may go: `docs/ads/PLACEMENT.md`.
+- `core/testing` and `.github/workflows/tests.yml`: end-to-end journeys with a screenshot at every step. Guide: `docs/TESTING.md`.
 
 ## Ads still to do
-- [ ] On a real phone: watch Google's test banner, native card and interstitial load and close (no emulator was available, so only the logic, layout and shrunk release build are checked)
+- [ ] On a real phone: tap through Google's test ads once. `TestAdsOnDeviceTest` already loads them on GitHub's emulator
 - [ ] Wire HourTally's placements from the table in `docs/ads/PLACEMENT.md`
 - [ ] Rohit: create the AdMob app and ad units, fill `apps/hourtally/ads.properties`, publish the two privacy messages
 
@@ -19,4 +20,3 @@ Updated 2026-12-22.
 
 ## Next
 - [ ] Not tried on a phone yet: screens are only checked in JVM tests
-- [ ] `core/testing`, CI

@@ -2,6 +2,7 @@ package app.klabs.core.ads
 
 import android.app.Activity
 import android.app.Application
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -63,7 +64,12 @@ interface KlabsAds {
  * [enabled]: a release build without real AdMob ids then runs with no ads at all.
  */
 fun createKlabsAds(app: Application, enabled: Boolean, config: AdsConfig): KlabsAds =
-    if (enabled) GoogleAds(app, config) else FakeAds(showPlaceholders = false)
+    when {
+        !enabled -> FakeAds(showPlaceholders = false)
+        // JVM tests can't run the ads SDK, so journeys show placeholders at real ad size.
+        Build.FINGERPRINT == "robolectric" -> FakeAds()
+        else -> GoogleAds(app, config)
+    }
 
 /** Defaults to no ads, so previews and tests need no setup. */
 val LocalKlabsAds = staticCompositionLocalOf<KlabsAds> { FakeAds(showPlaceholders = false) }
