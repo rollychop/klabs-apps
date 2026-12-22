@@ -25,7 +25,13 @@ data class AdsState(
 interface KlabsAds {
     val state: StateFlow<AdsState>
 
-    /** Ask for consent if needed, then start ads. Call from the main activity's onCreate. */
+    /**
+     * Ask for consent if needed, then start ads. Call from the main activity's onCreate.
+     *
+     * Every activity must call enableEdgeToEdge() before super.onCreate(). super.onCreate() tells the
+     * ads SDK about the activity, and the SDK then asks for its window on a background thread. If the
+     * window isn't built by then, two threads build it at once and the launch can crash.
+     */
     fun start(activity: Activity)
 
     /** Turn every ad off for good, for example after a purchase. */

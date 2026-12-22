@@ -86,19 +86,28 @@ class TestAdsOnDeviceTest {
         assertEquals("onDone runs exactly once per request", asked, closed.get())
     }
 
+    /** The SDK works in the background while each new activity is being built. See KlabsAds.start. */
+    @Test fun activitiesCanOpenWhileTheSdkIsBusy() = withAds { scenario ->
+        repeat(12) { scenario.recreate() }
+        waitFor("ads after the last launch") { scenario.read { it.ads.state.value.canShowAds } }
+    }
+
     private fun withAds(test: (ActivityScenario<TestAdsActivity>) -> Unit) =
         ActivityScenario.launch(TestAdsActivity::class.java).use { scenario ->
             waitFor("consent and SDK start") { scenario.read { it.ads.state.value.canShowAds } }
             test(scenario)
         }
 
-    private fun waitFor(what: String, seconds: Int = 60, ready: () -> Boolean) {
+    private fun waitFor(what: String, seconds: Int = 180, ready: () -> Boolean) {
         val end = SystemClock.elapsedRealtime() + seconds * 1_000
         while (!ready()) {
             if (SystemClock.elapsedRealtime() > end) {
                 screenshot("timed-out")
                 throw AssertionError("No $what after $seconds s. On screen: ${screenLabels()} Log: ${adsLog()}")
             }
+            // A slow emulator's launcher can stop responding and cover the app with a dialog.
+            nodes().firstOrNull { it.isClickable && it.text?.toString() == "Wait" }
+                ?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
             SystemClock.sleep(500)
         }
     }

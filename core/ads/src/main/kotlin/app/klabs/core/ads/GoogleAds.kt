@@ -114,8 +114,7 @@ internal class GoogleAds(private val app: Application, internal val config: AdsC
     private fun onConsentKnown() {
         if (consent.canRequestAds() && !store.adsRemoved && !initStarted) {
             initStarted = true
-            // The SDK loads WebView, which changes the app's resources. Doing that while the first
-            // screen is being built can crash it, so wait until the main thread has nothing to do.
+            // Starting the SDK is heavy, so let the first screen appear before it.
             Looper.getMainLooper().queue.addIdleHandler {
                 initialize()
                 false
