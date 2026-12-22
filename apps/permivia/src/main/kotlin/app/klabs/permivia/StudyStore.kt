@@ -61,12 +61,13 @@ class StudyStore(context: Context) {
 
     suspend fun save(study: Study) {
         store.edit { p ->
+            p.clear()
             study.language?.let { p[LANGUAGE] = it.code }
             p[WELCOMED] = study.welcomed
             p[PROGRESS] = study.progress.encode()
             Slot.entries.forEach { slot ->
                 val session = study.sessions[slot]
-                if (session == null) p.remove(slot.key) else p[slot.key] = session.encode()
+                if (session != null) p[slot.key] = session.encode()
             }
             p[MOCKS] = study.mocks.joinToString(",") { "${it.right}/${it.size}" }
         }

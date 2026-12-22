@@ -72,17 +72,18 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
     )
     val onReview = Slot.entries.any { Routes.review(it) == route }
 
-    /** Leaves a finished set. The rating card and an ad never follow each other. */
-    fun leaveResult(slot: Slot) {
+    fun leave(slot: Slot) {
+        nav.popBackStack(if (slot == Slot.PRACTICE) Routes.PRACTICE else Routes.MOCK, inclusive = false)
+    }
+
+    /** "Done" on a result. The rating card and an ad never follow each other, and Back shows neither. */
+    fun finish(slot: Slot) {
         val session = study.sessions[slot]
         val goodMoment = session != null && session.mode == Mode.MOCK && session.passed
-        fun leave() {
-            nav.popBackStack(nav.graph.startDestinationRoute.takeIf { slot == Slot.PRACTICE } ?: Routes.MOCK, inclusive = false)
-        }
-        if (activity == null) return leave()
+        if (activity == null) return leave(slot)
         scope.launch {
-            if (goodMoment && app.reviewPrompt.onGoodMoment(activity)) leave()
-            else app.ads.maybeShowInterstitial(activity, Ads.SetFinished, ::leave)
+            if (goodMoment && app.reviewPrompt.onGoodMoment(activity)) leave(slot)
+            else app.ads.maybeShowInterstitial(activity, Ads.SetFinished) { leave(slot) }
         }
     }
 
@@ -137,9 +138,9 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
                     }
                 }
                 composable(Routes.result(slot)) {
-                    BackHandler { leaveResult(slot) }
+                    BackHandler { leave(slot) }
                     WithSession(study, slot, nav) { session ->
-                        ResultScreen(app.bank, session, { nav.navigate(Routes.review(slot)) }, { leaveResult(slot) })
+                        ResultScreen(app.bank, session, { nav.navigate(Routes.review(slot)) }, { finish(slot) })
                     }
                 }
                 composable(Routes.review(slot)) {
