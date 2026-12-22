@@ -179,7 +179,7 @@ private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSo
         verticalArrangement = Arrangement.spacedBy(KlSpace.m),
     ) {
         question.sign?.let { RoadSign[it] }?.let { sign ->
-            RoadSignImage(sign, signLook(sign), Modifier.size(176.dp).align(Alignment.CenterHorizontally).padding(vertical = KlSpace.s))
+            RoadSignImage(sign, signLook(sign), Modifier.size(156.dp).align(Alignment.CenterHorizontally).padding(vertical = KlSpace.s))
         }
         Text(spoken(words.prompt), Modifier.padding(bottom = KlSpace.xs), style = Kl.type.title, color = Kl.colors.ink)
         Column(Modifier.selectableGroup(), Arrangement.spacedBy(KlSpace.s)) {

@@ -119,26 +119,4 @@
     <string name="plate_pennant">Banderín amarillo que apunta a la derecha</string>
     <string name="plate_crossbuck">Dos tablas blancas cruzadas</string>
     <string name="plate_slow">Triángulo anaranjado con borde rojo</string>
-
-    <!-- The shared screens' text, which core has only in English. -->
-    <string name="kl_settings">Ajustes</string>
-    <string name="kl_look">Apariencia</string>
-    <string name="kl_theme">Tema</string>
-    <string name="kl_reduce_motion">Reducir movimiento</string>
-    <string name="kl_system">Sistema</string>
-    <string name="kl_light">Claro</string>
-    <string name="kl_dark">Oscuro</string>
-    <string name="kl_on">Sí</string>
-    <string name="kl_off">No</string>
-    <string name="kl_vibration">Vibración</string>
-    <string name="kl_about">Acerca de</string>
-    <string name="kl_rate">Calificar %1$s</string>
-    <string name="kl_share">Compartir %1$s</string>
-    <string name="kl_share_message">Uso esta app:</string>
-    <string name="kl_email">Escribir a soporte</string>
-    <string name="kl_privacy">Política de privacidad</string>
-    <string name="kl_ad_privacy">Opciones de privacidad de anuncios</string>
-    <string name="kl_version">%1$s %2$s</string>
-    <string name="kl_back">Atrás</string>
-    <string name="klabs_ad_badge">Anuncio</string>
 </resources>
