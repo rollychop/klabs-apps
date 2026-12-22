@@ -84,7 +84,7 @@ Per session: banner 1.2 x $0.70, native 0.3 x $3.50, interstitial 0.1 x $9 = $2.
 | "Done" on the result of a set of 10 or more | Interstitial, if the limits allow; never on Back | `set_finished_interstitial` |
 
 - Learners study for days, not months, so the grace period is one session instead of three days. All other limits are the defaults.
-- Everyone gets the teen ad treatment and G-rated ads, because permits start at 15 and a half. Meta's adapter does not pass the teen setting on, so keep Permivia out of Meta mediation groups until Rohit decides: see "Meta and learners under 18" in `store/permivia/play-console-answers.md`.
+- Everyone gets the teen ad treatment and G-rated ads, because permits start at 15 and a half. Meta's adapter does not pass the teen setting on, and Rohit chose to use both networks anyway: see "Meta and learners under 18" in `store/permivia/play-console-answers.md`.
 
 ## AdMob console
 

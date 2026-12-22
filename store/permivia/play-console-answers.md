@@ -8,7 +8,7 @@ Checked on 2026-12-22 against the code and the merged release manifest. The answ
 - [ ] Have a fluent Spanish speaker read the questions and the app text.
 - [ ] Create the AdMob app with one banner, one native and one interstitial unit, and put the ids in `apps/permivia/ads.properties`.
 - [ ] In AdMob, publish a European regulations message and a US states message, or the choices the privacy policy describes won't appear. Add Meta to the ad partners of both.
-- [ ] Decide about Meta ads in this app: see "Meta and learners under 18" below. Until then, don't add Permivia to a Meta mediation group in AdMob.
+- [ ] After launch, set up Meta in AdMob (steps in `docs/ads/PLACEMENT.md`). Rohit chose Google and Meta together on 2026-12-23. Read "Meta and learners under 18" below first.
 - [ ] Switch on GitHub Pages (`main`, `/docs`) so that the privacy page is live.
 - [ ] Ask the DMV whether the written test is still offered in Spanish. If not, change the listing.
 - [ ] From 1 January 2027, California's AB 1043 (age signals) may apply. Check what Play asks developers to do.
@@ -44,7 +44,7 @@ Meta's SDK starts with the ads even before Meta is set up in AdMob, so these ans
 - **Meta allows it.** Its [age rules](https://developers.facebook.com/documentation/audience-network/optimization/best-practices/coppa) restrict apps for children under 13. They say nothing about ages 13 to 17.
 - **Google's teen setting does not reach Meta.** In the adapter we use (6.22.1.0), only the child setting changes what Meta is told. This was read in the adapter's code. So Meta is not told that a user may be a teenager, and nothing we send asks it to turn off personalized ads for that reason.
 - **What still protects learners:** Limited Data Use is always on, and Meta applies it in US states with a privacy law, California included. California also asks for opt-in before selling or sharing the data of someone known to be under 16. The app never asks for age.
-- **Recommended (judgement):** launch with Google's ads only, and add Meta later if a lawyer or Rohit is comfortable with the point above. HourTally has no such question.
+- **Decision (Rohit, 2026-12-23):** use both networks, with a switch. To stop Meta without an app update, pause its mediation groups in AdMob.
 - Before Meta is on outside the US, check in AdMob's ad inspector that a refusal in the European form stops Meta's bid.
 
 Recheck [Google's ads SDK data disclosure](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure) before submitting.

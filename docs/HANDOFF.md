@@ -17,7 +17,7 @@ Updated 2026-12-22.
 - All rules were checked on 2026-12-22, including two laws that change on 2027-01-01 (AB 435 child restraints, AB 2746 failure to appear). When a rule changes, also update `sources_checked` in both string files.
 - [ ] Rohit: the "Before the first upload" list in `store/permivia/play-console-answers.md`
 - [ ] Try it on a real phone: TalkBack in both languages, Google's test ads
-- [ ] Rohit: decide whether Permivia shows Meta ads. The teen setting does not reach Meta (`store/permivia/play-console-answers.md`)
+- [ ] Rohit chose Google and Meta ads together, switchable (2026-12-23). The ads thread is adding the per-app switch to `core/ads`; then set both on in Permivia and re-test
 - Other states go inside this app, not into one app per state
 
 ## Ads still to do
