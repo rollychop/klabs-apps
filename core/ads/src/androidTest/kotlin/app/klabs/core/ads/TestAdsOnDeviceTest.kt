@@ -105,6 +105,8 @@ class TestAdsOnDeviceTest {
                 screenshot("timed-out")
                 throw AssertionError("No $what after $seconds s. On screen: ${screenLabels()} Log: ${adsLog()}")
             }
+            // With a compose rule, the screen only updates when the test asks it to.
+            compose.waitForIdle()
             // A slow emulator's launcher can stop responding and cover the app with a dialog.
             nodes().firstOrNull { it.isClickable && it.text?.toString() == "Wait" }
                 ?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
