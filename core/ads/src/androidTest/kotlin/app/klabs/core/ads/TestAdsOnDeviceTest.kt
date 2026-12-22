@@ -8,6 +8,7 @@ import android.os.Process
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -57,7 +58,13 @@ class TestAdsOnDeviceTest {
         SystemClock.sleep(3_000)
         screenshot("interstitial")
         waitFor("return from the interstitial") {
-            instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+            // People close it with the ad's own button; Back is the fallback.
+            val close = nodes().firstOrNull {
+                it.isClickable && "${it.contentDescription} ${it.text}".contains("close", ignoreCase = true)
+            }
+            if (close?.performAction(AccessibilityNodeInfo.ACTION_CLICK) != true) {
+                instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+            }
             SystemClock.sleep(1_000)
             closed.get() == asked
         }
@@ -76,7 +83,7 @@ class TestAdsOnDeviceTest {
         while (!ready()) {
             if (SystemClock.elapsedRealtime() > end) {
                 screenshot("timed-out")
-                throw AssertionError("No $what after $seconds s. Log:\n${adsLog()}")
+                throw AssertionError("No $what after $seconds s. On screen: ${screenLabels()} Log: ${adsLog()}")
             }
             SystemClock.sleep(500)
         }
@@ -86,8 +93,20 @@ class TestAdsOnDeviceTest {
     private fun adsLog(): String {
         val out = instrumentation.uiAutomation.executeShellCommand("logcat -d --pid=${Process.myPid()} -v brief")
         return ParcelFileDescriptor.AutoCloseInputStream(out).bufferedReader().readLines()
-            .filter { "KlabsAds" in it || "Ads" in it.substringBefore("(") || "AndroidRuntime" in it }
-            .takeLast(60).joinToString("\n")
+            .filter { "Ads" in it.substringBefore("(") && "Network" !in it.substringBefore("(") }
+            .takeLast(40).joinToString(" | ") { it.take(300) } // One line, because CI prints only the first.
+    }
+
+    private fun screenLabels(): List<String> = nodes().mapNotNull { node ->
+        (node.contentDescription ?: node.text)?.let { "$it${if (node.isClickable) " (tappable)" else ""}" }
+    }.take(40).toList()
+
+    private fun nodes(): Sequence<AccessibilityNodeInfo> {
+        fun AccessibilityNodeInfo.tree(): Sequence<AccessibilityNodeInfo> = sequence {
+            yield(this@tree)
+            for (i in 0 until childCount) getChild(i)?.let { yieldAll(it.tree()) }
+        }
+        return instrumentation.uiAutomation.rootInActiveWindow?.tree().orEmpty()
     }
 
     private fun <T : Any> ActivityScenario<TestAdsActivity>.read(block: (TestAdsActivity) -> T): T {
