@@ -11,6 +11,7 @@ import java.util.Properties
  *
  * `apps/<name>/ads.properties` holds the real AdMob ids. Debug builds always use Google's test ids.
  * A release build without real ids has ads switched off, so test ads can never ship.
+ * `native`, `appOpen` and `rewarded` are optional: a format left out is off in release.
  */
 class KlabsAppPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
@@ -73,7 +74,8 @@ class KlabsAppPlugin : Plugin<Project> {
                     if (project.file("proguard-rules.pro").exists()) proguardFiles("proguard-rules.pro")
                     val real = AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
                     val complete = real.values.all { it.isNotEmpty() }
-                    adIds(if (complete) real else TEST_IDS, enabled = complete)
+                    val optional = OPTIONAL_AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
+                    adIds(if (complete) real + optional else TEST_IDS, enabled = complete)
                 }
             }
         }
@@ -95,16 +97,23 @@ class KlabsAppPlugin : Plugin<Project> {
         buildConfigField("String", "ADMOB_APP_ID", "\"${ids.getValue("appId")}\"")
         buildConfigField("String", "ADMOB_BANNER_ID", "\"${ids.getValue("banner")}\"")
         buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${ids.getValue("interstitial")}\"")
+        buildConfigField("String", "ADMOB_NATIVE_ID", "\"${ids.getValue("native")}\"")
+        buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"${ids.getValue("appOpen")}\"")
+        buildConfigField("String", "ADMOB_REWARDED_ID", "\"${ids.getValue("rewarded")}\"")
     }
 
     private companion object {
         val AD_KEYS = listOf("appId", "banner", "interstitial")
+        val OPTIONAL_AD_KEYS = listOf("native", "appOpen", "rewarded")
 
         /** Google's public test ids: https://developers.google.com/admob/android/test-ads */
         val TEST_IDS = mapOf(
             "appId" to "ca-app-pub-3940256099942544~3347511713",
             "banner" to "ca-app-pub-3940256099942544/9214589741",
             "interstitial" to "ca-app-pub-3940256099942544/1033173712",
+            "native" to "ca-app-pub-3940256099942544/2247696110",
+            "appOpen" to "ca-app-pub-3940256099942544/9257395921",
+            "rewarded" to "ca-app-pub-3940256099942544/5224354917",
         )
     }
 }
