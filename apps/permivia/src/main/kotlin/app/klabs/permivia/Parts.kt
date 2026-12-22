@@ -117,13 +117,14 @@ fun SignPanel(modifier: Modifier = Modifier, plain: Boolean = false, content: @C
     )
 }
 
-/** Opens an email about one question. Nothing about the person is added. */
-fun App.reportMistake(questionId: String) {
+/** Opens an email about one question. Nothing about the person is added. False when the phone has no email app. */
+fun App.reportMistake(questionId: String): Boolean {
     val subject = Uri.encode("Permivia ${BuildConfig.VERSION_NAME}: $questionId")
     val email = Intent(Intent.ACTION_SENDTO, "mailto:${info.supportEmail}?subject=$subject".toUri())
-    try {
+    return try {
         startActivity(email.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        true
     } catch (_: ActivityNotFoundException) {
-        // No email app on this phone.
+        false
     }
 }

@@ -36,15 +36,15 @@ s ¿Qué le dice esta señal sobre la calle a la que va a entrar?|Todo el tráfi
 e What does the number on this sign mean?|The fastest you may legally drive there in good conditions|The slowest speed allowed on the road|The speed you must keep at all times, whatever the weather|A posted limit is a maximum for good conditions. In rain, fog or heavy traffic the safe and legal speed is lower.
 s ¿Qué significa el número de esta señal?|Lo más rápido que puede ir legalmente en buenas condiciones|La velocidad mínima permitida en la vía|La velocidad que debe mantener siempre, sin importar el clima|El límite indicado es un máximo para buenas condiciones. Con lluvia, neblina o mucho tráfico, la velocidad segura y legal es menor.
 @sg-12 laws1 school
-e What does a five-sided sign like this warn you about?|A school is near and children may be crossing|A playground is closed to vehicles|A hospital entrance is ahead|Only school signs have this five-sided shape, so you can recognize it before you can read it.
-s ¿De qué le advierte una señal de cinco lados como esta?|Hay una escuela cerca y pueden cruzar niños|Un parque infantil está cerrado a los vehículos|Más adelante está la entrada de un hospital|Solo las señales escolares tienen esta forma de cinco lados, así que puede reconocerla antes de leerla.
+e What does a five-sided sign like this warn you about?|A school is near and children may be crossing|A playground is closed to vehicles|A hospital entrance is ahead|A yellow-green sign with this shape is used for schools, so you can recognize it before you can read it.
+s ¿De qué le advierte una señal de cinco lados como esta?|Hay una escuela cerca y pueden cruzar niños|Un parque infantil está cerrado a los vehículos|Más adelante está la entrada de un hospital|Una señal amarilla verdosa con esta forma se usa para escuelas, así que puede reconocerla antes de leerla.
 @sg-13 laws1 ped
 e What should you expect after this sign?|People crossing the road|A sidewalk under construction|A street closed to cars|A yellow or yellow-green diamond warns of a condition ahead. This one means people may cross, so slow down and look for them.
 s ¿Qué debe esperar después de esta señal?|Personas cruzando la calle|Una banqueta en construcción|Una calle cerrada a los autos|Un rombo amarillo o amarillo verdoso advierte de algo más adelante. Este indica que puede cruzar gente: baje la velocidad y esté atento.
-@sg-14 laws1 bike
+@sg-14 mutcd bike
 e What does this sign warn you about?|Bicycles may be on or crossing the road|Bicycles are not allowed past this point|A bicycle shop or rental is nearby|It is a warning sign, not a ban. Riders may be sharing or crossing the road, so give them space.
 s ¿De qué le advierte esta señal?|Puede haber bicicletas en la vía o cruzándola|No se permiten bicicletas a partir de aquí|Hay una tienda o renta de bicicletas cerca|Es una señal de advertencia, no una prohibición. Puede haber ciclistas en la vía o cruzando: deles espacio.
-@sg-15 laws2 deer
+@sg-15 mutcd deer
 e You see this sign at dusk on a rural road. What is the best response?|Slow down and watch both sides of the road|Turn on your emergency flashers|Keep your speed and sound the horn often|The sign marks places where deer often cross. If you see one, expect more behind it.
 s Ve esta señal al anochecer en un camino rural. ¿Qué es lo mejor?|Bajar la velocidad y vigilar ambos lados del camino|Encender las luces intermitentes de emergencia|Mantener la velocidad y tocar el claxon seguido|La señal marca lugares donde suelen cruzar venados. Si ve uno, espere que vengan más detrás.
 @sg-16 laws1 rr_advance
@@ -101,7 +101,7 @@ s ¿De dónde podría salir un vehículo frente a usted?|De un camino que se une
 @sg-33 mutcd t_int
 e What will you have to do where this road meets the next one?|Turn left or turn right|Go straight across|Take the lane in the middle|Your road ends at the crossing road. Slow down early and choose a direction.
 s ¿Qué tendrá que hacer donde este camino se une al siguiente?|Dar vuelta a la izquierda o a la derecha|Seguir derecho y cruzar|Tomar el carril del centro|Su camino termina en la calle que cruza. Baje la velocidad con tiempo y elija una dirección.
-@sg-34 laws1 roundabout
+@sg-34 mutcd roundabout
 e What should you be ready to do after this sign?|Yield to traffic already in the circle and go around to the right|Stop and wait for a green arrow|Stop at the edge and wait until the whole circle is completely empty|Traffic in a roundabout moves counter-clockwise. Those already in it go first.
 s ¿Qué debe estar listo para hacer después de esta señal?|Ceder el paso a quienes ya circulan y entrar por la derecha|Detenerse y esperar una flecha verde|Detenerse en la orilla y esperar a que toda la glorieta quede vacía|En una glorieta se circula en sentido contrario a las manecillas del reloj. Quienes ya están dentro pasan primero.
 @sg-35 laws2 workers
@@ -124,16 +124,16 @@ e You see this pennant on the left side of a two-lane road. What does it mean?|F
 s Ve este banderín a la izquierda de un camino de dos carriles. ¿Qué significa?|Desde aquí no puede cruzar para rebasar a otro vehículo|Aquí se permiten vueltas a la izquierda|El camino está por ampliarse y podrá rebasar por ambos lados|Es la única señal con forma de banderín acostado. Marca dónde empieza una zona de no rebasar.
 @sg-41 mutcd narrow_bridge
 e What should you do when you see this sign?|Slow down and be ready to let an oncoming vehicle cross first|Stop on the bridge if a truck is coming|Keep to the center line so that nobody can enter from the other side|The bridge is narrower than the road. Keep right, slow down and give way if there is not enough room for two.
-s ¿Qué debe hacer al ver esta señal?|Bajar la velocidad y dejar que cruce primero quien viene de frente|Detenerse en el puente si viene un camión|Ir por la línea central para que nadie pueda entrar del otro lado|El puente es más angosto que el camino. Manténgase a la derecha, frene y ceda el paso si no caben los dos.
+s ¿Qué debe hacer al ver esta señal?|Bajar la velocidad y estar listo para dejar que cruce primero quien viene de frente|Detenerse en el puente si viene un camión|Ir por la línea central para que nadie pueda entrar del otro lado|El puente es más angosto que el camino. Manténgase a la derecha, frene y ceda el paso si no caben los dos.
 @sg-42 mutcd low_clearance
 e Who needs to pay the most attention to this sign?|Drivers of tall trucks, campers and buses|Drivers of small cars|Drivers with more than two passengers|The number is the height available under the bridge or tunnel. A taller vehicle will hit it.
 s ¿Quién debe prestar más atención a esta señal?|Conductores de camiones altos, casas rodantes y autobuses|Conductores de autos pequeños|Conductores con más de dos pasajeros|El número es la altura disponible bajo el puente o túnel. Un vehículo más alto chocará con él.
 @sg-43 laws2 slow_vehicle
 e You see this triangle on the back of a vehicle ahead. What does it tell you?|The vehicle normally travels at 25 mph or less|The vehicle is about to turn left|The vehicle is carrying a load that could explode|The orange and red triangle marks slow vehicles such as tractors and road equipment. You will close the gap quickly.
-s Ve este triángulo atrás de un vehículo. ¿Qué le indica?|El vehículo normalmente circula a 25 mph o menos|El vehículo está por dar vuelta a la izquierda|El vehículo lleva una carga que podría explotar|El triángulo anaranjado y rojo marca vehículos lentos, como tractores y maquinaria vial. Lo alcanzará muy rápido.
+s Ve este triángulo en la parte de atrás de un vehículo que va adelante. ¿Qué le indica?|El vehículo normalmente circula a 25 mph o menos|El vehículo está por dar vuelta a la izquierda|El vehículo lleva una carga que podría explotar|El triángulo anaranjado y rojo marca vehículos lentos, como tractores y maquinaria vial. Lo alcanzará muy rápido.
 @sg-44 nav2 disabled_parking
-e Who may park in a space with this sign?|Drivers with a disabled person placard or plate|Anyone, for up to ten minutes|Anyone, as long as the driver stays inside|The space is reserved. A short stop or a driver who stays in the car does not make it legal.
-s ¿Quién puede estacionarse en un espacio con esta señal?|Quien tenga placa o distintivo para personas con discapacidad|Cualquiera, por un máximo de diez minutos|Cualquiera, si el conductor se queda adentro|El espacio está reservado. Una parada corta o quedarse en el auto no lo hace legal.
+e Your aunt has a disabled placard, but she is at home today. May you use it to park at this sign?|No, only when you are driving her|Yes, if you are back within ten minutes|Yes, because the placard belongs to your family|The placard goes with the person, not the car. Using it without them can bring a fine and cost them the placard.
+s Su tía tiene un distintivo de discapacidad, pero hoy está en casa. ¿Puede usarlo para estacionarse junto a esta señal?|No, solo cuando la lleva a ella|Sí, si regresa en menos de diez minutos|Sí, porque el distintivo es de su familia|El distintivo es de la persona, no del auto. Usarlo sin ella puede costarle una multa a usted y el distintivo a ella.
 @sg-45 mutcd exit_guide
 e What do green signs like this one do?|Give directions, distances and exits|Warn of danger ahead|Tell you about a law you must obey|Green is for guidance. Red bans or stops, yellow warns, and white with black gives a rule.
 s ¿Qué hacen las señales verdes como esta?|Dan direcciones, distancias y salidas|Advierten de un peligro más adelante|Informan de una ley que debe obedecer|El verde es para orientar. El rojo prohíbe o detiene, el amarillo advierte y el blanco con negro da una regla.
@@ -168,8 +168,8 @@ s ¿Qué significa normalmente una señal amarilla en forma de rombo?|Hay un pel
 e A white rectangular sign with black letters usually tells you:|A rule you have to follow|The name of a nearby town|Where to find gas and food|White signs with black text, such as speed limits, state traffic rules.
 s Una señal blanca rectangular con letras negras normalmente le indica:|Una regla que debe obedecer|El nombre de un pueblo cercano|Dónde hay gasolina y comida|Las señales blancas con texto negro, como los límites de velocidad, indican reglas de tránsito.
 @sg-56 mutcd -
-e Which color is used for signs in road work areas?|Orange|Blue|Green|Orange is kept for construction and maintenance, so it stands out from permanent signs.
-s ¿Qué color se usa en las señales de zonas de obras?|Anaranjado|Azul|Verde|El anaranjado se reserva para construcción y mantenimiento, para que se distinga de las señales permanentes.
+e You see a brown sign beside the road. What is it most likely showing?|The way to a park or a place to visit|A section of road that is under repair|A lane that is only for buses|Brown is used for recreation and culture, such as parks, campgrounds and historic sites.
+s Ve una señal de color café junto al camino. ¿Qué es lo más probable que indique?|Cómo llegar a un parque o lugar turístico|Un tramo del camino en reparación|Un carril solo para autobuses|El café se usa para recreación y cultura, como parques, campamentos y sitios históricos.
 @sg-57 mutcd -
 e You can see only the back of a sign, and it has eight sides. What does it tell drivers facing it?|To stop|To yield|To watch for a school|No other sign has eight sides. You can tell who has to stop at a crossing even from behind.
 s Solo ve la parte de atrás de una señal y tiene ocho lados. ¿Qué les indica a quienes la ven de frente?|Que se detengan|Que cedan el paso|Que tengan cuidado por una escuela|Ninguna otra señal tiene ocho lados. Así puede saber quién debe detenerse en un cruce, incluso desde atrás.

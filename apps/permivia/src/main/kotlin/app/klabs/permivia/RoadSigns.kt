@@ -194,8 +194,8 @@ class RoadSign private constructor(
             s(
                 "center_turn", SignKind.RULE, "Center lane for left turns", "Carril central para vuelta a la izquierda",
                 rule(
-                    line("M58,66V48Q58,38 48,38H45", 6f), head(33, 38, -90, 8),
-                    line("M42,22V42Q42,54 52,54H55", 6f), head(67, 54, 90, 8),
+                    line("M58,69V62Q58,55 50,55H46", 6f), head(34, 55, -90, 8),
+                    line("M42,21V28Q42,35 50,35H54", 6f), head(66, 35, 90, 8),
                     words = listOf(Words("CENTER", 14f, 10f), Words("LANE", 77f, 10f), Words("ONLY", 87.5f, 10f)),
                 ),
             ),
@@ -321,7 +321,7 @@ class RoadSign private constructor(
                     line("M70,52A20,20 0 0 0 69,44", 6f), head(66, 33, -30, 8),
                 ),
             ),
-            s("narrow_bridge", SignKind.WARNING, "Narrow bridge", "Puente angosto", warning(words = listOf(Words("NARROW", 42f, 16f), Words("BRIDGE", 61f, 16f)))),
+            s("narrow_bridge", SignKind.WARNING, "Narrow bridge", "Puente angosto", warning(words = listOf(Words("NARROW", 43f, 13.5f), Words("BRIDGE", 59f, 13.5f)))),
             s(
                 "low_clearance", SignKind.WARNING, "Low clearance", "Altura limitada",
                 warning(Mark("M50,16L60,28H40zM50,84L60,72H40z"), words = listOf(Words("12'-6\"", 51f, 23f))),

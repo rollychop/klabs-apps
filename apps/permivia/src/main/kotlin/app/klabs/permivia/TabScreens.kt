@@ -140,6 +140,13 @@ fun MockScreen(
     onRestart: () -> Unit,
     onStart: (Int) -> Unit,
 ) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    if (asking) {
+        ConfirmDialog(
+            stringResource(R.string.restart_title), stringResource(R.string.restart_body), stringResource(R.string.mock_restart),
+            onDismiss = { asking = false }, onConfirm = onRestart,
+        )
+    }
     KlPage(stringResource(R.string.tab_mock)) {
         if (running != null) {
             SignPanel {
@@ -147,7 +154,7 @@ fun MockScreen(
                 RoadProgress(running.index / running.items.size.toFloat(), Modifier.padding(vertical = KlSpace.xs), onYellow = true)
             }
             KlButton(stringResource(R.string.continue_set, running.index + 1, running.items.size), onContinue, Modifier.fillMaxWidth())
-            KlButton(stringResource(R.string.mock_restart), onRestart, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
+            KlButton(stringResource(R.string.mock_restart), { asking = true }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
         } else {
             Text(stringResource(R.string.mock_intro), style = Kl.type.body, color = Kl.colors.ink)
             TestCard(stringResource(R.string.mock_short), Picker.SHORT_MOCK, onStart)
@@ -248,21 +255,26 @@ fun StudySettings(onLanguage: (Language) -> Unit, onSources: () -> Unit, onErase
         KlRow(stringResource(R.string.settings_erase), { asking = true })
     }
     if (asking) {
-        // Read here: inside a dialog, strings come from the phone's language instead of the chosen one.
-        val title = stringResource(R.string.erase_title)
-        val body = stringResource(R.string.erase_body)
-        val erase = stringResource(R.string.erase_confirm)
-        val cancel = stringResource(R.string.cancel)
-        AlertDialog(
-            onDismissRequest = { asking = false },
-            title = { Text(title, style = Kl.type.title) },
-            text = { Text(body, style = Kl.type.body) },
-            confirmButton = {
-                TextButton({ asking = false; onErase() }) { Text(erase, style = Kl.type.label, color = Kl.colors.error) }
-            },
-            dismissButton = { TextButton({ asking = false }) { Text(cancel, style = Kl.type.label, color = Kl.colors.ink) } },
+        ConfirmDialog(
+            stringResource(R.string.erase_title), stringResource(R.string.erase_body), stringResource(R.string.erase_confirm),
+            onDismiss = { asking = false }, onConfirm = onErase,
         )
     }
+}
+
+/** Takes finished text: inside a dialog, strings come from the phone's language instead of the chosen one. */
+@Composable
+private fun ConfirmDialog(title: String, body: String, confirm: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    val cancel = stringResource(R.string.cancel)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title, style = Kl.type.title) },
+        text = { Text(body, style = Kl.type.body) },
+        confirmButton = {
+            TextButton({ onDismiss(); onConfirm() }) { Text(confirm, style = Kl.type.label, color = Kl.colors.error) }
+        },
+        dismissButton = { TextButton(onDismiss) { Text(cancel, style = Kl.type.label, color = Kl.colors.ink) } },
+    )
 }
 
 private const val HANDBOOK_URL = "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/"

@@ -16,6 +16,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -50,6 +52,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,7 +88,9 @@ import app.klabs.permivia.engine.Mode
 import app.klabs.permivia.engine.Question
 import app.klabs.permivia.engine.QuestionBank
 import app.klabs.permivia.engine.Session
-import kotlinx.coroutines.delay
+import app.klabs.permivia.engine.Topic
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withTimeoutOrNull
 
 @Composable
 fun QuestionScreen(
@@ -93,9 +98,10 @@ fun QuestionScreen(
     session: Session,
     onClose: () -> Unit,
     onLanguage: (Language) -> Unit,
-    onChoose: (Int) -> Unit,
+    onChoose: (questionId: String, answer: Int) -> Unit,
     onNext: () -> Unit,
     onSource: (String) -> Unit,
+    onReport: (String) -> Unit,
 ) {
     // While the result page slides in, the finished set keeps showing its last question.
     val index = session.index.coerceAtMost(session.items.size - 1)
@@ -130,9 +136,10 @@ fun QuestionScreen(
             ) { i ->
                 val item = session.items[i]
                 val question = bank[item.questionId] ?: return@AnimatedContent
-                QuestionBody(question, item, session.mode != Mode.MOCK && item.chosen != null, onSource) { answer ->
+                QuestionBody(question, item, session.mode != Mode.MOCK && item.chosen != null, onSource, onReport) { answer ->
+                    if (i != index) return@QuestionBody
                     if (session.mode == Mode.MOCK) haptics.tick() else if (answer == 0) haptics.confirm() else haptics.reject()
-                    onChoose(answer)
+                    onChoose(question.id, answer)
                 }
             }
             KlButton(
@@ -160,19 +167,12 @@ private fun LanguageSwitch(onClick: () -> Unit) {
 }
 
 @Composable
-private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSource: (String) -> Unit, onChoose: (Int) -> Unit) {
+private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSource: (String) -> Unit, onReport: (String) -> Unit, onChoose: (Int) -> Unit) {
     val words = question.wording(LocalLanguage.current)
     val scroll = rememberScrollState()
     LaunchedEffect(revealed) {
-        if (revealed) {
-            // Wait for the explanation to unfold, then bring it into view.
-            delay(60)
-            var last = -1
-            while (last != scroll.maxValue) {
-                last = scroll.maxValue
-                scroll.animateScrollTo(last)
-            }
-        }
+        // The explanation unfolds below the answers, so keep its end in view while it grows.
+        if (revealed) withTimeoutOrNull(1_200) { snapshotFlow { scroll.maxValue }.collectLatest { scroll.animateScrollTo(it) } }
     }
     Column(
         Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = KlSpace.margin).padding(top = KlSpace.s, bottom = KlSpace.l),
@@ -198,9 +198,23 @@ private fun QuestionBody(question: Question, item: Item, revealed: Boolean, onSo
                     style = Kl.type.title, color = if (item.isRight) Kl.colors.positive else Kl.colors.error,
                 )
                 Text(spoken(words.why), style = Kl.type.body, color = Kl.colors.ink)
-                KlButton(stringResource(R.string.check_source), { onSource(question.source.url) }, Modifier.offset(x = -KlSpace.m), ButtonKind.QUIET)
+                QuestionLinks(question, onSource, onReport)
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuestionLinks(question: Question, onSource: (String) -> Unit, onReport: (String) -> Unit, number: Int? = null) {
+    // Several of these are on the review page, so there the label says which question it is about.
+    val report = if (number == null) stringResource(R.string.report_mistake) else stringResource(R.string.report_label, number)
+    FlowRow(Modifier.offset(x = -KlSpace.m)) {
+        KlButton(stringResource(R.string.check_source), { onSource(question.source.url) }, kind = ButtonKind.QUIET)
+        KlButton(
+            stringResource(R.string.report_mistake), { onReport(question.id) },
+            Modifier.semantics { contentDescription = report }, ButtonKind.QUIET,
+        )
     }
 }
 
@@ -246,7 +260,7 @@ private fun AnswerOption(letter: Char, text: String, chosen: Boolean, verdict: B
 }
 
 @Composable
-fun ResultScreen(bank: QuestionBank, session: Session, onReview: () -> Unit, onDone: () -> Unit) {
+fun ResultScreen(bank: QuestionBank, session: Session, onReview: () -> Unit, onPractice: (Topic) -> Unit, onDone: () -> Unit) {
     val mock = session.mode == Mode.MOCK
     val good = if (mock) session.passed else session.right == session.items.size
     KlPage(
@@ -272,6 +286,12 @@ fun ResultScreen(bank: QuestionBank, session: Session, onReview: () -> Unit, onD
             )
         }
         KlButton(stringResource(R.string.review_answers), onReview, Modifier.fillMaxWidth())
+        if (mock && !good) {
+            val weakest = session.items.groupBy { bank[it.questionId]?.topic }.maxBy { (_, items) -> items.count { !it.isRight } / items.size.toFloat() }.key
+            if (weakest != null) {
+                KlButton(stringResource(R.string.practice_next, topicName(weakest)), { onPractice(weakest) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
+            }
+        }
         KlButton(stringResource(R.string.done), onDone, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
         if (mock) {
             SectionTitle(stringResource(R.string.by_topic), Modifier.padding(top = KlSpace.m))
@@ -294,7 +314,7 @@ fun ResultScreen(bank: QuestionBank, session: Session, onReview: () -> Unit, onD
 }
 
 @Composable
-fun ReviewScreen(bank: QuestionBank, session: Session, onBack: () -> Unit, onReport: (String) -> Unit) {
+fun ReviewScreen(bank: QuestionBank, session: Session, onBack: () -> Unit, onSource: (String) -> Unit, onReport: (String) -> Unit) {
     var onlyMissed by rememberSaveable { mutableStateOf(session.right < session.items.size) }
     val language = LocalLanguage.current
     val shown = session.items.withIndex().filter { !onlyMissed || !it.value.isRight }
@@ -327,11 +347,7 @@ fun ReviewScreen(bank: QuestionBank, session: Session, onBack: () -> Unit, onRep
                     }
                     Verdict(Icons.Default.Check, stringResource(R.string.right_answer), words.answers[0], Kl.colors.positive)
                     Text(spoken(words.why), style = Kl.type.bodyS, color = Kl.colors.inkMuted)
-                    val report = stringResource(R.string.report_label, number + 1)
-                    KlButton(
-                        stringResource(R.string.report_mistake), { onReport(question.id) },
-                        Modifier.offset(x = -KlSpace.m).semantics { contentDescription = report }, ButtonKind.QUIET,
-                    )
+                    QuestionLinks(question, onSource, onReport, number + 1)
                 }
             }
         }

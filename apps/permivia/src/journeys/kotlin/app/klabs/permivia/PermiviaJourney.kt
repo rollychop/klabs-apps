@@ -1,11 +1,18 @@
 package app.klabs.permivia
 
-import android.content.Context
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.klabs.core.ads.FakeAds
@@ -37,7 +44,7 @@ class PermiviaJourney {
     @Test fun firstUseLargeText() = firstUse(JourneyVariant.LargeText)
     @Test fun firstUseTablet() = firstUse(JourneyVariant.Tablet)
 
-    private fun firstUse(variant: JourneyVariant) = journey("First use", variant, seed(Study())) {
+    private fun firstUse(variant: JourneyVariant) = run("First use", Study(), variant) {
         step("Open the app") { see("Not an official app") }
         step("See the language choice", changesScreen = false) { see("Español") }
         step("Start studying") { tap("Start studying"); see("of 250 questions learned"); see("Practice: Road signs") }
@@ -68,7 +75,7 @@ class PermiviaJourney {
     @Test fun longMockFailsAt36() = mock("Fail the long mock test", 46, right = 36, passes = false)
 
     private fun mock(name: String, size: Int, right: Int, passes: Boolean) =
-        journey(name, beforeLaunch = seed(Study(Language.ENGLISH, welcomed = true))) {
+        run(name, Study(Language.ENGLISH, welcomed = true)) {
             step("Open Mock test") { tap("Mock test"); see(if (size == 36) "Short test" else "Long test") }
             step("Start") { tap(if (size == 36) "Short test" else "Long test"); see("1 of $size") }
             step("Choose, with no hint") {
@@ -88,7 +95,15 @@ class PermiviaJourney {
                 see("You needed ${if (size == 36) 29 else 37} to pass.")
             }
             step("See the topics", changesScreen = false) { see("By topic"); see("Safety and permit rules") }
-            step("Done") { tap("Done"); see("Your last tests"); see("$right of $size"); see(if (passes) "Passed" else "Not passed") }
+            if (!passes) {
+                step("Practice the weakest topic") {
+                    compose.onNodeWithText("Practice: ", substring = true).performScrollTo().performClick()
+                    see("1 of 10")
+                }
+                step("Go back to the mock tests") { tap("Close"); tap("Mock test"); see("$right of $size"); see("Not passed") }
+                return@run
+            }
+            step("Done") { tap("Done"); see("Your last tests"); see("$right of $size"); see("Passed") }
         }
 
     // Nothing is lost when the app is closed, rotated or switched to the other language.
@@ -98,7 +113,7 @@ class PermiviaJourney {
         val half = (0 until 22).fold(started) { s, _ -> s.choose(0).next() }.choose(1)
         assertEquals(22, half.index)
         val before = half.items[22]
-        journey("Resume a mock test", beforeLaunch = seed(Study(Language.ENGLISH, true, sessions = mapOf(Slot.MOCK to half)))) {
+        run("Resume a mock test", Study(Language.ENGLISH, true, sessions = mapOf(Slot.MOCK to half))) {
             step("Open Mock test") { tap("Mock test"); see("Test in progress") }
             step("Continue") { tap("Continue: question 23 of 36"); seeChosen(before.questionId, 1, Language.ENGLISH) }
             step("Rotate", changesScreen = false) { recreate(); see("23 of 36"); seeChosen(before.questionId, 1, Language.ENGLISH) }
@@ -114,14 +129,15 @@ class PermiviaJourney {
                 assertEquals(half.items.map { it.order }, after.sessions.getValue(Slot.MOCK).items.map { it.order })
                 assertEquals(Language.SPANISH, after.language)
             }
-            step("Start over") { back(); tap("Empezar de nuevo"); see("Examen corto") }
+            step("Ask before starting over") { back(); tap("Empezar de nuevo"); see("¿Empezar otro examen?") }
+            step("Keep the test") { tap("Cancelar"); see("Examen en curso") }
         }
     }
 
     @Test fun spanishPhone() = spanish(JourneyVariant.Phone)
     @Test fun spanishLargeText() = spanish(JourneyVariant.LargeText)
 
-    private fun spanish(variant: JourneyVariant) = journey("Study in Spanish", variant, seed(Study())) {
+    private fun spanish(variant: JourneyVariant) = run("Study in Spanish", Study(), variant) {
         step("Open the app") { see("Study in") }
         step("Choose Spanish") { tap("Español"); see("No es una app oficial") }
         step("Start") { tap("Empezar a estudiar"); see("de 250 preguntas aprendidas") }
@@ -143,7 +159,7 @@ class PermiviaJourney {
     @Test fun signsDark() = signs(JourneyVariant.Dark)
     @Test fun signsLargeText() = signs(JourneyVariant.LargeText)
 
-    private fun signs(variant: JourneyVariant) = journey("Look up signs", variant, seed(Study(Language.ENGLISH, welcomed = true))) {
+    private fun signs(variant: JourneyVariant) = run("Look up signs", Study(Language.ENGLISH, welcomed = true), variant) {
         step("Open Signs") { tap("Signs"); see("Stop") }
         step("Show warnings") { tap("Warnings") }
         step("Show road work") { tap("Road work"); dontSee("Stop") }
@@ -154,7 +170,7 @@ class PermiviaJourney {
     }
 
     /** Ads: never on a question, asked for only after Done, and never on Back. */
-    @Test fun adsStayAwayFromQuestions() = journey("Ads keep their place", beforeLaunch = seed(Study(Language.ENGLISH, welcomed = true))) {
+    @Test fun adsStayAwayFromQuestions() = run("Ads keep their place", Study(Language.ENGLISH, welcomed = true)) {
         val ads = app.ads as? FakeAds
         step("Practice shows one after three topics") { see("Turns, lanes and passing"); if (ads != null) compose.onNodeWithText("Test native ad").assertExists() }
         step("Open a question") { tap("Parking and curbs"); dontSee("Test native ad"); dontSee("Test banner") }
@@ -177,9 +193,40 @@ class PermiviaJourney {
         step("Done may show one") { tap("Done"); see("Topics"); if (ads != null) assertEquals(1, ads.interstitialRequests.size) }
     }
 
+    /** Quick double taps while pages are moving: nothing is answered unseen and no page is lost. */
+    @Test fun quickTaps() = run("Quick taps", Study(Language.ENGLISH, welcomed = true)) {
+        fun twice(label: String, gap: Long) {
+            val node = compose.onNode(hasText(label) or hasContentDescription(label))
+            runCatching { node.performScrollTo() }
+            val at = node.fetchSemanticsNode().boundsInRoot.center
+            compose.waitForIdle()
+            compose.mainClock.autoAdvance = false
+            compose.onAllNodes(isRoot())[0].performTouchInput { click(at) }
+            compose.mainClock.advanceTimeBy(gap)
+            compose.onAllNodes(isRoot())[0].performTouchInput { click(at) }
+            compose.mainClock.autoAdvance = true
+            compose.waitForIdle()
+        }
+        for (gap in listOf(0L, 16L, 48L, 96L)) {
+            step("Tap a topic twice, $gap ms apart", changesScreen = false) {
+                twice("Speed and conditions", gap)
+                see("1 of 10")
+                assertEquals(null, saved().sessions[Slot.PRACTICE]?.current?.chosen)
+            }
+            step("Close twice, $gap ms apart", changesScreen = false) { twice("Close", gap); see("Topics"); see("Continue: question 1 of 10") }
+        }
+        step("Start a mock test") { tap("Mock test"); tap("Short test"); see("1 of 36") }
+        step("Tap Next twice") { choose(right = true); twice("Next", 64); see("2 of 36") }
+    }
+
     // Helpers
 
-    private fun seed(study: Study): (Context) -> Unit = { runBlocking { app.study.save(study) } }
+    private fun run(name: String, study: Study, variant: JourneyVariant = JourneyVariant.Phone, steps: JourneyScope.() -> Unit) =
+        journey(name, variant, { runBlocking { app.study.save(study) } }) {
+            // What was saved is read in the background before the first page shows.
+            compose.waitUntil(10_000) { compose.onAllNodesWithText("Permivia").fetchSemanticsNodes().isNotEmpty() }
+            steps()
+        }
 
     private fun saved() = runBlocking { app.study.load(bank) }
 

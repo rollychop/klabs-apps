@@ -73,6 +73,19 @@ Per session: banner 1.2 x $0.70, native 0.3 x $3.50, interstitial 0.1 x $9 = $2.
 3. Then try 3 interstitials per day.
 4. A remove-ads purchase calls `setAdsRemoved(true)`; everything else already obeys it.
 
+## Permivia
+
+| Screen | Ad | Placement id |
+|---|---|---|
+| Welcome, every question, Mock test, Signs, Settings, Sources | None | |
+| Practice | One native card after the third topic | `topics_native` |
+| Result | Native card below the score and buttons | `result_native` |
+| Review answers (no bottom navigation) | Banner | `review_banner` |
+| "Done" on the result of a set of 10 or more | Interstitial, if the limits allow; never on Back | `set_finished_interstitial` |
+
+- Learners study for days, not months, so the grace period is one session instead of three days. All other limits are the defaults.
+- Everyone gets the teen ad treatment and G-rated ads, because permits start at 15 and a half.
+
 ## AdMob console
 
 - Create one ad unit per format and put the ids in `apps/<name>/ads.properties`.

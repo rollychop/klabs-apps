@@ -9,6 +9,7 @@ import app.klabs.permivia.engine.Picker
 import app.klabs.permivia.engine.Progress
 import app.klabs.permivia.engine.Session
 import app.klabs.permivia.engine.Topic
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,8 +29,17 @@ class StudyModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
-            _study.value = withContext(Dispatchers.IO) { app.study.load(app.bank) }
-            for (next in saves) app.study.save(next)
+            val saved = withContext(Dispatchers.IO) { runCatching { app.study.load(app.bank) } }
+            _study.value = saved.getOrDefault(Study())
+            // What could not be read may be readable next time, so it is not written over.
+            if (saved.isFailure) return@launch
+            for (next in saves) {
+                try {
+                    app.study.save(next)
+                } catch (_: IOException) {
+                    // The phone is full. The next change tries again with everything in it.
+                }
+            }
         }
     }
 
@@ -46,8 +56,10 @@ class StudyModel(application: Application) : AndroidViewModel(application) {
     fun startMissed() = update { s -> picker.missed(s.progress)?.let { s.with(it) } ?: s }
     fun startMock(size: Int) = update { it.with(picker.mock(size)) }
 
-    fun choose(slot: Slot, answer: Int) = update { s ->
+    /** [questionId] is the question the person saw; a tap on one that is already sliding away does nothing. */
+    fun choose(slot: Slot, questionId: String, answer: Int) = update { s ->
         val before = s.sessions[slot] ?: return@update s
+        if (before.current?.questionId != questionId) return@update s
         val after = before.choose(answer)
         if (after == before) return@update s
         val item = after.current

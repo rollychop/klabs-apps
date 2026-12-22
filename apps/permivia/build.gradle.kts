@@ -7,6 +7,8 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    // The app switches language itself, so every phone needs both, whatever its own language is.
+    bundle { language { enableSplit = false } }
 }
 
 dependencies {

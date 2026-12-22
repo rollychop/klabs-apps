@@ -53,8 +53,8 @@ s ¿Qué vehículos deben detenerse antes de cruzar las vías aunque no venga un
 e A truck displays a diamond-shaped colored sign on its side. What does it tell you?|Its load could be dangerous|It is a slow vehicle|It is a food delivery|Keep your distance. If it has been in a crash, stay away from the area.
 s Un camión lleva un letrero de color en forma de rombo a un lado. ¿Qué le indica?|Su carga puede ser peligrosa|Es un vehículo lento|Es una entrega de comida|Mantenga su distancia. Si ha chocado, aléjese del área.
 @sh-19 laws2 -
-e You are in a construction zone with workers present and you speed. What happens to the fine?|It can be doubled|It is reduced, because the road is rough|It stays the same as anywhere else|Traffic fines in work zones can reach $1,000 or more.
-s Está en una zona de obras con trabajadores presentes y va a exceso de velocidad. ¿Qué pasa con la multa?|Puede duplicarse|Se reduce, porque el camino está en mal estado|Es la misma que en cualquier otro lugar|Las multas de tránsito en zonas de obras pueden llegar a $1,000 o más.
+e You are in a construction zone with workers present and you speed. What happens to the fine?|It is doubled|It is reduced, because the road is rough|It stays the same as anywhere else|Traffic fines in work zones can reach $1,000 or more.
+s Está en una zona de obras con trabajadores presentes y va a exceso de velocidad. ¿Qué pasa con la multa?|Se duplica|Se reduce, porque el camino está en mal estado|Es la misma que en cualquier otro lugar|Las multas de tránsito en zonas de obras pueden llegar a $1,000 o más.
 @sh-20 laws2 -
 e A person is riding a horse along the road. How should you pass?|Slow down, leave room and stop if the rider asks|Pass quickly to get it over with|Honk from far away so the horse knows that you are coming|Noise and speed can scare a horse. Frightening an animal on purpose is illegal.
 s Una persona va a caballo por el camino. ¿Cómo debe rebasar?|Bajar la velocidad, dejar espacio y detenerse si el jinete lo pide|Rebasar rápido para terminar pronto|Tocar el claxon desde lejos para que el caballo sepa que viene|El ruido y la velocidad pueden asustar a un caballo. Asustar a un animal a propósito es ilegal.
@@ -62,9 +62,9 @@ s Una persona va a caballo por el camino. ¿Cómo debe rebasar?|Bajar la velocid
 e You are towing a trailer on a freeway with three lanes in your direction. Where should you drive?|In the right lane, or a lane marked for slower vehicles|In any lane if you go 65|In the far left lane, so that others can pass you on the right|Vehicles towing others keep right, except when passing where allowed.
 s Va remolcando en una autopista con tres carriles en su dirección. ¿Dónde debe manejar?|En el carril derecho o en uno marcado para vehículos lentos|En cualquiera, si va a 65|En el carril de la extrema izquierda, para que lo rebasen por la derecha|Los vehículos que remolcan van a la derecha, salvo al rebasar donde se permite.
 @sh-22 laws2 -
-e Small electric neighborhood vehicles and golf carts may be on some roads. What should you expect?|They go 25 mph or less|They keep up with freeway traffic|They have the right-of-way over cars|They are kept off roads with limits above 35 mph. You will reach them quickly, so slow down early.
-s En algunas vías puede haber vehículos eléctricos pequeños y carritos de golf. ¿Qué debe esperar?|Van a 25 mph o menos|Siguen el ritmo de la autopista|Tienen derecho de paso sobre los autos|No pueden circular en vías con límites de más de 35 mph. Los alcanzará rápido, así que frene con tiempo.
-@sh-23 laws2 -
+e Small electric neighborhood vehicles may be on some roads. What should you expect?|They go 25 mph or less|They keep up with freeway traffic|They have the right-of-way over cars|They are kept off roads with limits above 35 mph. You will reach them quickly, so slow down early.
+s En algunas vías puede haber vehículos eléctricos pequeños de vecindario. ¿Qué debe esperar?|Van a 25 mph o menos|Siguen el ritmo de la autopista|Tienen derecho de paso sobre los autos|No pueden circular en vías con límites de más de 35 mph. Los alcanzará rápido, así que frene con tiempo.
+@sh-23 safe1 -
 e A bus is stopped at the curb on your right. What is the biggest risk as you pass?|Someone stepping out in front of the bus|The bus backing into you|The bus signs distracting you|People often cross in front of a stopped bus where you cannot see them.
 s Un autobús está detenido junto a la banqueta a su derecha. ¿Cuál es el mayor riesgo al pasarlo?|Que alguien salga por delante del autobús|Que el autobús retroceda hacia usted|Que los anuncios del autobús lo distraigan|La gente suele cruzar por delante de un autobús detenido, donde usted no la ve.
 @sh-24 laws2 -

@@ -22,7 +22,6 @@
     <string name="learned_of">of %1$d questions learned</string>
     <string name="learned_label">%1$d of %2$d learned</string>
     <string name="continue_set">Continue: question %1$d of %2$d</string>
-    <string name="see_result">See your result</string>
     <string name="practice_next">Practice: %1$s</string>
     <string name="missed_title">Fix your misses</string>
     <plurals name="missed_body">
@@ -48,6 +47,8 @@
     <string name="mock_note">The DMV does not publish how many questions the test has. Many people report 36 for adults and 46 for under 18.</string>
     <string name="mock_running">Test in progress</string>
     <string name="mock_restart">Start over</string>
+    <string name="restart_title">Start a new test?</string>
+    <string name="restart_body">Your answers in this test will be lost.</string>
     <string name="mock_recent">Your last tests</string>
     <string name="passed">Passed</string>
     <string name="not_passed">Not passed</string>
@@ -83,6 +84,7 @@
     <string name="done">Done</string>
     <string name="review_only_missed">Missed</string>
     <string name="report_mistake">Report a mistake</string>
+    <string name="cannot_open">No app on this phone can open this: %1$s</string>
     <string name="report_label">Report a mistake in question %1$d</string>
     <string name="nothing_missed_title">Nothing missed</string>
     <string name="nothing_missed_body">You got every question in this set right.</string>
@@ -106,7 +108,6 @@
     <string name="source_signs">Federal road sign manual</string>
     <string name="source_retry">Failed tests and trying again</string>
 
-    <string name="sign_description">%1$s</string>
     <string name="sign_text">%1$s. It reads: %2$s</string>
     <string name="sign_picture">%1$s with a drawing</string>
     <string name="sign_ban">%1$s with a drawing crossed out by a red circle and line</string>

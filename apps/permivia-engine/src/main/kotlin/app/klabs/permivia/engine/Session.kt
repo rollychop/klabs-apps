@@ -58,20 +58,22 @@ data class Session(val mode: Mode, val topic: Topic?, val items: List<Item>, val
         fun start(mode: Mode, topic: Topic?, questions: List<Question>, random: Random): Session =
             Session(mode, topic, questions.map { Item(it.id, it.english.answers.indices.shuffled(random)) })
 
-        /** Null when [text] is damaged or names a question this version no longer has. */
+        /** Null when [text] is damaged. A question that this version no longer has is left out. */
         fun decode(text: String, bank: QuestionBank): Session? = runCatching {
             val (mode, topic, index, items) = text.split(";")
+            val known = items.split(",").withIndex().filter { (_, item) -> bank[item.substringBefore(":")] != null }
             Session(
                 Mode.valueOf(mode),
                 topic.takeIf { it != "-" }?.let(Topic::valueOf),
-                items.split(",").map { item ->
+                known.map { (_, item) ->
                     val (id, order, chosen) = item.split(":")
                     val answers = checkNotNull(bank[id]).english.answers.indices.toList()
                     val shown = order.map { it.digitToInt() }
                     check(shown.sorted() == answers)
                     Item(id, shown, chosen.takeIf { it != "-" }?.toInt()?.also { check(it in answers) })
                 },
-                index.toInt(),
+                // Questions left out before the current one move it up.
+                known.count { it.index < index.toInt() },
             ).also { s -> check(s.items.take(s.index).all { it.chosen != null }) }
         }.getOrNull()
     }

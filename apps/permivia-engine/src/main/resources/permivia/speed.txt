@@ -1,6 +1,6 @@
 @sp-01 safe3 -
-e The limit is 65 mph, but there is thick fog. What does the law expect?|A speed that is safe for the fog, even if far below 65|No less than 55 mph|Exactly 65 mph, with your lights on and more space ahead|California's basic speed law says you may never drive faster than is safe for current conditions.
-s El límite es de 65 mph, pero hay mucha neblina. ¿Qué exige la ley?|Una velocidad segura para la neblina, aunque sea muy inferior a 65|No menos de 55 mph|Exactamente 65 mph, con las luces encendidas y más distancia|La ley básica de velocidad de California dice que nunca puede ir más rápido de lo que sea seguro en las condiciones actuales.
+e The limit is 65 mph, but there is thick fog. What does the law expect?|A speed that is safe for the fog, even if far below 65|No less than 55 mph|Exactly 65 mph, with your lights on and more space ahead|The posted number assumes good conditions. California's basic speed law makes you slow down whenever fog, rain or traffic calls for it.
+s El límite es de 65 mph, pero hay mucha neblina. ¿Qué exige la ley?|Una velocidad segura para la neblina, aunque sea muy inferior a 65|No menos de 55 mph|Exactamente 65 mph, con las luces encendidas y más distancia|El número de la señal supone buenas condiciones. La ley básica de velocidad de California le exige ir más despacio cuando la neblina, la lluvia o el tráfico lo piden.
 @sp-02 safe3 -
 e What is the top speed on most California highways when no other limit is posted?|65 mph|55 mph|75 mph|Some freeways are posted at 70, but 65 is the usual maximum.
 s ¿Cuál es la velocidad máxima en la mayoría de las carreteras de California si no hay otro límite señalado?|65 mph|55 mph|75 mph|Algunas autopistas indican 70, pero 65 es el máximo habitual.
@@ -51,7 +51,7 @@ e The back of your car slides on a slippery road. How should you steer?|Gently i
 s La parte trasera de su auto se desliza en un camino resbaloso. ¿Cómo debe girar el volante?|Suavemente en la dirección del derrape|Con fuerza en la dirección contraria|Nada; mantenerlo quieto|Suelte el acelerador, no frene y gire hacia donde se desliza el auto hasta sentir agarre.
 @sp-18 safe1 -
 e Your car has anti-lock brakes on all four wheels and you must stop fast. What do you do?|Press the brake firmly and keep pressing|Use only the parking brake|Pump the brake quickly until the car stops|The system pumps the brakes for you, and you can still steer. You may feel the pedal shake.
-s Su auto tiene frenos antibloqueo en las cuatro ruedas y debe frenar rápido. ¿Qué hace?|Pisa el freno con firmeza y lo mantiene|Usar solo el freno de mano|Bombear el freno rápidamente hasta que el auto se detenga|El sistema bombea los frenos por usted y todavía puede girar. Quizá sienta vibrar el pedal.
+s Su auto tiene frenos antibloqueo en las cuatro ruedas y debe frenar rápido. ¿Qué hace?|Pisar el freno con firmeza y mantenerlo pisado|Usar solo el freno de mano|Bombear el freno rápidamente hasta que el auto se detenga|El sistema bombea los frenos por usted y todavía puede girar. Quizá sienta vibrar el pedal.
 @sp-19 safe1 -
 e You are driving in fog. Which lights should you use?|Low beams|High beams|Parking lights only|High beams bounce off the fog and blind you. Parking lights alone are never enough while driving.
 s Va manejando con neblina. ¿Qué luces debe usar?|Luces bajas|Luces altas|Solo luces de estacionamiento|Las luces altas rebotan en la neblina y lo deslumbran. Las de estacionamiento solas nunca bastan para manejar.

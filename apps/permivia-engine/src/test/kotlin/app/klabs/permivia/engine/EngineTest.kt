@@ -72,6 +72,14 @@ class EngineTest {
             .forEach { assertNull(it, Session.decode(it, bank)) }
     }
 
+    @Test fun `a question removed by an update leaves the rest of the test in place`() {
+        val s = (0 until 5).fold(picker().mock(36)) { acc, _ -> acc.choose(0).next() }.choose(1)
+        val gone = s.items[2].questionId
+        val after = checkNotNull(Session.decode(s.encode().replace("$gone:", "gone-1:"), bank))
+        assertEquals(s.items.filter { it.questionId != gone }, after.items)
+        assertEquals(s.current, after.current)
+    }
+
     @Test fun `a miss needs two right answers`() {
         var p = Progress().answered("sp-01", right = false)
         assertEquals(listOf("sp-01"), p.missed(bank).map { it.id })

@@ -1,17 +1,24 @@
 package app.klabs.permivia
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -27,6 +34,7 @@ import app.klabs.core.designsystem.KlTab
 import app.klabs.core.designsystem.KlTabBar
 import app.klabs.core.designsystem.openTab
 import app.klabs.permivia.engine.Mode
+import app.klabs.permivia.engine.Picker
 import app.klabs.permivia.engine.Session
 import kotlinx.coroutines.launch
 
@@ -72,15 +80,26 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
     )
     val onReview = Slot.entries.any { Routes.review(it) == route }
 
-    fun leave(slot: Slot) {
-        nav.popBackStack(if (slot == Slot.PRACTICE) Routes.PRACTICE else Routes.MOCK, inclusive = false)
+    val context = LocalContext.current
+    val cannotOpen = stringResource(R.string.cannot_open)
+    fun openWeb(url: String) {
+        if (!app.links.openWeb(url)) Toast.makeText(context, cannotOpen.format(url), Toast.LENGTH_LONG).show()
     }
+    fun report(questionId: String) {
+        if (!app.reportMistake(questionId)) Toast.makeText(context, cannotOpen.format(app.info.supportEmail), Toast.LENGTH_LONG).show()
+    }
+
+    fun home(slot: Slot) = if (slot == Slot.PRACTICE) Routes.PRACTICE else Routes.MOCK
+    fun leave(slot: Slot) {
+        nav.popBackStack(home(slot), inclusive = false)
+    }
+    fun ask(slot: Slot) = nav.navigate(Routes.questions(slot)) { launchSingleTop = true }
 
     /** "Done" on a result. The rating card and an ad never follow each other, and Back shows neither. */
     fun finish(slot: Slot) {
         val session = study.sessions[slot]
         val goodMoment = session != null && session.mode == Mode.MOCK && session.passed
-        if (activity == null) return leave(slot)
+        if (activity == null || session == null || !session.isFullSet) return leave(slot)
         scope.launch {
             if (goodMoment && app.reviewPrompt.onGoodMoment(activity)) leave(slot)
             else app.ads.maybeShowInterstitial(activity, Ads.SetFinished) { leave(slot) }
@@ -92,60 +111,72 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
         adSlot = if (onReview) ({ KlabsBanner(Ads.ReviewBanner) }) else null,
     ) {
         KlNavHost(nav, Routes.PRACTICE, Routes.tabs) {
-            composable(Routes.PRACTICE) {
+            composable(Routes.PRACTICE) { page ->
                 PracticeScreen(
                     app.bank, study,
-                    onContinue = { nav.openSet(Slot.PRACTICE, study) },
-                    onTopic = { model.startPractice(it); nav.navigate(Routes.questions(Slot.PRACTICE)) },
-                    onMissed = { model.startMissed(); nav.navigate(Routes.questions(Slot.PRACTICE)) },
+                    onContinue = page.once { ask(Slot.PRACTICE) },
+                    onTopic = { page.ifSettled { model.startPractice(it); ask(Slot.PRACTICE) } },
+                    onMissed = page.once { model.startMissed(); ask(Slot.PRACTICE) },
                 )
             }
-            composable(Routes.MOCK) {
+            composable(Routes.MOCK) { page ->
                 MockScreen(
                     study.sessions[Slot.MOCK]?.takeIf { !it.isFinished }, study.mocks,
-                    onContinue = { nav.openSet(Slot.MOCK, study) },
+                    onContinue = page.once { ask(Slot.MOCK) },
                     onRestart = { model.discard(Slot.MOCK) },
-                    onStart = { model.startMock(it); nav.navigate(Routes.questions(Slot.MOCK)) },
+                    onStart = { page.ifSettled { model.startMock(it); ask(Slot.MOCK) } },
                 )
             }
             composable(Routes.SIGNS) { SignsScreen(app.bank) }
-            composable(Routes.SETTINGS) {
+            composable(Routes.SETTINGS) { page ->
                 SettingsScreen(
                     app.info, settings, rememberSettingsActions(app.settings, app.links),
                     onAdPrivacy = { activity?.let { app.ads.showPrivacyOptions(it) }; Unit }.takeIf { ads.privacyOptionsRequired },
                 ) {
-                    StudySettings(model::setLanguage, { nav.navigate(Routes.SOURCES) }, model::eraseProgress)
+                    StudySettings(model::setLanguage, page.once { nav.navigate(Routes.SOURCES) }, model::eraseProgress)
                 }
             }
-            composable(Routes.SOURCES) { SourcesScreen({ nav.popBackStack() }, { app.links.openWeb(it) }) }
+            composable(Routes.SOURCES) { SourcesScreen({ nav.popBackStack(Routes.SETTINGS, inclusive = false) }, ::openWeb) }
             Slot.entries.forEach { slot ->
-                composable(Routes.questions(slot)) {
+                composable(Routes.questions(slot)) { page ->
                     LaunchedEffect(slot) { app.ads.preload(Ads.SetFinished) }
                     WithSession(study, slot, nav) { session ->
                         QuestionScreen(
                             app.bank, session,
-                            onClose = { nav.popBackStack() },
+                            onClose = { leave(slot) },
                             onLanguage = model::setLanguage,
-                            onChoose = { model.choose(slot, it) },
-                            onNext = {
+                            onChoose = { question, answer -> page.ifSettled { model.choose(slot, question, answer) } },
+                            onNext = page.once {
                                 if (model.next(slot)) {
-                                    app.ads.recordAction()
+                                    if (session.isFullSet) app.ads.recordAction()
                                     nav.navigate(Routes.result(slot)) { popUpTo(Routes.questions(slot)) { inclusive = true } }
                                 }
                             },
-                            onSource = { app.links.openWeb(it) },
+                            onSource = ::openWeb,
+                            onReport = ::report,
                         )
                     }
                 }
-                composable(Routes.result(slot)) {
+                composable(Routes.result(slot)) { page ->
+                    var leaving by remember { mutableStateOf(false) }
                     BackHandler { leave(slot) }
                     WithSession(study, slot, nav) { session ->
-                        ResultScreen(app.bank, session, { nav.navigate(Routes.review(slot)) }, { finish(slot) })
+                        ResultScreen(
+                            app.bank, session,
+                            onReview = page.once { nav.navigate(Routes.review(slot)) },
+                            onPractice = {
+                                page.ifSettled {
+                                    model.startPractice(it)
+                                    nav.navigate(Routes.questions(Slot.PRACTICE)) { popUpTo(Routes.PRACTICE) }
+                                }
+                            },
+                            onDone = { if (!leaving) { leaving = true; finish(slot) } },
+                        )
                     }
                 }
                 composable(Routes.review(slot)) {
                     WithSession(study, slot, nav) { session ->
-                        ReviewScreen(app.bank, session, { nav.popBackStack() }, { app.reportMistake(it) })
+                        ReviewScreen(app.bank, session, { nav.popBackStack(Routes.result(slot), inclusive = false) }, ::openWeb, ::report)
                     }
                 }
             }
@@ -153,12 +184,19 @@ private fun Pages(app: App, settings: CommonSettings, model: StudyModel, study: 
     }
 }
 
+/** Only sets this long count toward ads, so fixing one or two misses never leads to one. */
+private val Session.isFullSet get() = items.size >= Picker.SET_SIZE
+
+/** Runs [action] only while this page is fully in place, so a second quick tap can't act on a page that is leaving or arriving. */
+private fun NavBackStackEntry.ifSettled(action: () -> Unit) {
+    if (lifecycle.currentState == Lifecycle.State.RESUMED) action()
+}
+
+private fun NavBackStackEntry.once(action: () -> Unit): () -> Unit = { ifSettled(action) }
+
 /** A page restored after an update may find its set gone; it then goes back to the start. */
 @Composable
 private fun WithSession(study: Study, slot: Slot, nav: NavHostController, content: @Composable (Session) -> Unit) {
     val session = study.sessions[slot]
     if (session != null) content(session) else LaunchedEffect(Unit) { nav.popBackStack(Routes.PRACTICE, inclusive = false) }
 }
-
-private fun NavHostController.openSet(slot: Slot, study: Study) =
-    navigate(if (study.sessions[slot]?.isFinished == true) Routes.result(slot) else Routes.questions(slot))

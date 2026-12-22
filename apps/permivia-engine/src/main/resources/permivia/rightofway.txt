@@ -20,8 +20,8 @@ s Un auto del carril de al lado se detuvo en un cruce peatonal y usted no ve por
 e A person with a white cane is waiting at the curb to cross. What should you do?|Stop and give them time to cross|Honk so they know you are there|Tell them it is safe to go|People using a white cane or guide dog always go first. A horn can confuse or scare them.
 s Una persona con bastón blanco espera en la banqueta para cruzar. ¿Qué debe hacer?|Detenerse y darle tiempo para cruzar|Tocar el claxon para que sepa que está ahí|Decirle que es seguro cruzar|Quien usa bastón blanco o perro guía siempre pasa primero. El claxon puede confundirlo o asustarlo.
 @rw-08 laws1 -
-e A blind person at the corner pulls in their cane and steps back from the curb. What does that usually mean?|You may go|They are about to cross|They need you to call for help|It is a common signal that the person is not ready to cross. Go carefully.
-s Una persona ciega en la esquina recoge su bastón y da un paso atrás. ¿Qué suele significar?|Que usted puede avanzar|Que está por cruzar|Que necesita que llame para pedir ayuda|Es una señal común de que la persona no está lista para cruzar. Avance con cuidado.
+e You are waiting for a blind person at a corner. They draw their cane back and move away from the street. How should you read this?|They are letting you go first|They are about to cross|They need you to call for help|It is a common signal that the person is not ready to cross. Go carefully.
+s Espera a una persona ciega en una esquina. Ella recoge el bastón y se aleja de la calle. ¿Cómo debe interpretarlo?|Que lo deja pasar primero|Que está por cruzar|Que necesita que llame para pedir ayuda|Es una señal común de que la persona no está lista para cruzar. Avance con cuidado.
 @rw-09 laws1 -
 e Who has the right-of-way in a roundabout?|Vehicles already going around|The largest vehicle|Vehicles that are coming in from the right|Slow down as you approach, look left and enter when there is a gap.
 s ¿Quién tiene el derecho de paso en una glorieta?|Los vehículos que ya circulan en ella|El vehículo más grande|Los vehículos que van entrando por la derecha|Baje la velocidad al acercarse, mire a la izquierda y entre cuando haya espacio.
@@ -70,7 +70,7 @@ s Una persona cruza la calle muy despacio. La luz ya cambió a su favor. ¿Qué 
 @rw-24 laws1 -
 e What do yellow crosswalk lines usually mark?|A crossing near a school|A crossing for bicycles only|A crossing that is closed|Yellow lines are used at school crossings. Expect children.
 s ¿Qué suelen marcar las líneas amarillas de un cruce peatonal?|Un cruce cerca de una escuela|Un cruce solo para bicicletas|Un cruce cerrado|Las líneas amarillas se usan en cruces escolares. Espere niños.
-@rw-25 laws2 -
+@rw-25 laws3 -
 e A funeral procession is passing through an intersection. Your light turns green. What do you do?|Wait until the whole procession has passed|Drive through a gap between the cars|Join the end of the line to get across|A procession has the right-of-way. Cutting through it can get you a ticket.
 s Un cortejo fúnebre está cruzando una intersección. Su luz cambia a verde. ¿Qué hace?|Espera a que pase todo el cortejo|Pasa por un espacio entre los autos|Se une al final de la fila para cruzar|El cortejo tiene el derecho de paso. Atravesarlo puede costarle una multa.
 @rw-26 laws2 -

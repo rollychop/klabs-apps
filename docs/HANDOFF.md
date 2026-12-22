@@ -8,6 +8,16 @@ Updated 2026-12-22.
 - `core/ads`: consent, banner, native, interstitial, app open and rewarded ads with limits, wired into `apps/starter`. How to use it: `core/ads/README.md`. Where ads may go: `docs/ads/PLACEMENT.md`.
 - `core/testing` and `.github/workflows/tests.yml`: end-to-end journeys with a screenshot at every step. Guide: `docs/TESTING.md`.
 
+- `apps/permivia`, `apps/permivia-engine`: second app, California permit practice in English and Spanish. Built, tested on the JVM and reviewed. Its own list is below.
+
+## Permivia
+- Store text, pictures, Play Console answers and the launch steps: `store/permivia/`. Privacy page: `docs/permivia/privacy/`.
+- Questions: `apps/permivia-engine/src/main/resources/permivia/*.txt`. The first answer is the right one. Never copy the DMV handbook's wording (CC BY-NC), and never state an official number of questions.
+- All rules were checked on 2026-12-22, including two laws that change on 2027-01-01 (AB 435 child restraints, AB 2746 failure to appear). When a rule changes, also update `sources_checked` in both string files.
+- [ ] Rohit: the "Before the first upload" list in `store/permivia/play-console-answers.md`
+- [ ] Try it on a real phone: TalkBack in both languages, Google's test ads
+- Other states go inside this app, not into one app per state
+
 ## Ads still to do
 - [ ] On a real phone: tap through Google's test ads once. `TestAdsOnDeviceTest` already loads them on GitHub's emulator
 - [ ] Wire HourTally's placements from the table in `docs/ads/PLACEMENT.md`
@@ -17,6 +27,7 @@ Updated 2026-12-22.
 - Repo structure, build-logic, `core/common`, `core/designsystem`, `core/appshell`, `apps/starter`: thread "Set up shared Android app repo".
 - `core/ads`: thread "Plan balanced ads and earnings". `core/testing` and the test workflow: thread "Automate app testing and screenshots".
 - `apps/hourtally*`: thread "Build top-earning Android app".
+- `apps/permivia*`, `store/permivia`: thread "Build the second Android app".
 
 ## Next
 - [ ] Not tried on a phone yet: screens are only checked in JVM tests
