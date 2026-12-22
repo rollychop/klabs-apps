@@ -3,6 +3,8 @@ package app.klabs.core.ads
 import android.accessibilityservice.AccessibilityService
 import android.app.Activity
 import android.graphics.Bitmap
+import android.os.ParcelFileDescriptor
+import android.os.Process
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
@@ -22,52 +24,70 @@ import org.junit.runner.RunWith
 class TestAdsOnDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
-    @Test fun bannerNativeAndInterstitialLoadAndTheUserGetsBack() {
+    @Test fun nativeCardShows() = withAds { scenario ->
+        waitFor("native card") {
+            scenario.read { a -> a.views().filterIsInstance<NativeCardView>().any { card -> card.headline().isNotBlank() } }
+        }
+        SystemClock.sleep(2_000) // The creative draws a moment after it loads.
+        screenshot("native")
+    }
+
+    @Test fun bannerShows() = withAds { scenario ->
+        waitFor("banner") {
+            scenario.read { a -> a.views().filterIsInstance<AdView>().any { it.getBannerAd() != null } }
+        }
+        SystemClock.sleep(2_000)
+        screenshot("banner")
+    }
+
+    @Test fun interstitialShowsAndTheUserGetsBack() = withAds { scenario ->
+        scenario.onActivity { it.ads.preload(TestInterstitial) }
+        // Each request before the preload finishes returns at once, so ask until one really shows.
+        val closed = AtomicInteger()
+        var asked = 0
+        waitFor("interstitial to open") {
+            val before = closed.get()
+            scenario.onActivity {
+                repeat(2) { _ -> it.ads.recordAction() }
+                it.ads.maybeShowInterstitial(it, TestInterstitial) { closed.incrementAndGet() }
+            }
+            asked++
+            closed.get() == before
+        }
+        SystemClock.sleep(3_000)
+        screenshot("interstitial")
+        waitFor("return from the interstitial") {
+            instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+            SystemClock.sleep(1_000)
+            closed.get() == asked
+        }
+        SystemClock.sleep(1_000)
+        assertEquals("onDone runs exactly once per request", asked, closed.get())
+    }
+
+    private fun withAds(test: (ActivityScenario<TestAdsActivity>) -> Unit) =
         ActivityScenario.launch(TestAdsActivity::class.java).use { scenario ->
             waitFor("consent and SDK start") { scenario.read { it.ads.state.value.canShowAds } }
-            scenario.onActivity { it.ads.preload(TestInterstitial) }
-            waitFor("native card") {
-                scenario.read { a -> a.views().filterIsInstance<NativeCardView>().any { card -> card.headline().isNotBlank() } }
-            }
-            waitFor("banner") {
-                scenario.read { a -> a.views().filterIsInstance<AdView>().any { it.getBannerAd() != null } }
-            }
-            SystemClock.sleep(2_000) // The creatives draw a moment after they load.
-            screenshot("banner-and-native")
-
-            // Each request before the preload finishes returns at once, so ask until one really shows.
-            val closed = AtomicInteger()
-            var asked = 0
-            waitFor("interstitial to open") {
-                val before = closed.get()
-                scenario.onActivity {
-                    repeat(2) { _ -> it.ads.recordAction() }
-                    it.ads.maybeShowInterstitial(it, TestInterstitial) { closed.incrementAndGet() }
-                }
-                asked++
-                closed.get() == before
-            }
-            SystemClock.sleep(3_000)
-            screenshot("interstitial")
-            waitFor("return from the interstitial") {
-                instrumentation.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
-                SystemClock.sleep(1_000)
-                closed.get() == asked
-            }
-            SystemClock.sleep(1_000)
-            assertEquals("onDone runs exactly once per request", asked, closed.get())
+            test(scenario)
         }
-    }
 
     private fun waitFor(what: String, seconds: Int = 60, ready: () -> Boolean) {
         val end = SystemClock.elapsedRealtime() + seconds * 1_000
         while (!ready()) {
             if (SystemClock.elapsedRealtime() > end) {
                 screenshot("timed-out")
-                throw AssertionError("No $what after $seconds s")
+                throw AssertionError("No $what after $seconds s. Log:\n${adsLog()}")
             }
             SystemClock.sleep(500)
         }
+    }
+
+    /** Why an ad didn't come is only in the log, and CI keeps just the failure message. */
+    private fun adsLog(): String {
+        val out = instrumentation.uiAutomation.executeShellCommand("logcat -d --pid=${Process.myPid()} -v brief")
+        return ParcelFileDescriptor.AutoCloseInputStream(out).bufferedReader().readLines()
+            .filter { "KlabsAds" in it || "Ads" in it.substringBefore("(") || "AndroidRuntime" in it }
+            .takeLast(60).joinToString("\n")
     }
 
     private fun <T : Any> ActivityScenario<TestAdsActivity>.read(block: (TestAdsActivity) -> T): T {
