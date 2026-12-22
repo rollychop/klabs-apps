@@ -92,6 +92,6 @@ internal fun FaultyScreen() {
         TextButton({}) { Text("Neighbour") }
         Box(Modifier.size(20.dp).background(Color.Red).clickable {}.testTag("unlabelled"))
         Text("A line of text that is much too long for one line of a phone", maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text("Faint", color = Color(0xFFE8E0E8))
+        Text("Faint 75%", color = Color(0xFFE8E0E8))
     }
 }
