@@ -9,4 +9,5 @@ One repo, many Android apps. Shared code is in `core/`, each app is one folder i
 - Apps never call the Google ads SDK directly, and put no ids in code: real AdMob ids go in `apps/<name>/ads.properties`.
 - Never commit an upload key. Release signing reads `KLABS_UPLOAD_KEYSTORE`, `KLABS_KEYSTORE_PASSWORD`, `KLABS_KEY_ALIAS`.
 - Test one app: `./gradlew :apps:foo:testDebugUnitTest`. Build it: `./gradlew :apps:foo:assembleDebug`.
+- End-to-end journeys with a screenshot at every step go in `apps/<name>/src/journeys/kotlin`: see `docs/TESTING.md`.
 - Current state and next steps: `docs/HANDOFF.md`. Read it first and update it when you stop.

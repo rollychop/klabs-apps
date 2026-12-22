@@ -29,7 +29,11 @@ class KlabsAppPlugin : Plugin<Project> {
             defaultConfig {
                 applicationId = "in.klabs.${project.name}"
                 targetSdk = versionInt("targetSdk")
+                testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             }
+            // Journeys are end-to-end tests that run both on the JVM and on a device. See docs/TESTING.md.
+            listOf("test", "androidTest").forEach { sourceSets.getByName(it).kotlin.srcDir("src/journeys/kotlin") }
+            packaging { resources.excludes += "META-INF/LICENSE*" }
             buildFeatures { buildConfig = true }
 
             signingConfigs {
@@ -78,6 +82,10 @@ class KlabsAppPlugin : Plugin<Project> {
             listOf("common", "designsystem", "ads", "appshell")
                 .filter { rootProject.file("core/$it/build.gradle.kts").exists() }
                 .forEach { add("implementation", project(":core:$it")) }
+            add("testImplementation", project(":core:testing"))
+            add("testImplementation", libs.findLibrary("robolectric").get())
+            add("testImplementation", libs.findLibrary("roborazzi").get())
+            add("androidTestImplementation", project(":core:testing"))
         }
     }
 
