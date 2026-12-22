@@ -3,6 +3,7 @@ package app.klabs.starter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
@@ -21,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import app.klabs.core.ads.KlabsNativeCard
 import app.klabs.core.appshell.SettingsActions
 import app.klabs.core.appshell.SettingsScreen
 import app.klabs.core.common.AppInfo
@@ -53,7 +55,7 @@ object Routes {
 
 private const val GOAL = 12
 
-/** The whole app below the theme. [adSlot] is the banner above the tab bar; null draws none. */
+/** The whole app below the theme. [adSlot] is the banner for pages without the tab bar. */
 @Composable
 fun StarterUi(
     app: AppInfo,
@@ -71,8 +73,9 @@ fun StarterUi(
         KlTab(Routes.SETTINGS, stringResource(R.string.tab_settings), Icons.Default.Settings),
     )
     KlAppFrame(
-        tabBar = { KlTabBar(tabs, route ?: Routes.HOME, { nav.openTab(it.route) }) },
-        adSlot = adSlot,
+        tabBar = if (route != null && route !in Routes.tabs) null else ({ KlTabBar(tabs, route ?: Routes.HOME, { nav.openTab(it.route) }) }),
+        // AdMob discourages banners squeezed between content and tabs, so only inner pages get one.
+        adSlot = adSlot.takeIf { route != null && route !in Routes.tabs },
     ) {
         KlNavHost(nav, Routes.HOME, Routes.tabs) {
             composable(Routes.HOME) { HomeScreen(count, { count = it.coerceAtLeast(0) }) }
@@ -110,6 +113,7 @@ fun HomeScreen(count: Int, onCount: (Int) -> Unit) {
             icon = Icons.Default.Add,
         )
         KlButton(stringResource(R.string.home_remove), { onCount(count - 1) }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY, enabled = count > 0)
+        KlabsNativeCard(Ads.HomeNative, Modifier.padding(top = KlSpace.l))
     }
 }
 
