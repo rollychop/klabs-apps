@@ -36,7 +36,7 @@ Data types. Each one is **collected and shared**, **not** processed ephemerally,
 | App info and performance: diagnostics | Google: launch time, hang rate, energy use. Meta: device model, screen size, Android and SDK versions | Same three |
 | Device or other IDs | Advertising ID (both), app set ID (Google) | Same three |
 
-**Meta.** Meta Audience Network 6.22.1 joins through AdMob bidding ([PR 5](https://github.com/rollychop/klabs-apps/pull/5)) and starts with the ads even before it is set up in AdMob, so these answers include it from the first release. Meta [lists what its SDK may receive](https://developers.facebook.com/blog/post/2022/07/18/resources-for-completing-app-store-data-practice-questionnaires-apps-facebook-or-audience-network-sdk), but gives no Play data types, purposes, encryption or sharing answers. Judgement, not Meta's words: it counts as sharing, because Meta is a third party; device details fit best under diagnostics; the purposes are the same three; and it is encrypted in transit. It adds no row that Google's SDK did not already need.
+**Meta.** Meta Audience Network 6.22.1 joins through AdMob bidding ([PR 5](https://github.com/rollychop/klabs-apps/pull/5)) and starts with the ads even before it is set up in AdMob, so these answers include it from the first release. Meta [lists what its SDK may receive](https://developers.facebook.com/blog/post/2022/07/18/resources-for-completing-app-store-data-practice-questionnaires-apps-facebook-or-audience-network-sdk), but gives no Play data types, purposes, encryption or sharing answers. Judgement, not Meta's words: it counts as sharing, because Meta is a third party; device details fit best under diagnostics; the purposes are the same three; and it is encrypted in transit. It adds no row that Google's SDK did not already need. Its manifest also lets the app see whether the Facebook app is installed. Meta does not list that as collected, so "Installed apps" is not declared (judgement); the privacy policy mentions the check.
 
 Crash logs: the ads module leaves the ads SDK's crash reporting on, and the ads thread read a 10 December copy of Google's Next-Gen page that lists crash logs. An earlier copy (updated 2026-11-12) did not. Recheck that page just before submitting.
 
@@ -76,7 +76,7 @@ In AdMob, under Privacy & messaging, publish both a **European regulations** mes
 
 ## Countries
 
-Recommended: release in the **United States only** at first (judgement, for Rohit to decide). The app is about US overtime law and US tax. It also avoids an open point: outside the US, Meta's SDK still starts after someone refuses consent in the European message, and Google says the publisher must make sure consent reaches each ad network.
+Recommended: release in the **United States only** at first (judgement, for Rohit to decide). The app is about US overtime law and US tax. It also avoids an open point. PR 5 starts Meta's SDK only after agreement where European consent law applies, but it is unconfirmed whether AdMob still asks Meta's adapter to bid after a refusal. Until AdMob's ad inspector shows it does not, leave the EEA, UK and Switzerland out of the Meta mediation groups.
 
 Source: [US state regulations messages](https://support.google.com/admob/answer/10862202).
 

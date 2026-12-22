@@ -41,7 +41,8 @@ Fixed in 9b12865:
 PR 5 adds Meta Audience Network 6.22.1 through AdMob bidding. The policy and Play answers already name it.
 
 - [ ] PR 5 is merged. If it is dropped, take Meta out of the policy and `play-console-answers.md`.
-- [ ] Merged manifest of the first build with Meta checked for new permissions
+- [x] No new permissions from Meta: the ads thread checked HourTally's shrunk release manifest. It adds one package query, for the Facebook app.
+- [ ] PR 5 has the European consent gate for Meta (promised by the ads thread on 2026-12-22; the policy relies on it)
 - [ ] Rohit decides on countries: US only is recommended, see `play-console-answers.md`
 
 ## Todo
