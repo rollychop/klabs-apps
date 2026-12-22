@@ -1,0 +1,42 @@
+@al-01 alc -
+e You are 19. At what blood alcohol level is it illegal for you to drive?|0.01% or more|0.05% or more|0.08% or more|For anyone under 21, almost any measurable alcohol is too much.
+s Usted tiene 19 años. ¿Con qué nivel de alcohol en la sangre es ilegal que maneje?|0.01% o más|0.05% o más|0.08% o más|Para menores de 21 años, casi cualquier cantidad medible de alcohol es demasiado.
+@al-02 alc -
+e What is the blood alcohol limit for a driver aged 21 or older in an ordinary car?|0.08%|0.10%|0.04%|You can still be charged below that number if alcohol affects your driving.
+s ¿Cuál es el límite de alcohol en la sangre para un conductor de 21 años o más en un auto común?|0.08%|0.10%|0.04%|Aun por debajo de ese número pueden acusarlo si el alcohol afecta su manejo.
+@al-03 alc -
+e What is the blood alcohol limit when you drive a passenger for hire?|0.04%|0.08%|0.06%|The limit is half the usual one for paid passengers and for commercial vehicles.
+s ¿Cuál es el límite de alcohol en la sangre cuando lleva pasajeros por pago?|0.04%|0.08%|0.06%|El límite es la mitad del habitual con pasajeros que pagan y en vehículos comerciales.
+@al-04 alc -
+e An officer has arrested you for suspected drunk driving and asks for a breath, blood or urine test. What happens if you refuse?|You lose your driving privilege for a year|Nothing, because the test is optional|You pay a small fee|By driving in California you have already agreed to be tested. Refusing brings its own suspension.
+s Un oficial lo arrestó por sospecha de manejar ebrio y le pide una prueba de aliento, sangre u orina. ¿Qué pasa si se niega?|Pierde el privilegio de manejar por un año|Nada, porque la prueba es opcional|Paga una cuota pequeña|Al manejar en California ya aceptó hacerse la prueba. Negarse trae su propia suspensión.
+@al-05 alc -
+e You have an opened bottle of wine to take home. Where must it go?|In the trunk|In the glove box|On the floor behind the driver|Opened alcohol has to be where nobody sits. The glove box counts as within reach.
+s Lleva a casa una botella de vino abierta. ¿Dónde debe ir?|En la cajuela|En la guantera|En el piso detrás del conductor|El alcohol abierto debe ir donde no se sienta nadie. La guantera cuenta como al alcance.
+@al-06 alc -
+e Your doctor gave you a medicine that makes you sleepy. May you drive?|Not while it affects your driving|Yes, because it was prescribed|Yes, on short trips|The law treats legal medicine and illegal drugs the same way if they make you unsafe.
+s Su médico le dio una medicina que le da sueño. ¿Puede manejar?|No mientras afecte su manejo|Sí, porque se la recetaron|Sí, en viajes cortos|La ley trata igual las medicinas legales y las drogas ilegales si lo vuelven un peligro al manejar.
+@al-07 alc -
+e A passenger wants to smoke cannabis while you drive. Is that legal?|No, not for drivers or passengers|Yes, because the driver is not using it|Yes, with the windows open|Using cannabis or drinking alcohol in a moving car is illegal for everyone inside.
+s Un pasajero quiere fumar cannabis mientras usted maneja. ¿Es legal?|No, ni para conductores ni para pasajeros|Sí, porque el conductor no la consume|Sí, con las ventanas abiertas|Consumir cannabis o alcohol en un auto en movimiento es ilegal para todos.
+@al-08 alc -
+e You are 18 and driving alone. A friend asks you to carry an unopened case of beer. What is true?|You may not carry it unless someone 21 or older is with you|You may carry it in the trunk|You may carry it as long as it stays sealed on the back seat|Under 21, even sealed alcohol is not allowed in your car unless a person of 21 or more is along or it is part of your job.
+s Tiene 18 años y maneja solo. Un amigo le pide llevar una caja de cerveza sin abrir. ¿Qué es verdad?|No puede llevarla si no va con usted alguien de 21 años o más|Puede llevarla en la cajuela|Puede llevarla mientras siga sellada en el asiento de atrás|Con menos de 21 años no puede llevar alcohol en el auto, ni sellado, salvo que vaya alguien de 21 o más o sea parte de su trabajo.
+@al-09 alc -
+e How long does a drunk-driving conviction stay on your driving record?|10 years|3 years|1 year|Another conviction in that time brings heavier penalties.
+s ¿Cuánto tiempo permanece en su historial una condena por manejar ebrio?|10 años|3 años|1 año|Otra condena en ese tiempo trae castigos más severos.
+@al-10 alc -
+e You had several drinks. What will make you sober enough to drive?|Only time|Strong coffee|A cold shower|Coffee or cold water may wake you up, but the alcohol leaves your body at its own pace.
+s Tomó varias bebidas. ¿Qué lo pondrá lo bastante sobrio para manejar?|Solo el tiempo|Un café cargado|Un baño de agua fría|El café o el agua fría pueden despertarlo, pero el alcohol sale del cuerpo a su propio ritmo.
+@al-11 laws3 -
+e An adult gets 4 points on their driving record within 12 months. What may happen?|Their license may be suspended|Nothing until they reach 10 points|They must take the bus for a week|The limits are 4 points in 12 months, 6 in 24 months or 8 in 36 months.
+s Un adulto acumula 4 puntos en su historial en 12 meses. ¿Qué puede pasar?|Pueden suspenderle la licencia|Nada hasta que llegue a 10 puntos|Debe usar el autobús por una semana|Los límites son 4 puntos en 12 meses, 6 en 24 meses u 8 en 36 meses.
+@al-12 laws3 -
+e You sign a traffic ticket. What does your signature mean?|You promise to appear in court or deal with the ticket|You agree to lose your license|You admit you are guilty and agree to pay the full amount|Signing is not an admission. Ignoring the ticket afterward can lead to a suspension.
+s Firma una multa de tránsito. ¿Qué significa su firma?|Se compromete a presentarse en la corte o atender la multa|Acepta perder la licencia|Admite que es culpable y acepta pagar el monto completo|Firmar no es declararse culpable. Ignorar la multa después puede llevar a una suspensión.
+@al-13 laws3 -
+e You drive away from a police officer who is trying to stop you. This is:|A crime that can mean jail|A small ticket|Legal if you were not speeding|Fleeing can bring up to a year in county jail, and much more if someone is badly hurt.
+s Huye manejando de un policía que intenta detenerlo. Esto es:|Un delito que puede llevar a la cárcel|Una multa pequeña|Legal si no iba a exceso de velocidad|Huir puede costar hasta un año en la cárcel del condado, y mucho más si alguien resulta gravemente herido.
+@al-14 laws3 -
+e You lend your car to someone who has no license, and they are caught driving it. What can happen to the car?|It can be impounded for 30 days|It is returned the same day|Nothing, because you were not driving|The car itself can be taken. Check that a driver is licensed before you hand over the keys.
+s Presta su auto a alguien sin licencia y lo descubren manejándolo. ¿Qué puede pasar con el auto?|Pueden retenerlo por 30 días|Se lo devuelven el mismo día|Nada, porque usted no manejaba|Pueden quitarle el auto. Compruebe que el conductor tiene licencia antes de darle las llaves.

@@ -1,0 +1,54 @@
+@sa-01 safe2 -
+e Who has to wear a seat belt in a moving car?|Everyone|Only people in front|Only people under 18|The driver can be ticketed when a passenger is not buckled, and adults can be ticketed for themselves.
+s ¿Quién debe usar cinturón de seguridad en un auto en movimiento?|Todos|Solo quienes van adelante|Solo los menores de 18 años|Pueden multar al conductor si un pasajero no lo lleva, y los adultos también pueden recibir su propia multa.
+@sa-02 safe2 -
+e How should the shoulder part of a seat belt sit?|Across your chest with little slack|Behind your back|Under your arm, so it does not rub your neck|Under the arm or behind the back, the belt can injure you or fail to hold you.
+s ¿Cómo debe ir la parte del hombro del cinturón de seguridad?|Cruzando el pecho, casi sin holgura|Por detrás de la espalda|Por debajo del brazo, para que no roce el cuello|Bajo el brazo o tras la espalda, el cinturón puede lastimarlo o no sujetarlo.
+@sa-03 safe2 -
+e Your child is 6 years old and 4 feet tall. How should they ride?|In a child restraint in the back seat|With a lap belt in the front seat|With a normal seat belt anywhere|Children need a restraint until they are 8 years old or 4 feet 9 inches tall.
+s Su hijo tiene 6 años y mide 4 pies. ¿Cómo debe viajar?|En un asiento infantil en la parte de atrás|Con cinturón de cadera en el asiento delantero|Con un cinturón normal en cualquier lugar|Los niños necesitan asiento infantil hasta cumplir 8 años o medir 4 pies 9 pulgadas.
+@sa-04 safe2 -
+e Where should a rear-facing baby seat never go?|In front of a working airbag|Behind the driver|In the middle of the back seat|An airbag opens with great force and would strike the back of the baby seat.
+s ¿Dónde nunca debe ir un asiento de bebé orientado hacia atrás?|Frente a una bolsa de aire que funcione|Detrás del conductor|En el centro del asiento trasero|La bolsa de aire se abre con mucha fuerza y golpearía el respaldo del asiento del bebé.
+@sa-05 safe2 -
+e How far should you sit from the airbag cover in the steering wheel?|At least 10 inches|At least 4 inches|At least 24 inches|Closer than 10 inches, the airbag can hurt you as it opens. You must still reach the controls comfortably.
+s ¿A qué distancia debe sentarse de la bolsa de aire del volante?|Por lo menos 10 pulgadas|Por lo menos 4 pulgadas|Por lo menos 24 pulgadas|A menos de 10 pulgadas, la bolsa de aire puede lastimarlo al abrirse. Aun así debe alcanzar bien los controles.
+@sa-06 safe2 -
+e You need to run into a store for two minutes. Your 5-year-old is asleep in the car. What does the law say?|You may not leave the child alone in the car|You may, if you leave a window open|You may, if you can see the car from inside the store|A child of 6 or younger needs someone at least 12 years old with them. A parked car also heats up fast.
+s Necesita entrar a una tienda dos minutos. Su hijo de 5 años duerme en el auto. ¿Qué dice la ley?|No puede dejar al niño solo en el auto|Puede, si deja una ventana abierta|Puede, si alcanza a ver el auto desde adentro de la tienda|Un niño de 6 años o menos debe estar con alguien de por lo menos 12. Además, un auto estacionado se calienta muy rápido.
+@sa-07 safe3 -
+e You are 17 and your phone rings while you drive. You have a hands-free kit. What may you do?|Leave it until you have parked|Answer, because it is hands-free|Answer if the call is short|Drivers under 18 may not use a phone at all, hands-free included, except to call for emergency help.
+s Tiene 17 años y suena su teléfono mientras maneja. Tiene manos libres. ¿Qué puede hacer?|Dejarlo hasta que se haya estacionado|Contestar, porque es manos libres|Contestar si la llamada es corta|Los menores de 18 años no pueden usar el teléfono al manejar, ni con manos libres, salvo para pedir ayuda de emergencia.
+@sa-08 safe3 -
+e You are an adult using a phone mounted on the dashboard. What does the law allow?|A single swipe or tap|Typing a short message|Holding it when traffic stops|The phone has to be mounted where it does not block your view, and used with one touch.
+s Es adulto y usa un teléfono montado en el tablero. ¿Qué permite la ley?|Un solo deslizamiento o toque|Escribir un mensaje corto|Sostenerlo cuando el tráfico se detiene|El teléfono debe ir montado donde no tape la vista y usarse con un solo toque.
+@sa-09 permit -
+e You are 16 and got your license last month. When may you not drive on your own?|Between 11 p.m. and 5 a.m.|Between 9 p.m. and 7 a.m.|After sunset|The night limit lasts for the first 12 months. A few reasons, such as work or a medical need, are exceptions if you carry a signed note.
+s Tiene 16 años y obtuvo su licencia el mes pasado. ¿Cuándo no puede manejar por su cuenta?|Entre las 11 p.m. y las 5 a.m.|Entre las 9 p.m. y las 7 a.m.|Después de la puesta del sol|La restricción nocturna dura los primeros 12 meses. Hay excepciones, como trabajo o necesidad médica, si lleva una nota firmada.
+@sa-10 permit -
+e You are 17 with a new provisional license. Your 18-year-old friend wants a ride. When is that allowed?|When a parent or a licensed driver of 25 or older rides along|When you are not on a freeway|When it is daytime and your friend wears a seat belt in the back|For the first 12 months you may not carry anyone under 20 without such an adult in the car.
+s Tiene 17 años y una licencia provisional nueva. Un amigo de 18 quiere que lo lleve. ¿Cuándo se permite?|Cuando viaja con ustedes un padre o un conductor con licencia de 25 años o más|Cuando no va por una autopista|Cuando es de día y su amigo va atrás con el cinturón puesto|Durante los primeros 12 meses no puede llevar a nadie menor de 20 años sin un adulto así en el auto.
+@sa-11 permit -
+e How many hours of practice does a driver under 18 need before the driving test?|50 hours, with 10 of them at night|20 hours, all in daylight|100 hours, with 5 of them at night|A licensed driver aged 25 or older has to ride with you. This is on top of professional lessons.
+s ¿Cuántas horas de práctica necesita un menor de 18 años antes del examen de manejo?|50 horas, 10 de ellas de noche|20 horas, todas de día|100 horas, 5 de ellas de noche|Debe acompañarlo un conductor con licencia de 25 años o más. Esto es aparte de las clases profesionales.
+@sa-12 permit -
+e How long must someone under 18 hold a permit before taking the driving test?|6 months|1 month|12 months|The six months give time to practice. It no longer applies once you turn 18.
+s ¿Cuánto tiempo debe tener el permiso un menor de 18 años antes del examen de manejo?|6 meses|1 mes|12 meses|Los seis meses dan tiempo para practicar. Ya no aplica al cumplir 18.
+@sa-13 fin -
+e You are in a crash and nobody is hurt, but the cars block the road. What should you do?|Move the cars out of traffic, then call for help|Leave everything as it is until next day|Drive home and report it later|Staying in the lanes risks a second crash. Leaving without sharing details is a crime.
+s Tiene un choque sin heridos, pero los autos bloquean la calle. ¿Qué debe hacer?|Sacar los autos del tráfico y luego llamar para pedir ayuda|Dejar todo como está hasta el día siguiente|Irse a casa y reportarlo después|Quedarse en los carriles puede causar otro choque. Irse sin intercambiar datos es un delito.
+@sa-14 fin -
+e When must you report a crash to the DMV yourself?|When someone is hurt or damage is over $1,000|Only when the police ask you to|Only when the crash was your fault and police came|You have 10 days to send form SR 1, no matter who caused the crash.
+s ¿Cuándo debe reportar usted mismo un choque al DMV?|Cuando hay heridos o daños de más de $1,000|Solo cuando la policía se lo pide|Solo cuando el choque fue su culpa y llegó la policía|Tiene 10 días para enviar el formulario SR 1, sin importar quién causó el choque.
+@sa-15 fin -
+e You scrape a parked car and cannot find the owner. What must you do?|Leave a note with your name and address, and tell the police|Leave, because the damage is small|Take a photo of the damage and wait for the owner to call you|Driving off without leaving your details is a hit-and-run, even if nobody was in the car.
+s Raspa un auto estacionado y no encuentra al dueño. ¿Qué debe hacer?|Dejar una nota con su nombre y dirección, y avisar a la policía|Irse, porque el daño es pequeño|Tomar una foto del daño y esperar a que el dueño lo llame|Irse sin dejar sus datos es un delito de fuga, aunque no hubiera nadie en el auto.
+@sa-16 fin -
+e What must you always be able to show when you drive in California?|Proof that you can pay for damage, such as insurance|A receipt for your last oil change|A receipt that shows when the car was last inspected|You show it to police and to the other driver after a crash, and at your driving test.
+s ¿Qué debe poder mostrar siempre al manejar en California?|Prueba de que puede pagar daños, como un seguro|Un recibo de su último cambio de aceite|Un recibo que muestre cuándo se revisó el auto por última vez|Se muestra a la policía y al otro conductor después de un choque, y en su examen de manejo.
+@sa-17 testing -
+e You are under 18 and fail the knowledge test. How long must you wait to try again?|7 days, not counting the day you failed|1 day|30 days, and only with a note from your parents|You get three tries in all before you have to apply again.
+s Tiene menos de 18 años y reprueba el examen de conocimientos. ¿Cuánto debe esperar para intentarlo de nuevo?|7 días, sin contar el día en que reprobó|1 día|30 días, y solo con una nota de sus padres|Tiene tres intentos en total antes de tener que solicitar de nuevo.
+@sa-18 safe3 -
+e You feel dizzy and have a headache while the engine runs in a closed garage. What is the likely cause?|Carbon monoxide from the exhaust|A weak battery|Low pressure in one of the front tires|The gas has no smell and can kill. Get into fresh air and never run an engine in a closed space.
+s Siente mareo y dolor de cabeza con el motor encendido en una cochera cerrada. ¿Cuál es la causa probable?|Monóxido de carbono del escape|Una batería débil|Baja presión en una de las llantas delanteras|Este gas no huele y puede matar. Salga al aire libre y nunca encienda el motor en un espacio cerrado.

@@ -1,0 +1,84 @@
+@rw-01 laws1 -
+e You and another driver reach a four-way stop at the same moment. The other car is on your right. Who goes first?|The driver on the right|You do|The driver going faster|When two arrive together, the one on the left waits.
+s Usted y otro conductor llegan al mismo tiempo a un alto de cuatro direcciones. El otro auto está a su derecha. ¿Quién pasa primero?|El conductor de la derecha|Usted|El conductor que iba más rápido|Cuando dos llegan juntos, espera el que está a la izquierda.
+@rw-02 laws1 -
+e You stopped first at an all-way stop, and a second car stops a moment later on your right. Who goes first?|You do, because you arrived first|The other car, because it is on your right|Whoever starts moving first|Order of arrival comes first. The rule about the right side is only for ties.
+s Usted se detuvo primero en un alto de todas las direcciones y un segundo auto se detiene después a su derecha. ¿Quién pasa primero?|Usted, porque llegó primero|El otro auto, porque está a su derecha|Quien empiece a moverse primero|Primero cuenta el orden de llegada. La regla de la derecha es solo para empates.
+@rw-03 laws1 -
+e You are on a street that ends at a T-intersection with no signs or lights. Who has the right-of-way?|Traffic on the road that continues|You, if you arrive first|Whoever is turning right|The through road goes first. Drivers on the road that ends must wait for a gap.
+s Va por una calle que termina en una intersección en T, sin señales ni semáforos. ¿Quién tiene el derecho de paso?|El tráfico de la calle que continúa|Usted, si llega primero|Quien da vuelta a la derecha|La calle que continúa pasa primero. Quien viene por la calle que termina debe esperar un espacio.
+@rw-04 laws1 -
+e You want to turn left at a green light. An oncoming car is close. What should you do?|Wait until it has passed|Turn quickly before it arrives|Signal, since that gives you the right-of-way|A turn signal shows what you plan to do. It never gives you the right to go first.
+s Quiere dar vuelta a la izquierda con luz verde. Un auto viene cerca de frente. ¿Qué debe hacer?|Esperar a que pase|Dar vuelta rápido antes de que llegue|Señalar, porque eso le da el derecho de paso|La direccional muestra lo que piensa hacer. Nunca le da el derecho de pasar primero.
+@rw-05 laws1 -
+e There is no painted crosswalk at a corner, and someone steps off the curb to cross. What must you do?|Let the person cross|Continue, since no crosswalk is marked|Sound your horn so they wait|A corner usually has a crosswalk even if nothing is painted. People crossing there go first.
+s No hay cruce peatonal pintado en una esquina y alguien baja de la banqueta para cruzar. ¿Qué debe hacer?|Dejar que la persona cruce|Continuar, porque no hay cruce marcado|Tocar el claxon para que espere|Normalmente las esquinas tienen un cruce peatonal aunque no esté pintado. Quien cruza ahí pasa primero.
+@rw-06 laws1 -
+e A car in the next lane has stopped at a crosswalk, and you cannot see why. What should you do?|Stop too; someone may be crossing|Pass it slowly|Move over a lane and pass|The stopped car may be hiding a person on foot. Passing it is dangerous and illegal.
+s Un auto del carril de al lado se detuvo en un cruce peatonal y usted no ve por qué. ¿Qué debe hacer?|Detenerse también; puede haber alguien cruzando|Pasarlo despacio|Cambiarse de carril y pasarlo|El auto detenido puede estar ocultando a un peatón. Pasarlo es peligroso e ilegal.
+@rw-07 laws1 -
+e A person with a white cane is waiting at the curb to cross. What should you do?|Stop and give them time to cross|Honk so they know you are there|Tell them it is safe to go|People using a white cane or guide dog always go first. A horn can confuse or scare them.
+s Una persona con bastón blanco espera en la banqueta para cruzar. ¿Qué debe hacer?|Detenerse y darle tiempo para cruzar|Tocar el claxon para que sepa que está ahí|Decirle que es seguro cruzar|Quien usa bastón blanco o perro guía siempre pasa primero. El claxon puede confundirlo o asustarlo.
+@rw-08 laws1 -
+e A blind person at the corner pulls in their cane and steps back from the curb. What does that usually mean?|You may go|They are about to cross|They need you to call for help|It is a common signal that the person is not ready to cross. Go carefully.
+s Una persona ciega en la esquina recoge su bastón y da un paso atrás. ¿Qué suele significar?|Que usted puede avanzar|Que está por cruzar|Que necesita que llame para pedir ayuda|Es una señal común de que la persona no está lista para cruzar. Avance con cuidado.
+@rw-09 laws1 -
+e Who has the right-of-way in a roundabout?|Vehicles already going around|The largest vehicle|Vehicles that are coming in from the right|Slow down as you approach, look left and enter when there is a gap.
+s ¿Quién tiene el derecho de paso en una glorieta?|Los vehículos que ya circulan en ella|El vehículo más grande|Los vehículos que van entrando por la derecha|Baje la velocidad al acercarse, mire a la izquierda y entre cuando haya espacio.
+@rw-10 laws1 -
+e You miss your exit in a roundabout. What should you do?|Go around again|Stop and back up|Stop and wait for someone to let you out|Stopping or reversing inside the circle causes crashes. Another lap takes only seconds.
+s Se pasa de su salida en una glorieta. ¿Qué debe hacer?|Dar otra vuelta|Detenerse y retroceder|Detenerse y esperar a que alguien lo deje salir|Detenerse o retroceder dentro de la glorieta causa choques. Otra vuelta toma solo unos segundos.
+@rw-11 laws1 -
+e Which way does traffic move around a roundabout?|Counter-clockwise|Clockwise|Either way, if it is empty|You enter to the right and keep the center island on your left.
+s ¿En qué sentido se circula en una glorieta?|Contrario a las manecillas del reloj|Igual que las manecillas del reloj|En cualquiera, si está vacía|Se entra por la derecha y la isla central queda a su izquierda.
+@rw-12 laws1 -
+e On a steep, narrow road, you are going down and meet a car coming up. There is no room for both. Who backs up?|You do|The other driver|Whoever has the smaller car|The driver going down has more control when reversing, so the uphill driver goes first.
+s En un camino empinado y angosto, usted baja y se encuentra con un auto que sube. No caben los dos. ¿Quién retrocede?|Usted|El otro conductor|Quien tenga el auto más pequeño|Quien baja tiene más control al retroceder, así que pasa primero quien sube.
+@rw-13 laws1 -
+e You are pulling out of a parking space into a street with traffic. Who must wait?|You must, until there is a safe gap|Traffic on the street, once you signal|Whoever is closer to the corner|Vehicles already in the lane go first. Your signal only tells them what you want to do.
+s Va a salir de un lugar de estacionamiento a una calle con tráfico. ¿Quién debe esperar?|Usted, hasta que haya un espacio seguro|El tráfico de la calle, en cuanto usted señale|Quien esté más cerca de la esquina|Los vehículos que ya van en el carril pasan primero. Su direccional solo les avisa lo que quiere hacer.
+@rw-14 laws1 -
+e Another driver goes when it is your turn. What is the safest thing to do?|Let them go|Go anyway, because you are in the right|Block the way so they learn|Having the right-of-way does not prevent a crash. Give it up when that keeps everyone safe.
+s Otro conductor avanza cuando le toca a usted. ¿Qué es lo más seguro?|Dejarlo pasar|Avanzar de todos modos, porque tiene la razón|Cerrarle el paso para que aprenda|Tener el derecho de paso no evita un choque. Cédalo cuando eso mantenga a todos a salvo.
+@rw-15 laws2 -
+e An ambulance with its siren and red lights on comes up behind you. What must you do?|Pull to the right edge of the road and stop|Stop right where you are|Speed up so that you stay ahead of it until it turns|Clear the way by moving right, then wait until it has passed.
+s Una ambulancia con sirena y luces rojas se acerca por detrás. ¿Qué debe hacer?|Orillarse a la derecha y detenerse|Detenerse justo donde está|Acelerar para mantenerse adelante hasta que dé vuelta|Libere el paso moviéndose a la derecha y espere a que pase.
+@rw-16 laws2 -
+e You are in the middle of an intersection when you hear a siren close by. What should you do first?|Drive through the intersection|Stop where you are|Back out of the intersection|Get clear of the crossing, then pull to the right and stop.
+s Está en medio de una intersección cuando oye una sirena cerca. ¿Qué debe hacer primero?|Terminar de cruzar la intersección|Detenerse donde está|Retroceder para salir de la intersección|Salga del cruce, luego oríllese a la derecha y deténgase.
+@rw-17 laws2 -
+e How close may you follow a fire engine that has its siren or lights on?|No closer than 300 feet|No closer than 100 feet|As close as you like if you do not pass|Following within 300 feet of an emergency vehicle with its siren or lights on is illegal.
+s ¿A qué distancia puede seguir a un camión de bomberos con sirena o luces encendidas?|A no menos de 300 pies|A no menos de 100 pies|Tan cerca como quiera, si no lo rebasa|Es ilegal seguir a menos de 300 pies a un vehículo de emergencia con la sirena o las luces encendidas.
+@rw-18 vc21809 -
+e A car is stopped on the shoulder with its hazard lights flashing. What does California law ask you to do?|Move over a lane if it is safe, or slow down|Stop behind it and offer help|Keep your lane and speed so traffic flows|Since 2026 the move-over rule covers any stopped vehicle showing hazard lights, not only police or tow trucks. If you cannot change lanes safely, slow down.
+s Un auto está detenido en el acotamiento con las luces intermitentes encendidas. ¿Qué pide la ley de California?|Cambiarse de carril si es seguro, o bajar la velocidad|Detenerse detrás y ofrecer ayuda|Mantener carril y velocidad para no frenar el tráfico|Desde 2026 la regla de cambiarse de carril incluye a cualquier vehículo detenido con luces intermitentes, no solo policías o grúas. Si no puede cambiarse con seguridad, baje la velocidad.
+@rw-19 laws2 -
+e A school bus ahead on a two-lane road has its red lights flashing. You are coming from the opposite direction. What must you do?|Stop until the red lights go off|Slow to 25 mph and pass|Keep going, because you are on the other side|On an undivided road, both directions stop. Children may run across in front of you.
+s Un autobús escolar en un camino de dos carriles tiene las luces rojas intermitentes. Usted viene de frente. ¿Qué debe hacer?|Detenerse hasta que se apaguen las luces rojas|Bajar a 25 mph y pasar|Seguir, porque va del otro lado|En un camino sin división, se detienen ambos sentidos. Los niños pueden cruzar corriendo frente a usted.
+@rw-20 laws2 -
+e When do you not have to stop for a school bus with flashing red lights?|When it is on the other side of a divided highway|When you are in the left lane|When the bus is in front of you and no children are visible|You may continue only if a divider separates you from the bus or the road has two or more lanes each way and the bus is on the far side.
+s ¿Cuándo no tiene que detenerse por un autobús escolar con luces rojas intermitentes?|Cuando está del otro lado de una carretera dividida|Cuando usted va en el carril izquierdo|Cuando el autobús está frente a usted y no se ven niños|Puede continuar solo si una división lo separa del autobús, o si hay dos o más carriles por sentido y el autobús está del otro lado.
+@rw-21 laws2 -
+e A school bus ahead turns on flashing yellow lights. What does that tell you?|It is about to stop, so slow down and get ready|You should pass before the lights turn red|The bus is broken down|Yellow comes before red. Children will soon be getting on or off.
+s Un autobús escolar enciende las luces amarillas intermitentes. ¿Qué le indica?|Está por detenerse; baje la velocidad y prepárese|Debe rebasarlo antes de que cambien a rojo|El autobús está descompuesto|El amarillo viene antes del rojo. Pronto subirán o bajarán niños.
+@rw-22 laws1 -
+e You are turning right. A cyclist is riding along the curb on your right. What should you do?|Let the cyclist go by, then turn behind them|Honk so the cyclist stops|Turn first, since a car is faster than a bicycle|Turning across a cyclist's path is a common cause of crashes. Check over your right shoulder first.
+s Va a dar vuelta a la derecha. Un ciclista va junto a la banqueta a su derecha. ¿Qué debe hacer?|Dejar pasar al ciclista y dar vuelta detrás de él|Tocar el claxon para que se detenga|Dar vuelta primero, porque un auto es más rápido que una bicicleta|Dar vuelta frente a un ciclista es causa común de choques. Mire antes sobre su hombro derecho.
+@rw-23 laws1 -
+e A person crossing the street is walking very slowly. The light has changed in your favor. What should you do?|Wait until they are safely across|Edge forward so they hurry|Go around in front of them|Older people, people with disabilities and people with small children may need more time than the signal gives.
+s Una persona cruza la calle muy despacio. La luz ya cambió a su favor. ¿Qué debe hacer?|Esperar a que termine de cruzar|Avanzar poco a poco para que se apure|Pasar por delante de ella|Las personas mayores, con discapacidad o con niños pequeños pueden necesitar más tiempo del que da el semáforo.
+@rw-24 laws1 -
+e What do yellow crosswalk lines usually mark?|A crossing near a school|A crossing for bicycles only|A crossing that is closed|Yellow lines are used at school crossings. Expect children.
+s ¿Qué suelen marcar las líneas amarillas de un cruce peatonal?|Un cruce cerca de una escuela|Un cruce solo para bicicletas|Un cruce cerrado|Las líneas amarillas se usan en cruces escolares. Espere niños.
+@rw-25 laws2 -
+e A funeral procession is passing through an intersection. Your light turns green. What do you do?|Wait until the whole procession has passed|Drive through a gap between the cars|Join the end of the line to get across|A procession has the right-of-way. Cutting through it can get you a ticket.
+s Un cortejo fúnebre está cruzando una intersección. Su luz cambia a verde. ¿Qué hace?|Espera a que pase todo el cortejo|Pasa por un espacio entre los autos|Se une al final de la fila para cruzar|El cortejo tiene el derecho de paso. Atravesarlo puede costarle una multa.
+@rw-26 laws2 -
+e A light rail train is approaching, and you want to turn left across its tracks. What should you do?|Wait until it has passed and your signal allows the turn|Turn if you think you can beat it|Stop on the tracks so the train driver is sure to see you|Trains cannot swerve and need a long distance to stop. Never turn in front of one.
+s Se acerca un tren ligero y usted quiere dar vuelta a la izquierda cruzando sus vías. ¿Qué debe hacer?|Esperar a que pase y a que su semáforo lo permita|Dar vuelta si cree que puede ganarle|Detenerse sobre las vías para que el conductor del tren lo vea bien|Los trenes no pueden esquivar y necesitan mucha distancia para detenerse. Nunca dé vuelta frente a uno.
+@rw-27 laws1 -
+e You are entering a street from an alley or driveway. Who goes first?|People on the sidewalk and traffic on the street|Only vehicles larger than yours|You, if you have waited longer than ten seconds or so|Everyone already on the sidewalk or street has priority over a vehicle coming out.
+s Va a entrar a una calle desde un callejón o cochera. ¿Quién pasa primero?|Las personas en la banqueta y el tráfico de la calle|Solo los vehículos más grandes que el suyo|Usted, si ya esperó más de unos diez segundos|Quien ya está en la banqueta o la calle tiene prioridad sobre el vehículo que sale.
+@rw-28 laws1 -
+e What does a turn signal give you?|A way to tell others your plan, and nothing more|The right to go before oncoming traffic|The right to enter the next lane|Others still go first if the rules say so. Check that they have seen you before you move.
+s ¿Qué le da la direccional?|Una forma de avisar su intención, y nada más|El derecho de pasar antes que el tráfico de frente|El derecho de entrar al carril de al lado|Los demás siguen pasando primero si la regla lo dice. Confirme que lo vieron antes de moverse.

@@ -1,0 +1,84 @@
+@sh-01 laws2 -
+e You are behind a large truck and cannot see its side mirrors. What does that mean?|The driver cannot see you|You are at a safe distance|The truck is about to turn|If you cannot see the mirrors, you are in a blind spot. Drop back or move out of it.
+s Va detrás de un camión grande y no puede ver sus espejos laterales. ¿Qué significa?|El conductor no puede verlo|Está a una distancia segura|El camión está por dar vuelta|Si no ve los espejos, está en un punto ciego. Quédese más atrás o salga de ahí.
+@sh-02 laws2 -
+e A long truck ahead signals right but moves left first. What is it most likely doing?|Swinging wide to make a right turn|Changing its mind and turning left|Making room for you on the right|Long vehicles need space to turn. Never squeeze in between the truck and the curb.
+s Un camión largo señala a la derecha, pero primero se mueve a la izquierda. ¿Qué hace probablemente?|Se abre para poder dar vuelta a la derecha|Cambió de idea y va a la izquierda|Le deja espacio a usted por la derecha|Los vehículos largos necesitan espacio para dar vuelta. Nunca se meta entre el camión y la banqueta.
+@sh-03 laws2 -
+e You have just passed a large truck. When should you move back in front of it?|When you have left plenty of room for it to stop|Right away, while braking|As soon as your back bumper is past the front of the truck|At 55 mph a car may stop in 300 feet, while a big truck may need 400.
+s Acaba de rebasar a un camión grande. ¿Cuándo debe volver a ponerse delante?|Cuando haya dejado bastante espacio para que pueda frenar|De inmediato, mientras frena|En cuanto su defensa trasera pase el frente del camión|A 55 mph un auto puede detenerse en 300 pies, mientras que un camión grande puede necesitar 400.
+@sh-04 laws2 -
+e Which side of a large truck should you normally use to pass?|The left|The right|Either side at the same speed|The blind spot on the right is much larger. Pass on the left without lingering.
+s ¿Por qué lado debe rebasar normalmente a un camión grande?|Por la izquierda|Por la derecha|Por cualquiera, a la misma velocidad|El punto ciego de la derecha es mucho mayor. Rebase por la izquierda sin quedarse a un lado.
+@sh-05 laws2 -
+e How much space must you leave when you pass a cyclist and cannot change lanes?|At least 3 feet|At least 1 foot|At least 10 feet|If you cannot give 3 feet, slow down and wait until you can.
+s ¿Cuánto espacio debe dejar al rebasar a un ciclista si no puede cambiar de carril?|Por lo menos 3 pies|Por lo menos 1 pie|Por lo menos 10 pies|Si no puede dar 3 pies, baje la velocidad y espere hasta que pueda.
+@sh-06 laws2 -
+e You want to pass a cyclist and the next lane is free. What should you do?|Move into the next lane to pass|Stay in your lane and honk|Pass close, but quickly|When a lane change is possible, it comes first. The 3-foot gap is for when it is not.
+s Quiere rebasar a un ciclista y el carril de al lado está libre. ¿Qué debe hacer?|Pasarse al otro carril para rebasar|Quedarse en su carril y tocar el claxon|Pasar cerca, pero rápido|Si puede cambiar de carril, eso va primero. Los 3 pies son para cuando no se puede.
+@sh-07 laws2 -
+e Which statement about bicycles on the road is true?|They have the same rights and duties as cars|They may ignore stop signs|They must use the sidewalk whenever there is one|Riders have to obey signs and signals, and drivers have to respect their place on the road.
+s ¿Cuál afirmación sobre las bicicletas en la vía es verdadera?|Tienen los mismos derechos y obligaciones que los autos|Pueden ignorar las señales de alto|Deben usar la banqueta siempre que haya una|Los ciclistas deben obedecer señales y semáforos, y los conductores deben respetar su lugar en la vía.
+@sh-08 laws2 -
+e A cyclist ahead moves toward the middle of the lane. What is a likely reason?|There is a hazard near the curb|They want you to pass on the right|They are about to stop riding|Glass, holes and opening doors push riders out from the edge. Give them room.
+s Un ciclista que va adelante se mueve hacia el centro del carril. ¿Cuál es una razón probable?|Hay un peligro cerca de la banqueta|Quiere que usted lo rebase por la derecha|Está por bajarse de la bicicleta|Los vidrios, baches y puertas que se abren alejan a los ciclistas de la orilla. Deles espacio.
+@sh-09 laws2 -
+e Is it legal in California for a motorcycle to ride between lanes of cars?|Yes|No|Only on city streets|Lane splitting is legal. Check your mirrors for motorcycles before you change lanes.
+s ¿Es legal en California que una motocicleta circule entre los carriles de autos?|Sí|No|Solo en calles de la ciudad|Circular entre carriles es legal. Busque motocicletas en los espejos antes de cambiar de carril.
+@sh-10 laws2 -
+e You are behind a motorcycle. How much space should you leave?|At least three seconds|One second, since they stop faster|Half of what you leave for a car|A rider can fall or swerve around things you do not notice. You need time to react.
+s Va detrás de una motocicleta. ¿Cuánto espacio debe dejar?|Por lo menos tres segundos|Un segundo, porque frenan más rápido|La mitad del que deja a un auto|Un motociclista puede caer o esquivar cosas que usted no nota. Necesita tiempo para reaccionar.
+@sh-11 laws2 -
+e May you share a lane side by side with a motorcycle to get past it?|No, use another lane to pass|Yes, because it is narrow|Yes, if you honk first|A motorcycle needs its full lane to avoid hazards. Never pass it within the same lane.
+s ¿Puede compartir el carril al lado de una motocicleta para rebasarla?|No, use otro carril para rebasar|Sí, porque es angosta|Sí, si toca antes el claxon|La motocicleta necesita todo su carril para evitar peligros. Nunca la rebase dentro del mismo carril.
+@sh-12 laws2 -
+e The gates at a railroad crossing are down, but you see no train. What should you do?|Wait, and call the number posted there if they stay down|Back up and drive across at speed|Drive around the gates slowly after looking both ways twice|A second train may be coming. Going around lowered gates is illegal.
+s Las barreras de un cruce de ferrocarril están abajo, pero no ve ningún tren. ¿Qué debe hacer?|Esperar y llamar al número indicado si no se levantan|Retroceder y cruzar con velocidad|Rodear las barreras despacio después de mirar dos veces a ambos lados|Puede venir otro tren. Rodear las barreras bajas es ilegal.
+@sh-13 laws2 -
+e The red lights at a rail crossing keep flashing after the gate goes up. What do you do?|Stay stopped until the lights go out|Go if the car ahead goes|Go, because the raised gate means the track is clear|Flashing lights can mean another train is on its way.
+s Las luces rojas de un cruce de ferrocarril siguen parpadeando después de que sube la barrera. ¿Qué hace?|Sigue detenido hasta que se apaguen|Avanza si lo hace el auto de adelante|Avanza, porque la barrera levantada indica que la vía está libre|Las luces intermitentes pueden significar que viene otro tren.
+@sh-14 laws2 -
+e How far from the nearest track should you stop when a train is coming?|At least 15 feet|At least 3 feet|At least 100 feet|Trains are wider than the rails. Stay well clear.
+s ¿A qué distancia de la vía más cercana debe detenerse cuando viene un tren?|Por lo menos a 15 pies|Por lo menos a 3 pies|Por lo menos a 100 pies|Los trenes son más anchos que las vías. Manténgase lejos.
+@sh-15 laws2 -
+e Traffic ahead is stopped just past the railroad tracks. What should you do?|Wait before the tracks until there is room for your whole car|Stop with only your front wheels across|Pull onto the tracks slowly and wait for the traffic to move|Never enter a crossing unless you can clear it completely.
+s El tráfico está detenido justo después de las vías. ¿Qué debe hacer?|Esperar antes de las vías hasta que haya lugar para todo su auto|Detenerse solo con las ruedas delanteras del otro lado|Avanzar despacio sobre las vías y esperar a que se mueva el tráfico|Nunca entre a un cruce si no puede salir de él por completo.
+@sh-16 safe3 -
+e Your car stalls on the tracks and a train is coming. What do you do?|Get everyone out and run away from the tracks, then call 911|Keep trying to start the engine|Stay in the car, turn on the hazard lights and wave at the train|Run at an angle toward the direction the train is coming from, so that debris is thrown away from you.
+s Su auto se apaga sobre las vías y viene un tren. ¿Qué hace?|Sacar a todos, correr lejos de las vías y llamar al 911|Seguir intentando encender el motor|Quedarse en el auto, encender las intermitentes y hacerle señas al tren|Corra en diagonal hacia el lado de donde viene el tren, para que los restos salgan lejos de usted.
+@sh-17 laws2 -
+e Which vehicles must stop before crossing railroad tracks even when no train is coming?|School buses and trucks with hazardous material placards|Pickup trucks with a trailer|Motorcycles, mopeds and any car that has children inside|Expect these vehicles to stop at every crossing and leave enough room behind them.
+s ¿Qué vehículos deben detenerse antes de cruzar las vías aunque no venga un tren?|Autobuses escolares y camiones con rótulos de material peligroso|Camionetas con remolque|Motocicletas, ciclomotores y cualquier auto que lleve niños adentro|Espere que estos vehículos se detengan en cada cruce y deje suficiente espacio detrás.
+@sh-18 laws2 -
+e A truck displays a diamond-shaped colored sign on its side. What does it tell you?|Its load could be dangerous|It is a slow vehicle|It is a food delivery|Keep your distance. If it has been in a crash, stay away from the area.
+s Un camión lleva un letrero de color en forma de rombo a un lado. ¿Qué le indica?|Su carga puede ser peligrosa|Es un vehículo lento|Es una entrega de comida|Mantenga su distancia. Si ha chocado, aléjese del área.
+@sh-19 laws2 -
+e You are in a construction zone with workers present and you speed. What happens to the fine?|It can be doubled|It is reduced, because the road is rough|It stays the same as anywhere else|Traffic fines in work zones can reach $1,000 or more.
+s Está en una zona de obras con trabajadores presentes y va a exceso de velocidad. ¿Qué pasa con la multa?|Puede duplicarse|Se reduce, porque el camino está en mal estado|Es la misma que en cualquier otro lugar|Las multas de tránsito en zonas de obras pueden llegar a $1,000 o más.
+@sh-20 laws2 -
+e A person is riding a horse along the road. How should you pass?|Slow down, leave room and stop if the rider asks|Pass quickly to get it over with|Honk from far away so the horse knows that you are coming|Noise and speed can scare a horse. Frightening an animal on purpose is illegal.
+s Una persona va a caballo por el camino. ¿Cómo debe rebasar?|Bajar la velocidad, dejar espacio y detenerse si el jinete lo pide|Rebasar rápido para terminar pronto|Tocar el claxon desde lejos para que el caballo sepa que viene|El ruido y la velocidad pueden asustar a un caballo. Asustar a un animal a propósito es ilegal.
+@sh-21 laws2 -
+e You are towing a trailer on a freeway with three lanes in your direction. Where should you drive?|In the right lane, or a lane marked for slower vehicles|In any lane if you go 65|In the far left lane, so that others can pass you on the right|Vehicles towing others keep right, except when passing where allowed.
+s Va remolcando en una autopista con tres carriles en su dirección. ¿Dónde debe manejar?|En el carril derecho o en uno marcado para vehículos lentos|En cualquiera, si va a 65|En el carril de la extrema izquierda, para que lo rebasen por la derecha|Los vehículos que remolcan van a la derecha, salvo al rebasar donde se permite.
+@sh-22 laws2 -
+e Small electric neighborhood vehicles and golf carts may be on some roads. What should you expect?|They go 25 mph or less|They keep up with freeway traffic|They have the right-of-way over cars|They are kept off roads with limits above 35 mph. You will reach them quickly, so slow down early.
+s En algunas vías puede haber vehículos eléctricos pequeños y carritos de golf. ¿Qué debe esperar?|Van a 25 mph o menos|Siguen el ritmo de la autopista|Tienen derecho de paso sobre los autos|No pueden circular en vías con límites de más de 35 mph. Los alcanzará rápido, así que frene con tiempo.
+@sh-23 laws2 -
+e A bus is stopped at the curb on your right. What is the biggest risk as you pass?|Someone stepping out in front of the bus|The bus backing into you|The bus signs distracting you|People often cross in front of a stopped bus where you cannot see them.
+s Un autobús está detenido junto a la banqueta a su derecha. ¿Cuál es el mayor riesgo al pasarlo?|Que alguien salga por delante del autobús|Que el autobús retroceda hacia usted|Que los anuncios del autobús lo distraigan|La gente suele cruzar por delante de un autobús detenido, donde usted no la ve.
+@sh-24 laws2 -
+e What must a person under 18 wear to ride a bicycle in California?|A helmet|A reflective vest|Gloves|The helmet rule covers every rider under 18, on streets and bike paths.
+s ¿Qué debe usar en California una persona menor de 18 años al andar en bicicleta?|Un casco|Un chaleco reflejante|Guantes|La regla del casco cubre a todo ciclista menor de 18 años, en calles y ciclovías.
+@sh-25 safe3 -
+e You meet an oncoming car and a cyclist at the same point on a narrow road. What is safest?|Slow down, let the car go by, then pass the cyclist|Speed up to pass the cyclist first|Keep your speed and pass between the two, close to the center|Deal with one hazard at a time. If you must choose, leave more room for the greater danger.
+s En un camino angosto coincide con un auto de frente y un ciclista en el mismo punto. ¿Qué es lo más seguro?|Bajar la velocidad, dejar pasar el auto y luego rebasar al ciclista|Acelerar para rebasar primero al ciclista|Mantener la velocidad y pasar entre los dos, cerca del centro|Enfrente un peligro a la vez. Si debe elegir, deje más espacio al peligro mayor.
+@sh-26 laws2 -
+e You see a fire scene ahead and are curious. What could happen if you drive there to watch?|You could be arrested|Nothing, if you stay in your car|You would only be asked to turn around|Driving to a fire, crash or disaster to look gets in the way of rescuers and can lead to arrest.
+s Ve un incendio más adelante y siente curiosidad. ¿Qué podría pasar si maneja hasta ahí para mirar?|Podrían arrestarlo|Nada, si se queda en el auto|Solo le pedirían que dé la vuelta|Manejar hasta un incendio, choque o desastre para mirar estorba a los rescatistas y puede llevar a un arresto.
+@sh-27 laws2 -
+e Why should you look twice for motorcycles at intersections?|They are smaller, so they seem farther away and slower|They are harder to steer than cars|They always go faster than cars and do not have to stop|It is easy to misjudge their distance. Look again before turning left.
+s ¿Por qué debe mirar dos veces si viene una motocicleta en las intersecciones?|Son más pequeñas y parecen estar más lejos y más lentas|Son más difíciles de dirigir que los autos|Siempre van más rápido que los autos y no tienen que detenerse|Es fácil calcular mal su distancia. Vuelva a mirar antes de dar vuelta a la izquierda.
+@sh-28 laws2 -
+e Two lanes go each way and a school crossing guard steps out with a stop paddle. The light is green. What do you do?|Stop and follow the guard|Go, because the light is green|Slow down and drive around the guard|Obey crossing guards near schools. They can see children you may not.
+s Hay dos carriles por sentido y un guardia de cruce escolar sale con un letrero de alto. La luz está en verde. ¿Qué hace?|Se detiene y obedece al guardia|Avanza, porque la luz está en verde|Baja la velocidad y rodea al guardia|Obedezca a los guardias de cruce cerca de las escuelas. Ellos ven niños que usted quizá no ve.

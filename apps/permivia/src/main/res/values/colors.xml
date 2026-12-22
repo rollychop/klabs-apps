@@ -1,0 +1,5 @@
+<resources>
+    <!-- The window behind the first frame. Keep it equal to the brand's light `bg`. -->
+    <color name="window_bg">#EBEDEF</color>
+    <color name="icon_bg">#1A1E22</color>
+</resources>

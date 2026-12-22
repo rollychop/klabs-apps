@@ -1,0 +1,144 @@
+<resources>
+    <string name="tab_practice">Práctica</string>
+    <string name="tab_mock">Simulacro</string>
+    <string name="tab_signs">Señales</string>
+
+    <string name="welcome_title">Prepárese para el examen de permiso de California</string>
+    <string name="welcome_body">250 preguntas con el porqué de cada respuesta. Funciona sin internet.</string>
+    <string name="welcome_language">Estudiar en</string>
+    <string name="welcome_switch">Puede cambiar en cualquier pregunta sin perder su lugar.</string>
+    <string name="welcome_unofficial_title">No es una app oficial</string>
+    <string name="welcome_unofficial">Permivia no está hecha ni aprobada por el DMV de California ni por ningún gobierno, y no tiene relación con ellos. Las preguntas son nuestras, para practicar; no son las del examen real.</string>
+    <string name="welcome_start">Empezar a estudiar</string>
+
+    <string name="learned_of">de %1$d preguntas aprendidas</string>
+    <string name="learned_label">%1$d de %2$d aprendidas</string>
+    <string name="continue_set">Continuar: pregunta %1$d de %2$d</string>
+    <string name="see_result">Ver su resultado</string>
+    <string name="practice_next">Practicar: %1$s</string>
+    <string name="missed_title">Corrija sus errores</string>
+    <plurals name="missed_body">
+        <item quantity="one">%1$d pregunta. Sale de esta lista cuando la acierta dos veces.</item>
+        <item quantity="many">%1$d preguntas. Cada una sale de esta lista cuando la acierta dos veces.</item>
+        <item quantity="other">%1$d preguntas. Cada una sale de esta lista cuando la acierta dos veces.</item>
+    </plurals>
+    <string name="topics">Temas</string>
+
+    <string name="topic_signs">Señales de tránsito</string>
+    <string name="topic_lights">Semáforos y líneas</string>
+    <string name="topic_right_of_way">Derecho de paso</string>
+    <string name="topic_turns">Vueltas, carriles y rebases</string>
+    <string name="topic_speed">Velocidad y condiciones</string>
+    <string name="topic_parking">Estacionamiento</string>
+    <string name="topic_sharing">Compartir la vía</string>
+    <string name="topic_alcohol">Alcohol y sanciones</string>
+    <string name="topic_safety">Seguridad y permiso</string>
+
+    <string name="mock_intro">Como el de verdad: sin pistas hasta el final. Necesita 80 por ciento para aprobar, lo mismo que pide California.</string>
+    <string name="mock_short">Examen corto</string>
+    <string name="mock_long">Examen largo</string>
+    <string name="mock_rule">%1$d preguntas, %2$d aciertos para aprobar</string>
+    <string name="mock_note">El DMV no publica cuántas preguntas tiene el examen. Mucha gente reporta 36 para adultos y 46 para menores de 18.</string>
+    <string name="mock_running">Examen en curso</string>
+    <string name="mock_restart">Empezar de nuevo</string>
+    <string name="mock_recent">Sus últimos exámenes</string>
+    <string name="passed">Aprobado</string>
+    <string name="not_passed">No aprobado</string>
+
+    <string name="signs_intro">Qué significa cada señal. La forma y el color dicen mucho antes de poder leer las palabras.</string>
+    <string name="signs_all">Todas</string>
+    <string name="signs_rules">Reglas</string>
+    <string name="signs_warnings">Advertencias</string>
+    <string name="signs_work">Obras</string>
+    <string name="signs_guide">Guía</string>
+
+    <string name="close">Cerrar</string>
+    <string name="question_of">%1$d de %2$d</string>
+    <string name="switch_language">Switch to English</string>
+    <string name="switch_short">EN</string>
+    <string name="right_answer">Respuesta correcta</string>
+    <string name="your_answer">Su respuesta</string>
+    <string name="correct">Correcto</string>
+    <string name="incorrect">No es esa</string>
+    <string name="check_source">Ver la fuente</string>
+    <string name="next">Siguiente</string>
+    <string name="finish">Ver resultado</string>
+
+    <string name="result_passed">Aprobó</string>
+    <string name="result_not_passed">Todavía no</string>
+    <string name="result_set">Serie terminada</string>
+    <string name="result_out_of">de %1$d</string>
+    <string name="result_needed">Necesitaba %1$d para aprobar.</string>
+    <string name="result_misses">Las que falló lo esperan en Corrija sus errores.</string>
+    <string name="result_perfect">Todas las respuestas fueron correctas.</string>
+    <string name="by_topic">Por tema</string>
+    <string name="review_answers">Revisar respuestas</string>
+    <string name="done">Listo</string>
+    <string name="review_only_missed">Falladas</string>
+    <string name="report_mistake">Reportar un error</string>
+    <string name="report_label">Reportar un error en la pregunta %1$d</string>
+    <string name="nothing_missed_title">Ningún error</string>
+    <string name="nothing_missed_body">Acertó todas las preguntas de esta serie.</string>
+
+    <string name="settings_study">Estudio</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_sources">Fuentes y aviso</string>
+    <string name="settings_erase">Borrar mi progreso</string>
+    <string name="erase_title">¿Borrar su progreso?</string>
+    <string name="erase_body">Se borrarán las preguntas aprendidas, los errores, las series abiertas y los resultados. No se puede deshacer.</string>
+    <string name="erase_confirm">Borrar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="sources_unofficial">Permivia es una app de estudio independiente. No está hecha ni aprobada por el DMV de California ni por ningún gobierno, y no tiene relación con ellos.</string>
+    <string name="sources_questions">Nosotros escribimos las preguntas a partir de reglas públicas. No son copia del manual del DMV ni de sus exámenes, y el examen real tendrá otras. Las reglas pueden cambiar: consulte el manual oficial antes de su examen. Esta app no es asesoría legal.</string>
+    <string name="sources_checked">Reglas revisadas por última vez el 22 de diciembre de 2026.</string>
+    <string name="sources_official">Páginas oficiales</string>
+    <string name="source_handbook">Manual del Conductor de California</string>
+    <string name="source_permit">Reglas del permiso y calificación mínima</string>
+    <string name="source_law">Código de Vehículos de California</string>
+    <string name="source_signs">Manual federal de señales</string>
+    <string name="source_retry">Exámenes reprobados y nuevos intentos</string>
+
+    <string name="sign_description">%1$s</string>
+    <string name="sign_text">%1$s. Dice: %2$s</string>
+    <string name="sign_picture">%1$s con un dibujo</string>
+    <string name="sign_ban">%1$s con un dibujo tachado por un círculo y una línea rojos</string>
+    <string name="plate_octagon">Señal roja de ocho lados</string>
+    <string name="plate_triangle">Triángulo rojo y blanco con la punta hacia abajo</string>
+    <string name="plate_diamond_yellow">Señal amarilla en forma de rombo</string>
+    <string name="plate_diamond_lime">Señal amarillo verdoso en forma de rombo</string>
+    <string name="plate_diamond_orange">Señal anaranjada en forma de rombo</string>
+    <string name="plate_house">Señal amarillo verdoso de cinco lados</string>
+    <string name="plate_white">Señal blanca</string>
+    <string name="plate_red">Señal roja</string>
+    <string name="plate_black">Señal blanca y negra</string>
+    <string name="plate_orange">Señal anaranjada</string>
+    <string name="plate_green">Señal verde</string>
+    <string name="plate_blue">Señal azul</string>
+    <string name="plate_disc">Señal amarilla redonda</string>
+    <string name="plate_pennant">Banderín amarillo que apunta a la derecha</string>
+    <string name="plate_crossbuck">Dos tablas blancas cruzadas</string>
+    <string name="plate_slow">Triángulo anaranjado con borde rojo</string>
+
+    <!-- The shared screens' text, which core has only in English. -->
+    <string name="kl_settings">Ajustes</string>
+    <string name="kl_look">Apariencia</string>
+    <string name="kl_theme">Tema</string>
+    <string name="kl_reduce_motion">Reducir movimiento</string>
+    <string name="kl_system">Sistema</string>
+    <string name="kl_light">Claro</string>
+    <string name="kl_dark">Oscuro</string>
+    <string name="kl_on">Sí</string>
+    <string name="kl_off">No</string>
+    <string name="kl_vibration">Vibración</string>
+    <string name="kl_about">Acerca de</string>
+    <string name="kl_rate">Calificar %1$s</string>
+    <string name="kl_share">Compartir %1$s</string>
+    <string name="kl_share_message">Uso esta app:</string>
+    <string name="kl_email">Escribir a soporte</string>
+    <string name="kl_privacy">Política de privacidad</string>
+    <string name="kl_ad_privacy">Opciones de privacidad de anuncios</string>
+    <string name="kl_version">%1$s %2$s</string>
+    <string name="kl_back">Atrás</string>
+    <string name="klabs_ad_badge">Anuncio</string>
+</resources>
