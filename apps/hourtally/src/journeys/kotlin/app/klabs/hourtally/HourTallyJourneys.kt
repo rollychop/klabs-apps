@@ -137,7 +137,7 @@ class TaxTimeJourney {
 
     private fun run(variant: JourneyVariant) = journey("Tax time", variant, { Seed.worker(it) }) {
         step("Deduction") { tab("Deduction"); await("Overtime deduction") }
-        step("Your tax return") { await("22%") }
+        step("Your tax return", changesScreen = false) { await("22%") }
         step("Change the bracket") { tap("22%"); await("Income tax saved at 22%") }
         step("Married, separately") { tap("Married, filing separately"); await("Married couples have to file a joint return to take this deduction.") }
         step("Married, together") { tap("Married, filing together"); await("Your spouse's qualified overtime (optional)") }
