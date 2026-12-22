@@ -1,295 +1,164 @@
 package app.klabs.hourtally.ui.kit
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.klabs.core.designsystem.ButtonKind
+import app.klabs.core.designsystem.Kl
+import app.klabs.core.designsystem.KlButton
+import app.klabs.core.designsystem.KlIconButton
+import app.klabs.core.designsystem.KlPage
+import app.klabs.core.designsystem.KlSpace
+import app.klabs.core.designsystem.KlTextField
 import app.klabs.hourtally.R
-import app.klabs.hourtally.ui.Hour
+import app.klabs.hourtally.cardColors
 
 @Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) 0.97f else 1f, spring(stiffness = Spring.StiffnessMedium), label = "press")
-    Button(
-        onClick, modifier.heightIn(min = 56.dp).graphicsLayer { scaleX = scale; scaleY = scale },
-        enabled = enabled, interactionSource = source, shape = RoundedCornerShape(10.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Hour.colors.action, contentColor = Hour.colors.onAction,
-            disabledContainerColor = Hour.colors.well, disabledContentColor = Hour.colors.muted,
-        ),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
-}
-
-@Composable
-fun SideButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    OutlinedButton(
-        onClick, modifier.heightIn(min = 56.dp), enabled = enabled, shape = RoundedCornerShape(10.dp),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = Hour.colors.ink),
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, if (enabled) Hour.colors.ink else Hour.colors.line),
-        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
-}
-
-@Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text, modifier.fillMaxWidth().padding(top = 24.dp, bottom = 8.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleMedium,
-    )
-}
+fun icon(id: Int): ImageVector = ImageVector.vectorResource(id)
 
 @Composable
 fun Note(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = MaterialTheme.typography.bodySmall, color = Hour.colors.muted)
+    Text(text, modifier, style = Kl.type.bodyS, color = Kl.colors.inkMuted)
 }
 
+/** Something that needs attention, with an icon so it never depends on colour alone. */
 @Composable
-fun FieldError(text: String?) {
-    AnimatedVisibility(text != null) {
-        Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_alert), null, tint = Hour.colors.error)
-            Text(text.orEmpty(), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium, color = Hour.colors.error)
-        }
+fun Problem(text: String, modifier: Modifier = Modifier, serious: Boolean = true) {
+    val tint = if (serious) Kl.colors.error else Kl.colors.ink
+    Row(modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(KlSpace.s)) {
+        Icon(icon(R.drawable.ic_alert), null, Modifier.size(20.dp), tint = tint)
+        Text(text, style = Kl.type.bodyS, color = tint)
     }
 }
 
-/** A label on the left and a value on the right. The value wraps under the label in large text. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** A label on the left and a value on the right. The value drops below when the text is large. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Line(
-    label: String, value: String, modifier: Modifier = Modifier,
-    overtime: Boolean = false, strong: Boolean = false,
-) {
-    androidx.compose.foundation.layout.FlowRow(
-        modifier.fillMaxWidth().padding(vertical = 6.dp).semantics(mergeDescendants = true) {},
+fun Line(label: String, value: String, modifier: Modifier = Modifier, overtime: Boolean = false, strong: Boolean = false) {
+    FlowRow(
+        modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, Modifier.padding(end = 12.dp), style = MaterialTheme.typography.bodyLarge, color = if (strong) Hour.colors.ink else Hour.colors.muted)
-        Text(value, style = MaterialTheme.typography.titleMedium, color = if (overtime) Hour.colors.overtimeText else Hour.colors.ink)
+        Text(label, Modifier.padding(end = KlSpace.m), style = if (strong) Kl.type.titleS else Kl.type.body, color = if (strong) Kl.colors.ink else Kl.colors.inkMuted)
+        Text(value, style = Kl.type.titleS.copy(fontFeatureSettings = "tnum"), color = if (overtime) cardColors.overtimeText else Kl.colors.ink)
     }
 }
 
-@Composable
-fun LinkRow(title: String, onClick: () -> Unit, modifier: Modifier = Modifier, detail: String? = null, danger: Boolean = false, external: Boolean = false) {
-    Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp).padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = if (danger) Hour.colors.error else Hour.colors.ink)
-            if (detail != null) Note(detail)
-        }
-        Icon(painterResource(if (external) R.drawable.ic_open else R.drawable.ic_chevron), null, tint = Hour.colors.muted)
-    }
-}
+data class Option<T>(val value: T, val title: String, val detail: String? = null)
 
 @Composable
-fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, detail: String? = null) {
-    Row(
-        modifier.fillMaxWidth().toggleable(checked, role = Role.Switch, onValueChange = onChange)
-            .heightIn(min = 56.dp).padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (detail != null) Note(detail)
-        }
-        Switch(
-            checked, null,
-            colors = SwitchDefaults.colors(
-                checkedTrackColor = Hour.colors.action, checkedThumbColor = Hour.colors.onAction,
-                uncheckedTrackColor = Hour.colors.well, uncheckedThumbColor = Hour.colors.muted, uncheckedBorderColor = Hour.colors.muted,
-            ),
-        )
-    }
-}
-
-@Composable
-fun <T> RadioRows(options: List<Triple<T, String, String?>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
-        for ((value, title, detail) in options) {
+fun <T> RadioRows(options: List<Option<T>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+    val c = Kl.colors
+    Column(modifier.selectableGroup()) {
+        for (o in options) {
+            val on = o.value == selected
             Row(
-                Modifier.fillMaxWidth().selectable(value == selected, role = Role.RadioButton) { onSelect(value) }
-                    .heightIn(min = 52.dp).padding(vertical = 6.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(Kl.shapes.control))
+                    .selectable(on, role = Role.RadioButton) { onSelect(o.value) }
+                    .heightIn(min = 52.dp).padding(vertical = KlSpace.s),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(KlSpace.m),
             ) {
-                RadioButton(value == selected, null, Modifier.padding(end = 14.dp))
+                Box(
+                    Modifier.size(22.dp).border(2.dp, if (on) c.ink else c.outline, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { if (on) Box(Modifier.size(12.dp).clip(CircleShape).background(c.ink)) }
                 Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.bodyLarge)
-                    if (detail != null) Note(detail)
+                    Text(o.title, style = Kl.type.body, color = c.ink)
+                    if (o.detail != null) Note(o.detail)
                 }
             }
         }
     }
 }
 
-/** Short choices in one row that scrolls sideways when the text is large. */
-@Composable
-fun <T> Chips(options: List<Pair<T, String>>, selected: T?, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-        for ((value, label) in options) {
-            FilterChip(
-                selected = value == selected, onClick = { onSelect(value) },
-                label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-                modifier = Modifier.heightIn(min = 48.dp),
-                colors = FilterChipDefaults.filterChipColors(
-                    containerColor = Hour.colors.background, labelColor = Hour.colors.ink,
-                    selectedContainerColor = Hour.colors.action, selectedLabelColor = Hour.colors.onAction,
-                ),
-                border = FilterChipDefaults.filterChipBorder(
-                    enabled = true, selected = value == selected, borderColor = Hour.colors.muted, selectedBorderColor = Hour.colors.action,
-                ),
-            )
-        }
-    }
-}
-
-@Composable
-fun Field(
-    value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier,
-    money: Boolean = false, error: String? = null, help: String? = null, lines: Int = 1, maxLength: Int = 60,
-) {
-    OutlinedTextField(
-        value, { onChange(it.take(maxLength)) }, modifier.fillMaxWidth(),
-        label = { Text(label) }, isError = error != null, singleLine = lines == 1, maxLines = lines,
-        prefix = if (money) ({ Text("$") }) else null,
-        supportingText = (error ?: help)?.let { { Text(it, style = MaterialTheme.typography.bodySmall) } },
-        keyboardOptions = if (money) KeyboardOptions(keyboardType = KeyboardType.Decimal) else KeyboardOptions.Default,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Hour.colors.ink, unfocusedBorderColor = Hour.colors.muted,
-            focusedLabelColor = Hour.colors.ink, cursorColor = Hour.colors.ink,
-        ),
-    )
-}
-
 /** A value that opens a picker. */
 @Composable
 fun PickerField(label: String, value: String, onClick: () -> Unit, modifier: Modifier = Modifier, detail: String? = null) {
     Column(
-        modifier.clip(RoundedCornerShape(10.dp)).background(Hour.colors.well)
-            .clickable(role = Role.Button, onClick = onClick).heightIn(min = 64.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+        modifier.clip(RoundedCornerShape(Kl.shapes.control)).background(Kl.colors.surface)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 68.dp).padding(horizontal = KlSpace.l, vertical = KlSpace.m),
         verticalArrangement = Arrangement.Center,
     ) {
         Note(label)
-        Text(value, style = MaterialTheme.typography.titleLarge)
+        Text(value, style = Kl.type.title.copy(fontFeatureSettings = "tnum"), color = Kl.colors.ink)
         if (detail != null) Note(detail)
     }
 }
 
 @Composable
-fun StepperRow(title: String, value: String, onLess: () -> Unit, onMore: () -> Unit, canLess: Boolean, canMore: Boolean, modifier: Modifier = Modifier) {
+fun StepperRow(title: String, value: String, onLess: (() -> Unit)?, onMore: (() -> Unit)?, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.bodyLarge)
-        IconButton(onLess, enabled = canLess) { Icon(painterResource(R.drawable.ic_minus), stringResource(R.string.less_of, title)) }
-        Text(value, Modifier.widthIn(min = 64.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        IconButton(onMore, enabled = canMore) { Icon(painterResource(R.drawable.ic_plus), stringResource(R.string.more_of, title)) }
+        Text(title, Modifier.weight(1f).padding(end = KlSpace.s), style = Kl.type.body, color = Kl.colors.ink)
+        KlIconButton(icon(R.drawable.ic_minus), stringResource(R.string.less_of, title), onLess ?: {}, filled = true, enabled = onLess != null)
+        Text(value, Modifier.widthIn(min = 72.dp), style = Kl.type.titleS, color = Kl.colors.ink, textAlign = TextAlign.Center)
+        KlIconButton(icon(R.drawable.ic_plus), stringResource(R.string.more_of, title), onMore ?: {}, filled = true, enabled = onMore != null)
     }
 }
 
 @Composable
-fun Confirm(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit, danger: Boolean = true) {
-    AlertDialog(
-        onDismissRequest = onNo,
-        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { Text(text, style = MaterialTheme.typography.bodyLarge) },
-        confirmButton = { TextButton(onYes) { Text(yes, color = if (danger) Hour.colors.error else Hour.colors.ink, style = MaterialTheme.typography.labelLarge) } },
-        dismissButton = { TextButton(onNo) { Text(no, color = Hour.colors.ink, style = MaterialTheme.typography.labelLarge) } },
-        containerColor = Hour.colors.background,
+fun MoneyField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, help: String? = null, error: String? = null, suffix: String? = null) {
+    KlTextField(
+        value, { onChange(it.take(14)) }, label, modifier, prefix = "$", suffix = suffix, help = help, error = error,
+        keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
     )
 }
 
-/** A full screen with a back arrow, scrolling content and an optional button bar that stays in reach. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SubScreen(title: String, onBack: () -> Unit, bar: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    Scaffold(
-        modifier = Modifier.imePadding(),
-        topBar = {
-            TopAppBar(
-                title = { Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge) },
-                navigationIcon = { IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) } },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Hour.colors.background),
-            )
-        },
-        bottomBar = {
-            if (bar != null) Box(Modifier.fillMaxWidth().background(Hour.colors.background).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp)) { bar() }
-        },
-    ) { pad ->
-        Box(Modifier.fillMaxSize().padding(pad), Alignment.TopCenter) {
-            Column(
-                Modifier.widthIn(max = 640.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-                    .padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
-                content = content,
-            )
-        }
+fun Confirm(title: String, text: String, yes: String, no: String, onYes: () -> Unit, onNo: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onNo,
+        containerColor = Kl.colors.bg,
+        title = { Text(title, style = Kl.type.headline, color = Kl.colors.ink) },
+        text = { Text(text, style = Kl.type.body, color = Kl.colors.ink) },
+        confirmButton = { KlButton(yes, onYes, kind = ButtonKind.DANGER) },
+        dismissButton = { KlButton(no, onNo, kind = ButtonKind.QUIET) },
+    )
+}
+
+/** An inner page whose main button stays in reach above the keyboard. */
+@Composable
+fun FormPage(title: String, onBack: (() -> Unit)?, bar: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize().background(Kl.colors.bg).imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.weight(1f)) { KlPage(title, onBack = onBack, content = content) }
+        Box(Modifier.widthIn(max = KlSpace.maxContent).fillMaxWidth().padding(horizontal = KlSpace.margin, vertical = KlSpace.m)) { bar() }
     }
 }
-
-@Composable
-fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.padding(top = 12.dp, bottom = 12.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-}
-

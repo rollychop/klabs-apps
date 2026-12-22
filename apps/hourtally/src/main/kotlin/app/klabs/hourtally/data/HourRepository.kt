@@ -17,6 +17,9 @@ class HourRepository(
 
     suspend fun updatePrefs(change: (AppPrefs) -> AppPrefs) = prefsStore.update(change)
 
+    suspend fun openNow(): OpenShift? = dao.openShiftNow()
+    suspend fun prefsNow(): AppPrefs = prefs.first()
+
     suspend fun job(id: Long) = dao.job(id)
     suspend fun shift(id: Long) = dao.shift(id)
 

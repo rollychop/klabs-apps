@@ -1,23 +1,19 @@
 package app.klabs.hourtally.ui.kit
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,7 +42,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.klabs.hourtally.R
 import app.klabs.hourtally.engine.DayTally
-import app.klabs.hourtally.ui.Hour
+import app.klabs.core.designsystem.Kl
+import app.klabs.core.designsystem.KlMotion
+import app.klabs.hourtally.cardColors
 import app.klabs.hourtally.ui.clockHours
 import app.klabs.hourtally.ui.shortDay
 import app.klabs.hourtally.ui.spokenDate
@@ -78,7 +76,7 @@ object PunchCardShape : Shape {
 @Composable
 fun PunchCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.fillMaxWidth().clip(PunchCardShape).background(Hour.colors.card)
+        modifier.fillMaxWidth().clip(PunchCardShape).background(cardColors.card)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         content = content,
     )
@@ -98,8 +96,8 @@ private fun strokes(day: DayTally): List<Stroke> = buildList {
 
 @Composable
 fun TallyMarks(day: DayTally, drawn: Float, modifier: Modifier = Modifier) {
-    val ink = Hour.colors.ink
-    val red = Hour.colors.overtime
+    val ink = Kl.colors.ink
+    val red = Kl.colors.highlight
     val marks = remember(day) { strokes(day) }
     Canvas(modifier.height(22.dp)) {
         if (marks.isEmpty()) return@Canvas
@@ -131,14 +129,15 @@ fun TallyMarks(day: DayTally, drawn: Float, modifier: Modifier = Modifier) {
 fun WeekTallies(days: List<DayTally>, today: LocalDate?, onDay: ((LocalDate) -> Unit)?, modifier: Modifier = Modifier) {
     // The strokes draw themselves once, not again each time the screen comes back.
     var seen by rememberSaveable { mutableStateOf(false) }
-    val drawn = remember { Animatable(if (seen) 1f else 0f) }
+    val still = seen || Kl.reduceMotion
+    val drawn = remember { Animatable(if (still) 1f else 0f) }
     LaunchedEffect(Unit) {
         seen = true
-        drawn.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
+        drawn.animateTo(1f, tween(700, easing = KlMotion.standard))
     }
     Column(modifier) {
         days.forEachIndexed { i, day ->
-            if (i > 0) HorizontalDivider(color = Hour.colors.cardLine)
+            if (i > 0) HorizontalDivider(color = cardColors.line)
             DayRow(day, drawn.value, today, onDay)
         }
     }
@@ -168,21 +167,21 @@ private fun DayRow(day: DayTally, drawn: Float, today: LocalDate?, onDay: ((Loca
             .heightIn(min = 40.dp).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val c = Hour.colors
+        val c = Kl.colors
         Text(
             shortDay(day.date),
             Modifier.widthIn(min = 58.dp),
-            style = MaterialTheme.typography.bodyMedium,
+            style = Kl.type.body,
             fontWeight = if (isToday) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (isToday) c.ink else c.muted,
+            color = if (isToday) c.ink else c.inkMuted,
         )
         TallyMarks(day, drawn, Modifier.weight(1f).padding(end = 10.dp))
         Text(
             if (day.totalMinutes == 0) (if (isToday) stringResource(R.string.today) else "") else clockHours(day.totalMinutes),
-            style = if (day.totalMinutes == 0) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleMedium,
+            style = if (day.totalMinutes == 0) Kl.type.bodyS else Kl.type.titleS,
             color = when {
-                day.totalMinutes == 0 -> c.muted
-                day.overtimeMinutes > 0 -> c.ink
+                day.totalMinutes == 0 -> c.inkMuted
+                day.overtimeMinutes > 0 -> cardColors.overtimeText
                 else -> c.ink
             },
         )
