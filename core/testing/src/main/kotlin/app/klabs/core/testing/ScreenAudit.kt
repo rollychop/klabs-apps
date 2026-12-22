@@ -46,7 +46,7 @@ internal fun auditScreen(compose: ComposeTestRule, screenshot: File): List<Findi
         texts.filter { it.isFullyVisible() && !it.isDisabled() }.forEach { node ->
             val contrast = bitmap.contrastIn(node.boundsInWindow) ?: return@forEach
             if (contrast < MINIMUM_CONTRAST) {
-                add(Finding(Issue.FAINT_TEXT, "${node.describe()} has contrast %.1f:1".format(Locale.ROOT, contrast)))
+                add(Finding(Issue.FAINT_TEXT, "${node.describe()} has contrast ${"%.1f".format(Locale.ROOT, contrast)}:1"))
             }
         }
         bitmap.recycle()
