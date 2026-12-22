@@ -19,7 +19,7 @@ Updated 2026-12-22.
 - Other states go inside this app, not into one app per state
 
 ## Ads still to do
-- [ ] On a real phone: tap through Google's test ads once. `TestAdsOnDeviceTest` already loads them on GitHub's emulator
+- [ ] On a real phone: look at Google's native test ad in the starter's Home. The emulator loads the banner and interstitial (`TestAdsOnDeviceTest`), but Google returned no native ad there, so that card has only been seen with sample text
 - [ ] Wire HourTally's placements from the table in `docs/ads/PLACEMENT.md`
 - [ ] Rohit: create the AdMob app and ad units, fill `apps/hourtally/ads.properties`, publish the two privacy messages
 

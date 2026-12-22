@@ -4,6 +4,7 @@ plugins {
 
 android {
     defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    testOptions { targetSdk = libs.versions.targetSdk.get().toInt() }
     packaging { resources.excludes += "META-INF/LICENSE*" }
 }
 

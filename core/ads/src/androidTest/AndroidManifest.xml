@@ -5,6 +5,6 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
-        <activity android:name=".TestAdsActivity" android:exported="false" />
+        <activity android:name="app.klabs.core.ads.TestAdsActivity" android:exported="false" />
     </application>
 </manifest>
