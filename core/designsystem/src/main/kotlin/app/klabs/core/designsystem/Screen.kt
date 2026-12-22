@@ -42,6 +42,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,11 +51,13 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import androidx.navigation.NavGraphBuilder
@@ -187,7 +190,11 @@ fun KlTabBar(tabs: List<KlTab>, selected: String?, onSelect: (KlTab) -> Unit, mo
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Icon(tab.icon, null, Modifier.size(24.dp), tint = ink)
-                        Text(tab.label, style = Kl.type.caption, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        // Names stop growing at 130%, or a small phone with large text would shorten them to "Prac…".
+                        val density = LocalDensity.current
+                        CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(1.3f))) {
+                            Text(tab.label, style = Kl.type.caption, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
             }
