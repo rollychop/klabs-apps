@@ -27,7 +27,14 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
         testOptions {
             unitTests {
                 isIncludeAndroidResources = true
-                all { it.maxHeapSize = "3g" }
+                all {
+                    it.maxHeapSize = "3g"
+                    // Real rendering, so Robolectric screenshots look like the app.
+                    it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                    it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                    // Declared, so a test task taken from the build cache brings its screenshots with it.
+                    it.outputs.dir(layout.buildDirectory.dir("e2e"))
+                }
             }
         }
     }
