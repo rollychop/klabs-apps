@@ -15,7 +15,7 @@ The name decides everything: folder `apps/hourtally`, code `app.klabs.hourtally`
 2. `res/values/colors.xml` and `res/values-night/colors.xml`: the same background colours, plus the icon colour.
 3. `res/drawable/ic_launcher_foreground.xml`: the icon.
 4. `res/values/strings.xml`: privacy policy page and support email.
-5. `ads.properties`: AdMob ids, once the AdMob app exists. Without them, release builds run with ads off. Debug builds always use Google's test ads.
+5. `ads.properties`: AdMob ids, once the AdMob app exists. Until then `testAds=true` makes release builds show Google's test ads, which earn nothing. Debug builds always use Google's test ads.
 
 ## Shared modules
 

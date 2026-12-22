@@ -10,7 +10,8 @@ import java.util.Properties
  * ("in" is a Kotlin keyword) and the Play package id `in.klabs.starter`.
  *
  * `apps/<name>/ads.properties` holds the real AdMob ids. Debug builds always use Google's test ids.
- * A release build without real ids has ads switched off, so test ads can never ship.
+ * A release build without real ids has ads switched off, unless `testAds=true` asks for Google's test ads.
+ * Test ads earn nothing. Real ids replace them by themselves once they are filled in.
  * `native`, `appOpen` and `rewarded` are optional: a format left out is off in release.
  */
 class KlabsAppPlugin : Plugin<Project> {
@@ -75,7 +76,11 @@ class KlabsAppPlugin : Plugin<Project> {
                     val real = AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
                     val complete = real.values.all { it.isNotEmpty() }
                     val optional = OPTIONAL_AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
-                    adIds(if (complete) real + optional else TEST_IDS, enabled = complete)
+                    val testAds = !complete && ads.getProperty("testAds").orEmpty().trim() == "true"
+                    adIds(if (complete) real + optional else TEST_IDS, enabled = complete || testAds)
+                    if (testAds && signingConfig?.name == "release") {
+                        logger.warn("w: ${project.name} is signed for Play but shows test ads, which earn nothing. Fill in ads.properties.")
+                    }
                 }
             }
         }

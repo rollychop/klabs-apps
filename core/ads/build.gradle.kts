@@ -17,6 +17,10 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.google.ads)
     implementation(libs.google.ump)
+    // Meta Audience Network, reached through AdMob. The adapter asks for Google's older ads SDK, which
+    // clashes with the one above. The Next-Gen SDK has its own copy of what the adapter needs.
+    implementation(libs.google.ads.meta) { exclude(group = "com.google.android.gms", module = "play-services-ads") }
+    implementation(libs.meta.ads)
 
     testImplementation(libs.robolectric)
     testImplementation(libs.compose.ui.test.junit4)

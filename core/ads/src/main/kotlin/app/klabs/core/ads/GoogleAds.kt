@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.facebook.ads.AdSettings
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
@@ -42,6 +43,7 @@ import kotlin.concurrent.thread
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -128,14 +130,28 @@ internal class GoogleAds(private val app: Application, internal val config: AdsC
             val sdk = InitializationConfig.Builder(admobAppId())
                 .setRequestConfiguration(requestConfiguration())
                 .build()
-            MobileAds.initialize(app, sdk) {}
-            main.post {
-                sdkReady = true
-                refreshState()
-                appOpen?.prepare()
-            }
+            // Must come before the SDK starts, so that Meta's part of every ad request carries it.
+            limitMetaDataUse()
+            // An ad request sent before Meta's adapter is ready goes out without Meta's bid.
+            MobileAds.initialize(app, sdk) { onMain(::onSdkReady) }
+            main.postDelayed(::onSdkReady, PARTNER_WAIT.inWholeMilliseconds)
         }
     }
+
+    /** Runs when every ad partner is ready, or after [PARTNER_WAIT] if one is slow. */
+    private fun onSdkReady() {
+        if (sdkReady) return
+        sdkReady = true
+        refreshState()
+        appOpen?.prepare()
+    }
+
+    /**
+     * Meta's Limited Data Use. The zeros let Meta work out the location, and it applies the limits only in
+     * US states with a privacy law. Meta doesn't document reading the choice saved by Google's consent form,
+     * so this is on for everyone rather than only after an opt-out.
+     */
+    private fun limitMetaDataUse() = AdSettings.setDataProcessingOptions(arrayOf("LDU"), 0, 0)
 
     private fun refreshState() {
         val can = sdkReady && consent.canRequestAds() && !store.adsRemoved
@@ -372,6 +388,7 @@ internal class GoogleAds(private val app: Application, internal val config: AdsC
     private companion object {
         const val TAG = "KlabsAds"
         val SESSION_GAP = 30.minutes
+        val PARTNER_WAIT = 10.seconds
     }
 }
 
