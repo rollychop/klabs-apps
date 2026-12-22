@@ -26,18 +26,18 @@ object Seed {
     )
     private val cafe = Job(id = 2, name = "Cafe", rateMilli = 16_000, periodAnchorDay = thisWeek.toEpochDay())
 
-    /** An empty app with fake ads, as after install. */
-    fun nothing(context: Context) {
+    /** An empty app with fake ads, or none, as after install. */
+    fun nothing(context: Context, ads: Boolean = true) {
         // The reminder needs WorkManager, which a JVM test doesn't start by itself.
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
         val app = context.applicationContext as App
-        app.ads = FakeAds()
+        app.ads = FakeAds(showPlaceholders = ads)
         runBlocking { app.repository.deleteEverything() }
     }
 
     /** Eight weeks at the warehouse, most of them past 40 hours, and a second job. */
-    fun worker(context: Context, running: Boolean = false) {
-        nothing(context)
+    fun worker(context: Context, running: Boolean = false, ads: Boolean = true) {
+        nothing(context, ads)
         val shifts = mutableListOf<Shift>()
         fun add(day: LocalDate, hour: Int, minutes: Int, night: Boolean = false, note: String = "", job: Job = warehouse) {
             val start = day.atTime(hour, 0).atZone(zone).toInstant().toEpochMilli()

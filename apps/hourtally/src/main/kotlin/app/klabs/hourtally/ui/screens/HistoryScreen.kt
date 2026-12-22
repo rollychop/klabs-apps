@@ -10,10 +10,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.klabs.core.ads.KlabsNativeCard
+import app.klabs.core.ads.LocalKlabsAds
 import app.klabs.core.designsystem.ButtonKind
 import app.klabs.core.designsystem.EmptyState
 import app.klabs.core.designsystem.Kl
@@ -53,6 +56,8 @@ fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDat
     val today = LocalDate.now()
     val title = if (state.jobs.size > 1) stringResource(R.string.history_of, job.name) else stringResource(R.string.history)
     KlPageFrame(title, actions = { JobSwitch(state, job, vm::selectJob) }) {
+        val adsState by LocalKlabsAds.current.state.collectAsState()
+        val canShowAds = adsState.canShowAds
         LazyColumn(
             Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = KlSpace.margin, end = KlSpace.margin, bottom = KlSpace.xl),
@@ -65,7 +70,7 @@ fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDat
                     item(key = p.period.start.toEpochDay()) {
                         PeriodCard(p, job, today in p.period.start..p.period.end) { onPeriod(job.id, p.period.start) }
                     }
-                    if (i == AD_AFTER) item(key = "ad") { KlabsNativeCard(Ads.HistoryNative) }
+                    if (i == AD_AFTER && canShowAds) item(key = "ad") { KlabsNativeCard(Ads.HistoryNative) }
                 }
                 item { KlButton(stringResource(R.string.export_hours), onExport, Modifier.fillMaxWidth(), ButtonKind.SECONDARY) }
             }

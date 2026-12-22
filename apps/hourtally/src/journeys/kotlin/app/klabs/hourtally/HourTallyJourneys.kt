@@ -36,13 +36,13 @@ private fun JourneyScope.messageGone() {
     compose.waitForIdle()
 }
 
-private fun JourneyScope.tab(name: String) {
+internal fun JourneyScope.tab(name: String) {
     await("Settings")
     compose.onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
 }
 
 /** Records load and save in the background, so what a step expects may take a moment to appear. */
-private fun JourneyScope.await(label: String) = eventually { see(label) }
+internal fun JourneyScope.await(label: String) = eventually { see(label) }
 private fun JourneyScope.gone(label: String) = eventually { dontSee(label) }
 
 private fun JourneyScope.eventually(check: () -> Unit) {
@@ -68,7 +68,7 @@ class FirstDayJourney {
     @Test fun largeText() = run(LargeText)
     @Test fun tablet() = run(Tablet)
 
-    private fun run(variant: JourneyVariant) = journey("First day", variant, Seed::nothing) {
+    private fun run(variant: JourneyVariant) = journey("First day", variant, { Seed.nothing(it) }) {
         step("Open the app") { await("Set up your job"); await("Skip setup") }
         step("Name the job") { type("Job name", "Warehouse") }
         step("Mistype the rate") { type("Hourly rate", "2o"); await("Enter an amount like 21.50") }

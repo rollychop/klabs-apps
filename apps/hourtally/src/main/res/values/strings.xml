@@ -189,7 +189,7 @@
     <string name="setup_week">Workweek and overtime</string>
     <string name="setup_eligible">One last question</string>
     <string name="setup_step">Step %1$d of 3</string>
-    <string name="setup_intro">Everything stays on this phone. No account needed.</string>
+    <string name="setup_intro">Your hours and pay stay on this phone. No account needed.</string>
     <string name="start_tracking">Start tracking</string>
     <string name="reminder">Reminder</string>
     <string name="reminder_switch">Remind me to clock out</string>
@@ -210,7 +210,7 @@
     <string name="choose_file">Choose file</string>
     <string name="delete_all">Delete all data</string>
     <string name="delete_all_title">Delete all data?</string>
-    <string name="delete_all_text">This removes every job, shift and setting from this device. It can\'t be undone. Files you exported or backed up are not deleted.</string>
+    <string name="delete_all_text">This removes every job, shift and tax figure from this phone. It can\'t be undone. Files you exported or backed up are not deleted.</string>
     <string name="keep_data">Keep my data</string>
     <string name="data_note">Exported and backup files contain your work and pay details and aren\'t encrypted. Save them somewhere you trust.</string>
     <string name="about_numbers">About the numbers</string>

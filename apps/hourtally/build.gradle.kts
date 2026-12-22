@@ -35,6 +35,7 @@ dependencies {
 
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.work.testing)
+    androidTestImplementation(libs.androidx.work.testing)
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
