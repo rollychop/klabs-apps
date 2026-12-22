@@ -3,7 +3,8 @@
 Updated 2026-12-22.
 
 ## Working
-- Build setup, convention plugins, `apps/starter`, `tools/new_app.py`, and the empty `apps/hourtally` with `apps/hourtally-engine`.
+- Build setup, convention plugins, `tools/new_app.py`, and the empty `apps/hourtally` with `apps/hourtally-engine`.
+- `core/designsystem`, `core/common`, `core/appshell`, and the full `apps/starter` built on them. Its shrunk release build works too.
 - `core/testing` and `.github/workflows/tests.yml`: end-to-end journeys with a screenshot at every step. Guide: `docs/TESTING.md`.
 
 ## Who owns what
@@ -12,5 +13,6 @@ Updated 2026-12-22.
 - `apps/hourtally*`: thread "Build top-earning Android app".
 
 ## Next
-- [ ] Design system, motion, settings storage, app shell, full starter app
+- [ ] Connect `core/ads` in the starter: banner in `StarterUi(adSlot)`, consent entry in `onAdPrivacy`
+- [ ] Not tried on a phone yet: screens are only checked in JVM tests
 - [ ] `core/ads`

@@ -4,15 +4,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import app.klabs.core.appshell.KlabsRoot
+import app.klabs.core.appshell.rememberSettingsActions
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { Text(stringResource(R.string.app_name), Modifier.safeDrawingPadding()) }
+        val app = application as App
+        setContent {
+            KlabsRoot(AppBrand, app.settings) { settings ->
+                StarterUi(app.info, settings, rememberSettingsActions(app.settings, app.links))
+            }
+        }
     }
 }

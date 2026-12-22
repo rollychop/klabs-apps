@@ -34,6 +34,7 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
                     it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                     // Declared, so a test task taken from the build cache brings its screenshots with it.
                     it.outputs.dir(layout.buildDirectory.dir("e2e"))
+                    it.systemProperty("roborazzi.test.record", "true")
                 }
             }
         }
