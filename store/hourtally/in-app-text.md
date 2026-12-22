@@ -2,6 +2,11 @@
 
 Ready to use as string resources. Keep the wording consistent with the store listing.
 
+## Setup, first step
+> Your hours and pay stay on this phone. No account needed.
+
+Not "Everything stays on this phone": the ads SDK sends device and usage data.
+
 ## Settings > About and sources
 **Not a government app**
 HourTally is an independent app. It is not affiliated with, endorsed by or representing the IRS, the U.S. Department of Labor or any government agency.
@@ -27,7 +32,9 @@ Shown before the file picker or share sheet:
 ## Settings > Delete all data
 Button: `Delete all data`
 Title: `Delete all data?`
-> This removes every job, shift and setting from this device. It can't be undone. Files you exported or backed up are not deleted.
+> This removes every job, shift and tax figure from this phone. It can't be undone. Files you exported or backed up are not deleted.
+
+(Theme, motion and haptics choices are kept, so the text must not say "every setting".)
 
 Actions: `Delete` and `Keep my data`
 

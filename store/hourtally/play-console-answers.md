@@ -1,6 +1,6 @@
 # HourTally: Play Console "App content" answers
 
-Drafted 2026-12-22 from the v1 spec, not a finished build. Confirm the facts in `HANDOFF.md` against the release build before submitting. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
+Checked on 2026-12-22 against the code and merged release manifest of `claude/hourtally-v1` at 44adfd7. Check again if the build changes. The answers assume ads are on: with the ids in `ads.properties` empty, a release build runs without ads. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
 
 | Section | Answer |
 |---|---|
@@ -13,6 +13,7 @@ Drafted 2026-12-22 from the v1 spec, not a finished build. Confirm the facts in 
 | Government apps | No. Not made by or for a government. |
 | Financial features | "My app doesn't provide any financial features". See below. |
 | Health, news | No. |
+| Foreground service, exact alarms | Nothing to declare. The build requests the general foreground service permission through WorkManager, but no typed foreground service and no exact alarms (judgement; follow Play Console if it asks). |
 
 ## Data safety
 
@@ -41,6 +42,7 @@ Not declared, and why:
 
 - **Pay rates, estimated pay, income and W-2 figures (Financial info), shifts and notes (App activity, Other user-generated content).** They are processed only on the device. Google does not count that as collection.
 - **PDF, CSV and backup files.** The user starts each transfer and picks the destination. Google exempts that from "sharing".
+- **Ratings and reviews left on Google Play's own rating card.** The user types them into Google Play, not into HourTally (judgement: Google says each developer must decide this one). See [In-app reviews, Data safety](https://developer.android.com/guide/playcore/in-app-review).
 - **Precise location, contacts, email address.** Not used.
 
 Any of these changes makes the answers wrong: adding Firebase, crash reporting, analytics, a mediation network, an account, cloud sync or a purchase.
