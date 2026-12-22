@@ -1,0 +1,41 @@
+# Handoff: HourTally store graphics and policies
+Updated 2026-12-22. Thread: "Prepare HourTally store graphics and policies". Branch: `claude/project-thread-a2jp6v`.
+
+## Files
+- `graphics/`: icon, feature graphic, adaptive icon XML (`android-res/`), and `build.mjs`, which regenerates all of them
+- `play-console-answers.md`: every App content answer, with sources
+- `in-app-text.md`: disclaimers and privacy wording for the app
+- `../../docs/hourtally/privacy/index.html`: the privacy policy page
+- Listing text belongs to the "Research Play Store search demand" thread: project files, `store/hourtally/`
+
+## Colours
+Old punch clocks printed overtime in red on a manila card. Regular time is ink; overtime is vermilion and nothing else is.
+
+| Name | Hex | Use | Contrast |
+|---|---|---|---|
+| Ink | 1B2559 | Icon ground, regular hours, light theme text | 13.5 on paper |
+| Manila | F4DDA0 | Card surfaces, marks on ink | 10.8 on ink |
+| Vermilion | FF5B35 | Overtime bars and fills | 4.7 on ink; only 2.9 on paper, so not for text there |
+| Vermilion text | B32A0A | Overtime text on light surfaces | 4.8 on manila |
+| Vermilion text, dark | FF8466 | Overtime text on dark surfaces | 7.5 on night |
+| Paper | FBF7EC | Light background | |
+| Night | 0E1433 | Dark background | |
+
+## Facts the policy assumes. Confirm against the release build
+App thread confirmed on 2026-12-22 that it is building to these: no server or analytics, cloud backup off, WorkManager reminder (no exact alarms, no foreground service of ours, no location), "Delete all data" in Settings, no purchase. The ads module facts are still unconfirmed.
+
+- [ ] No server, analytics, crash reporting or mediation; only Google Mobile Ads and its consent SDK
+- [ ] AD_ID permission kept, ads SDK data settings left at default
+- [ ] Android cloud backup off, and device transfer excluded through `dataExtractionRules`. `allowBackup="false"` alone does not stop device transfer on some phones ([Android docs](https://developer.android.com/about/versions/12/backup-restore)). If either stays on, "stays on your device" is false and the policy must change.
+- [ ] Permissions are only notifications, internet, network state, and what the ads SDK and WorkManager merge in, such as boot completed and wake lock (read the merged manifest)
+- [ ] Users can delete individual entries, and "Delete all data" clears the database, settings and cached exports
+- [ ] Settings shows the privacy policy, and privacy choices where required
+- [ ] No in-app purchase
+
+## Todo
+- [ ] Ads thread confirms its facts above
+- [ ] Rohit supplies the developer name as shown on Play, a public privacy email and the effective date
+- [ ] Publish the policy page and put its address in the app and Play Console
+- [ ] Publish the European and US state messages in AdMob
+- [ ] Screenshots from the release build, captions in `play-console-answers.md`
+- [ ] Rohit or a lawyer reads the policy before launch

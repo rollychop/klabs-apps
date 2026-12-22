@@ -1,0 +1,92 @@
+# HourTally: Play Console "App content" answers
+
+Drafted 2026-12-22 from the v1 spec, not a finished build. Confirm the facts in `HANDOFF.md` against the release build before submitting. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
+
+| Section | Answer |
+|---|---|
+| Privacy policy | The public address of `docs/hourtally/privacy/index.html`. It must be a public web page, not a PDF, and also linked inside the app. |
+| Ads | Yes, the app contains ads. |
+| Sign-in details | Nothing is restricted. No login. |
+| Target audience | 18 and over only (judgement: the app is for employed adults, and this keeps it outside the Families rules). |
+| Content rating | Utility or productivity category. Answer No to violence, sexual content, gambling, drugs, user interaction and location sharing. |
+| Advertising ID | Yes, used. Purposes: advertising or marketing, analytics, fraud prevention. |
+| Government apps | No. Not made by or for a government. |
+| Financial features | "My app doesn't provide any financial features". See below. |
+| Health, news | No. |
+
+## Data safety
+
+Overview questions:
+
+| Question | Answer |
+|---|---|
+| Does the app collect or share any required user data types? | **Yes** (through the ads SDK) |
+| Is all collected data encrypted in transit? | **Yes** |
+| Account creation | The app does not allow accounts |
+| Can users request that data is deleted? | **No**. We hold nothing to delete, and the ads data is held by Google. |
+
+Data types. Each one is **collected and shared**, **not** processed ephemerally, and **required** (the user cannot switch collection off in the app):
+
+| Data type | Why it is declared | Purposes, for both collection and sharing |
+|---|---|---|
+| Location: approximate location | Google may estimate it from the IP address | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
+| App activity: app interactions | Launches, taps, video views | Same three |
+| App info and performance: diagnostics | Launch time, hang rate, energy use | Same three |
+| Device or other IDs | Advertising ID, app set ID | Same three |
+
+Not declared, and why:
+
+- **Pay rates, estimated pay, income and W-2 figures (Financial info), shifts and notes (App activity, Other user-generated content).** They are processed only on the device. Google does not count that as collection.
+- **PDF, CSV and backup files.** The user starts each transfer and picks the destination. Google exempts that from "sharing".
+- **Precise location, contacts, email address, crash logs.** Not used.
+
+Any of these changes makes the answers wrong: adding Firebase, crash reporting, analytics, a mediation network, an account, cloud sync or a purchase.
+
+Sources: [Google Mobile Ads data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure) (read as last updated 2026-10-27, SDK 25.5.0), [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469).
+
+## Financial features declaration
+
+Select **"My app doesn't provide any financial features"** (judgement).
+
+Reason: HourTally records hours and does arithmetic on numbers the user enters. It does not lend, move, hold or invest money, does not give early access to wages, and does not recommend a financial or tax decision. Google's list includes "Financial advice" and "Other", and its page says nothing about calculators.
+
+If review disagrees, change the answer to **Other** and describe it as: "Work hours log with an on-device estimate of gross pay and of the federal overtime deduction. No accounts, payments, loans, advice or filing."
+
+To keep this true, no screen, notification or listing line may say "you should claim", "maximize your refund" or similar.
+
+Source: [Financial features declaration](https://support.google.com/googleplay/android-developer/answer/13849271).
+
+## Government information
+
+The app reports federal tax and overtime rules, so Google requires clear sources and a clear statement that it is not a government app, in the store listing. Our listing has both; the in-app wording is in `in-app-text.md`. Never use an IRS or Labor Department logo, seal or form image, or their names in the title or icon.
+
+Source: [Misleading claims policy](https://support.google.com/googleplay/android-developer/answer/9514050).
+
+## AdMob setup that the policy depends on
+
+In AdMob, under Privacy & messaging, publish both a **European regulations** message and a **US state regulations** message for this app. Without them, the consent choices described in the privacy policy will not appear.
+
+Source: [US state regulations messages](https://support.google.com/admob/answer/10862202).
+
+## Store graphics
+
+| Asset | File | Google's requirement |
+|---|---|---|
+| App icon | `graphics/icon-512.png` | 512 x 512, 32-bit PNG, full square, under 1024 KB |
+| Feature graphic | `graphics/feature-graphic-1024x500.png` | 1024 x 500, JPEG or 24-bit PNG without alpha |
+| Phone screenshots | To make from the release build | 2 to 8, each side 320 to 3840 px, longest side at most 2.3 times the shortest |
+
+Feature graphic alt text (140 characters or less):
+
+> Time card for a 46-hour week. Regular hours are blue bars and the last six hours, on Friday, are orange for overtime.
+
+Suggested screenshot order and captions:
+
+1. Clock in and out with one tap
+2. See your week at a glance
+3. Know when overtime starts
+4. Estimate your gross pay
+5. Export your time card as PDF or CSV
+6. Estimate your overtime deduction
+
+Source: [Preview assets](https://support.google.com/googleplay/android-developer/answer/9866151).
