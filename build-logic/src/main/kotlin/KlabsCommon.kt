@@ -29,6 +29,10 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
                 isIncludeAndroidResources = true
                 all {
                     it.maxHeapSize = "3g"
+                    // Robolectric downloads Android itself, outside Gradle and without retries. Maven Central
+                    // often rate limits CI machines, so it uses Google's mirror of Central.
+                    it.systemProperty("robolectric.dependency.repo.id", "google-central-mirror")
+                    it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
                     // Real rendering, so Robolectric screenshots look like the app.
                     it.systemProperty("robolectric.graphicsMode", "NATIVE")
                     it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
