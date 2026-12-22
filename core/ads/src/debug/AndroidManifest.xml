@@ -4,6 +4,7 @@
         <!-- A second icon in debug builds only. Its own task, so it never replaces the app's screen. -->
         <activity
             android:name="app.klabs.core.ads.MetaTestAdsActivity"
+            android:enabled="@bool/klabs_meta_ads"
             android:exported="true"
             android:label="Meta test ads"
             android:taskAffinity="app.klabs.metatestads"
