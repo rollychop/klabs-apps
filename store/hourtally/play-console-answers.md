@@ -1,6 +1,6 @@
 # HourTally: Play Console "App content" answers
 
-Checked on 2026-12-22 against the code and merged release manifest of `claude/hourtally-v1` at 9b12865. Check again if the build changes. The answers assume ads are on: with the ids in `ads.properties` empty, a release build runs without ads. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
+Checked on 2026-12-22 against the code and merged release manifest of `claude/hourtally-v1` at 5a0fe70, with the merged manifest from 9b12865 (the app's own manifest and libraries did not change after that). Check again if the build changes. The answers assume ads are on: with the ids in `ads.properties` empty, a release build runs without ads. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
 
 | Section | Answer |
 |---|---|
@@ -40,6 +40,7 @@ Crash logs: the ads module leaves the ads SDK's crash reporting on, and the ads 
 
 Not declared, and why:
 
+- **The optional name for time sheets (Personal info).** It is stored on the device and leaves it only in a file the user exports or backs up.
 - **Pay rates, estimated pay, income and W-2 figures (Financial info), shifts and notes (App activity, Other user-generated content).** They are processed only on the device. Google does not count that as collection.
 - **PDF, CSV and backup files.** The user starts each transfer and picks the destination. Google exempts that from "sharing".
 - **Ratings and reviews left on Google Play's own rating card.** The user types them into Google Play, not into HourTally (judgement: Google says each developer must decide this one). See [In-app reviews, Data safety](https://developer.android.com/guide/playcore/in-app-review).

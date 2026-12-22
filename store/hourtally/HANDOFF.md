@@ -22,7 +22,7 @@ Old punch clocks printed overtime in red on a manila card. Regular time is ink; 
 | Night | 0E1433 | Dark background | |
 
 ## Release build check, 2026-12-22
-`claude/hourtally-v1` at 44adfd7, rechecked at 9b12865: code and merged release manifest read.
+`claude/hourtally-v1` at 44adfd7, rechecked at 9b12865 and 5a0fe70 (adds an optional name for time sheets, now in the policy): code and merged release manifest read.
 
 Matches the policy:
 - [x] No server, analytics, crash reporting, mediation, account or purchase. The only Google libraries are the Next-Gen ads SDK 1.7.0, UMP 4.0.0 and Play in-app review 2.0.2.

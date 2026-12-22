@@ -20,7 +20,7 @@ Pay and deduction figures are estimates based on what you enter. They are not ta
 
 ## Overtime deduction tab
 Always visible, near the result:
-> Estimate only, not tax advice. HourTally is not a government app. [See official sources]
+> Estimate only, not tax advice. HourTally is not a government app. [How this works and sources]
 
 W-2 check, for tax years 2026 to 2028:
 > Overtime missing from your W-2 (box 12, code TT) can't be counted. If the amount looks wrong, ask your employer about a corrected W-2c.
