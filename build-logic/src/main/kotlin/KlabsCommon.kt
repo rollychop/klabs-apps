@@ -30,6 +30,11 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
                 all {
                     it.maxHeapSize = "3g"
                     it.systemProperty("roborazzi.test.record", "true")
+                    // Real rendering, so Robolectric screenshots look like the app.
+                    it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                    it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                    // Declared, so a test task taken from the build cache brings its screenshots with it.
+                    it.outputs.dir(layout.buildDirectory.dir("e2e"))
                 }
             }
         }
