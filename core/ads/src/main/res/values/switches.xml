@@ -1,0 +1,4 @@
+<resources>
+    <!-- The klabs.app plugin sets this from meta= in the app's ads.properties. -->
+    <bool name="klabs_meta_ads">true</bool>
+</resources>

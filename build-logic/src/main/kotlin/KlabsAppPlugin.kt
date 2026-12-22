@@ -1,4 +1,5 @@
 import com.android.build.api.dsl.ApplicationExtension
+import org.gradle.api.GradleException
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -13,6 +14,9 @@ import java.util.Properties
  * A release build without real ids has ads switched off, unless `testAds=true` asks for Google's test ads.
  * Test ads earn nothing. Real ids replace them by themselves once they are filled in.
  * `native`, `appOpen` and `rewarded` are optional: a format left out is off in release.
+ *
+ * `google` and `meta` switch the ad networks, in every build type. Meta's ads arrive through Google's SDK, so
+ * `google=false` means no ads at all. With Meta off, its software is left out of the app.
  */
 class KlabsAppPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
@@ -24,6 +28,14 @@ class KlabsAppPlugin : Plugin<Project> {
             val f = file("ads.properties")
             if (f.exists()) f.inputStream().use(::load)
         }
+        val google = ads.switch("google")
+        val meta = google && ads.switch("meta")
+        if (!meta) {
+            configurations.configureEach {
+                exclude(mapOf("group" to "com.google.ads.mediation", "module" to "facebook"))
+                exclude(mapOf("group" to "com.facebook.android", "module" to "audience-network-sdk"))
+            }
+        }
 
         extensions.configure<ApplicationExtension> {
             namespace = "app.klabs.${project.name}"
@@ -32,6 +44,7 @@ class KlabsAppPlugin : Plugin<Project> {
                 applicationId = "in.klabs.${project.name}"
                 targetSdk = versionInt("targetSdk")
                 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+                resValue("bool", "klabs_meta_ads", meta.toString()) // Replaces the default in core/ads.
             }
             // Journeys are end-to-end tests that run both on the JVM and on a device. See docs/TESTING.md.
             listOf("test", "androidTest").forEach { sourceSets.getByName(it).kotlin.srcDir("src/journeys/kotlin") }
@@ -63,7 +76,7 @@ class KlabsAppPlugin : Plugin<Project> {
                     applicationIdSuffix = ".debug"
                     versionNameSuffix = "-debug"
                     signingConfig = signingConfigs.getByName("debug")
-                    adIds(TEST_IDS, enabled = true)
+                    adIds(TEST_IDS, enabled = google)
                 }
                 getByName("release") {
                     // -PdebugSignedRelease=true makes an installable release APK without the upload key.
@@ -76,8 +89,8 @@ class KlabsAppPlugin : Plugin<Project> {
                     val real = AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
                     val complete = real.values.all { it.isNotEmpty() }
                     val optional = OPTIONAL_AD_KEYS.associateWith { ads.getProperty(it).orEmpty().trim() }
-                    val testAds = !complete && ads.getProperty("testAds").orEmpty().trim() == "true"
-                    adIds(if (complete) real + optional else TEST_IDS, enabled = complete || testAds)
+                    val testAds = google && !complete && ads.getProperty("testAds").orEmpty().trim() == "true"
+                    adIds(if (complete) real + optional else TEST_IDS, enabled = google && (complete || testAds))
                     if (testAds && signingConfig?.name == "release") {
                         logger.warn("w: ${project.name} is signed for Play but shows test ads, which earn nothing. Fill in ads.properties.")
                     }
@@ -94,6 +107,13 @@ class KlabsAppPlugin : Plugin<Project> {
             add("testImplementation", libs.findLibrary("roborazzi").get())
             add("androidTestImplementation", project(":core:testing"))
         }
+    }
+
+    /** On unless the file says false. A typo fails the build rather than leaving a network on. */
+    private fun Properties.switch(name: String): Boolean = when (val value = getProperty(name)?.trim()) {
+        null, "true" -> true
+        "false" -> false
+        else -> throw GradleException("ads.properties: $name must be true or false, not \"$value\"")
     }
 
     private fun com.android.build.api.dsl.ApplicationBuildType.adIds(ids: Map<String, String>, enabled: Boolean) {

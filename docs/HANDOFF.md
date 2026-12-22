@@ -5,7 +5,7 @@ Updated 2026-12-22.
 ## Working
 - Build setup, convention plugins, `tools/new_app.py`.
 - `core/designsystem`, `core/common`, `core/appshell`, and the full `apps/starter` built on them. Its shrunk release build works too.
-- `core/ads`: consent, banner, native, interstitial, app open and rewarded ads with limits, wired into `apps/starter`. Meta Audience Network is in, through AdMob mediation. Release builds show Google's test ads until `ads.properties` has real ids. How to use it: `core/ads/README.md`. Where ads may go: `docs/ads/PLACEMENT.md`.
+- `core/ads`: consent, banner, native, interstitial, app open and rewarded ads with limits, wired into `apps/starter`. Meta Audience Network is in, through AdMob mediation. Each app can switch Google or Meta off in `ads.properties`. Release builds show Google's test ads until `ads.properties` has real ids. How to use it: `core/ads/README.md`. Where ads may go: `docs/ads/PLACEMENT.md`.
 - `core/testing` and `.github/workflows/tests.yml`: end-to-end journeys with a screenshot at every step. Guide: `docs/TESTING.md`.
 - `apps/hourtally`: all screens, on `core/ads` with test ads. Passed an independent critical review. Journeys pass on five screen types and on the GitHub emulator. The shrunk release build works. Pay rules: `docs/hourtally/pay-rules.md`.
 
