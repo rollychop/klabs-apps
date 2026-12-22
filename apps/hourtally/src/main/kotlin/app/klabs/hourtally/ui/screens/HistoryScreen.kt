@@ -60,11 +60,21 @@ import java.time.LocalDate
 fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDate) -> Unit, onAddShift: (Long) -> Unit, onExport: (Long) -> Unit) {
     // The running job stays on the clock, but another job's history can still be read here.
     var viewed by rememberSaveable { mutableLongStateOf(0) }
-    val job = state.jobs.firstOrNull { state.open != null && it.id == viewed } ?: state.job ?: return
+    // Only for the shift it was picked in, so the next clock-in starts on its own job again.
+    var viewedDuring by rememberSaveable { mutableLongStateOf(0) }
+    val job = state.jobs.firstOrNull { state.open?.startMillis == viewedDuring && it.id == viewed } ?: state.job ?: return
     val periods = remember(state.shifts, job) { PayEngine.periods(state.workOf(job.id), job.terms()) }
     val today = LocalDate.now()
     val title = if (state.jobs.size > 1) stringResource(R.string.history_of, job.name) else stringResource(R.string.history)
-    KlPageFrame(title, actions = { JobSwitch(state, job) { if (state.open == null) vm.selectJob(it) else viewed = it } }) {
+    KlPageFrame(title, actions = { JobSwitch(state, job) {
+        val open = state.open
+        if (open == null) {
+            vm.selectJob(it)
+        } else {
+            viewed = it
+            viewedDuring = open.startMillis
+        }
+    } }) {
         val adsState by LocalKlabsAds.current.state.collectAsState()
         val canShowAds = adsState.canShowAds
         LazyColumn(

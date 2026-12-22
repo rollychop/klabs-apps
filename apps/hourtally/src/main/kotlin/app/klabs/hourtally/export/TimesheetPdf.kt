@@ -82,6 +82,10 @@ class TimesheetPdf(private val context: Context, private val time: TimeText) {
                 }
                 line()
             }
+            if (sheet.rows.any { it.pay.signum() > 0 }) {
+                canvas.drawText(context.getString(R.string.pdf_rounding), LEFT, y, note)
+                y += 14
+            }
             for (j in sheet.perJob) {
                 room(150f) {}
                 y += 16

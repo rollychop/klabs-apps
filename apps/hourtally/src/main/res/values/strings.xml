@@ -247,6 +247,7 @@
     <string name="pdf_footer">Made with HourTally. Estimates from the worker\'s own records.</string>
     <string name="pdf_name">Name:</string>
     <string name="pdf_partial">Part of this shift is outside these dates. Only the hours inside them are counted.</string>
+    <string name="pdf_rounding">Each row is rounded to the cent, so rows can add up to a few cents more or less than the totals.</string>
     <string name="pdf_totals">Totals: %1$s</string>
     <string name="pdf_total_hours">Total hours</string>
     <string name="pdf_all_hours">All jobs, hours</string>
