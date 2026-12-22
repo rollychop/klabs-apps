@@ -13,10 +13,18 @@ import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
+import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
+import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -24,6 +32,35 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class TestAdsOnDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
+
+    @Before fun hideSystemDialogs() {
+        // First-use tips and "isn't responding" dialogs from a slow emulator cover the app and take Back.
+        shell("settings put secure immersive_mode_confirmations confirmed")
+        shell("settings put global hide_error_dialogs 1")
+    }
+
+    // TEMPORARY: which request gets a native test ad.
+    @Test fun zNativeFillDiagnosis() = withAds { _ ->
+        val results = java.util.concurrent.ConcurrentLinkedQueue<String>()
+        val ratings = listOf(
+            RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_PG,
+            RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_T,
+            RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_UNSPECIFIED,
+        )
+        for (rating in ratings) for (unit in listOf("2247696110", "1044960115")) {
+            MobileAds.setRequestConfiguration(RequestConfiguration.Builder().setMaxAdContentRating(rating).build())
+            val latch = java.util.concurrent.CountDownLatch(1)
+            NativeAdLoader.load(
+                NativeAdRequest.Builder("ca-app-pub-3940256099942544/$unit", listOf(NativeAd.NativeAdType.NATIVE)).build(),
+                object : NativeAdLoaderCallback {
+                    override fun onNativeAdLoaded(nativeAd: NativeAd) { results += "$rating $unit OK ${nativeAd.headline}"; latch.countDown() }
+                    override fun onAdFailedToLoad(adError: LoadAdError) { results += "$rating $unit ${adError.code}"; latch.countDown() }
+                },
+            )
+            latch.await(20, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        throw AssertionError("DIAGNOSIS " + results.joinToString(" | "))
+    }
 
     @Test fun nativeCardShows() = withAds { scenario ->
         waitFor("native card") {
@@ -91,11 +128,14 @@ class TestAdsOnDeviceTest {
 
     /** Why an ad didn't come is only in the log, and CI keeps just the failure message. */
     private fun adsLog(): String {
-        val out = instrumentation.uiAutomation.executeShellCommand("logcat -d --pid=${Process.myPid()} -v brief")
-        return ParcelFileDescriptor.AutoCloseInputStream(out).bufferedReader().readLines()
+        return shell("logcat -d --pid=${Process.myPid()} -v brief").lines()
             .filter { "Ads" in it.substringBefore("(") && "Network" !in it.substringBefore("(") }
             .takeLast(40).joinToString(" | ") { it.take(300) } // One line, because CI prints only the first.
     }
+
+    private fun shell(command: String): String =
+        ParcelFileDescriptor.AutoCloseInputStream(instrumentation.uiAutomation.executeShellCommand(command))
+            .bufferedReader().use { it.readText() }
 
     private fun screenLabels(): List<String> = nodes().mapNotNull { node ->
         (node.contentDescription ?: node.text)?.let { "$it${if (node.isClickable) " (tappable)" else ""}" }
