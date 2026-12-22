@@ -22,7 +22,7 @@ class AddEntryJourney {
 ```
 
 - In a step: `tap`, `type`, `see`, `dontSee`, `back`, `recreate`. They match the exact text or content description and scroll to it. Use `compose` for anything else.
-- Variants: `Phone`, `Dark`, `SmallPhone`, `LargeText`. Give each its own `@Test`, so it starts with a fresh app. A device runs only `Phone`.
+- Variants: `Phone`, `Dark`, `SmallPhone`, `LargeText`, `Tablet`. Give each its own `@Test`, so it starts with a fresh app. A device runs only `Phone`.
 - `beforeLaunch = { context -> ... }` seeds data. A device keeps app data between tests, so clear what the journey depends on there.
 - Turn ads off or use a placeholder in JVM journeys: the ads SDK needs a device.
 
