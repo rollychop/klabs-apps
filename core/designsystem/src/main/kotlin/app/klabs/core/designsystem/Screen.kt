@@ -64,8 +64,8 @@ import androidx.navigation.compose.NavHost
 /**
  * The frame of a whole app: the page on top, then the ad slot, then the tab bar.
  *
- * [adSlot] sits between a divider and a gap, away from both the content and the tabs, so a thumb
- * reaching for a tab doesn't land on an ad. It takes no space when it draws nothing.
+ * Pass [adSlot] only on pages without a [tabBar]: AdMob discourages banners between content and
+ * navigation. The slot has a divider and gaps around it, and takes no space when it draws nothing.
  */
 @Composable
 fun KlAppFrame(
