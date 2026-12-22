@@ -129,11 +129,15 @@ internal class GoogleAds(private val app: Application, internal val config: AdsC
         thread(name = "ads-init") {
             val sdk = InitializationConfig.Builder(admobAppId())
                 .setRequestConfiguration(requestConfiguration())
-                .build()
-            // Must come before the SDK starts, so that Meta's part of every ad request carries it.
-            limitMetaDataUse()
+            if (metaAllowed(app)) {
+                // Must come before the SDK starts, so that Meta's part of every ad request carries it.
+                limitMetaDataUse()
+            } else {
+                // Meta is the only partner. Agreeing or refusing later counts from the next launch.
+                sdk.disableMediationAdapterInitialization()
+            }
             // An ad request sent before Meta's adapter is ready goes out without Meta's bid.
-            MobileAds.initialize(app, sdk) { onMain(::onSdkReady) }
+            MobileAds.initialize(app, sdk.build()) { onMain(::onSdkReady) }
             main.postDelayed(::onSdkReady, PARTNER_WAIT.inWholeMilliseconds)
         }
     }

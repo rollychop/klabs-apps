@@ -90,7 +90,9 @@ already. Meta has no app open ads here, and it only serves apps that are live on
 
 1. In Meta Monetization Manager, add the app and create one placement per format. Pick **Native**, not Native Banner.
 2. In AdMob, under Mediation, set up Meta Audience Network bidding with the system user access token from Meta.
-3. Create one mediation group per format and map each AdMob ad unit to its Meta placement.
+3. Create one mediation group per format and map each AdMob ad unit to its Meta placement. Leave the EEA, UK and
+   Switzerland out of the group's locations at first. The app doesn't start Meta's software there without consent, but
+   nobody has yet confirmed, with ad inspector, that AdMob then also stops asking it for bids.
 4. In AdMob's Privacy & messaging, add Meta to the ad partners of both messages.
 5. Add Meta's line to `app-ads.txt`.
 6. To check it, register the phone as a test device in both consoles, install and sign in to the Facebook app, then use

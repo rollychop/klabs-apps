@@ -58,6 +58,7 @@ Google Mobile Ads Next-Gen SDK 1.7.0, UMP 4.0.0 and Meta Audience Network 6.22.1
 advertising ID permission is kept and Google's data settings are left at their defaults, except a content rating limit
 of PG. Meta says its SDK may receive device identifiers, device attributes (model, screen size, Android version, SDK
 versions) and ad performance (impressions, clicks, placement, viewability). It starts with the ads, even before Meta is
-set up in AdMob, so privacy policies must name it. Meta's Limited Data Use is always on: Meta works out the location and
+set up in AdMob, so privacy policies must name it. Where European consent law applies, it starts only if the person
+agreed to Meta on Google's consent form; a later change counts from the next launch. Meta's Limited Data Use is always on: Meta works out the location and
 limits data in US states with a privacy law. Session, action and ad-count timers for the limits stay on the device in
 the `klabs_ads` preferences file.
