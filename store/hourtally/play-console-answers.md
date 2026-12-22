@@ -31,18 +31,21 @@ Data types. Each one is **collected and shared**, **not** processed ephemerally,
 |---|---|---|
 | Location: approximate location | Google may estimate it from the IP address | Advertising or marketing; Analytics; Fraud prevention, security and compliance |
 | App activity: app interactions | Launches, taps, video views | Same three |
+| App info and performance: crash logs | See the note below | Same three |
 | App info and performance: diagnostics | Launch time, hang rate, energy use | Same three |
 | Device or other IDs | Advertising ID, app set ID | Same three |
+
+Crash logs: Google's page for the older ads SDK (25.6.0) now lists them. The page for the Next-Gen SDK, which this repo uses, listed only launch time, hang rate and energy use when last read (updated 2026-11-12). Declaring them is the cautious answer. Recheck that page just before submitting.
 
 Not declared, and why:
 
 - **Pay rates, estimated pay, income and W-2 figures (Financial info), shifts and notes (App activity, Other user-generated content).** They are processed only on the device. Google does not count that as collection.
 - **PDF, CSV and backup files.** The user starts each transfer and picks the destination. Google exempts that from "sharing".
-- **Precise location, contacts, email address, crash logs.** Not used.
+- **Precise location, contacts, email address.** Not used.
 
 Any of these changes makes the answers wrong: adding Firebase, crash reporting, analytics, a mediation network, an account, cloud sync or a purchase.
 
-Sources: [Google Mobile Ads data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure) (read as last updated 2026-10-27, SDK 25.5.0), [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469).
+Sources: [Next-Gen ads SDK data disclosure](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure), [older ads SDK data disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure), [Data safety form](https://support.google.com/googleplay/android-developer/answer/10787469).
 
 ## Financial features declaration
 

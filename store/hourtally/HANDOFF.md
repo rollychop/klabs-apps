@@ -24,7 +24,7 @@ Old punch clocks printed overtime in red on a manila card. Regular time is ink; 
 ## Facts the policy assumes. Confirm against the release build
 App thread confirmed on 2026-12-22 that it is building to these: no server or analytics, cloud backup off, WorkManager reminder (no exact alarms, no foreground service of ours, no location), "Delete all data" in Settings, no purchase. The ads module facts are still unconfirmed.
 
-- [ ] No server, analytics, crash reporting or mediation; only Google Mobile Ads and its consent SDK
+- [ ] No server, analytics, crash reporting or mediation; only the Google Mobile Ads Next-Gen SDK (version catalog: 1.7.0) and its consent SDK (4.0.0)
 - [ ] AD_ID permission kept, ads SDK data settings left at default
 - [ ] Android cloud backup off, and device transfer excluded through `dataExtractionRules`. `allowBackup="false"` alone does not stop device transfer on some phones ([Android docs](https://developer.android.com/about/versions/12/backup-restore)). If either stays on, "stays on your device" is false and the policy must change.
 - [ ] Permissions are only notifications, internet, network state, and what the ads SDK and WorkManager merge in, such as boot completed and wake lock (read the merged manifest)
@@ -33,6 +33,7 @@ App thread confirmed on 2026-12-22 that it is building to these: no server or an
 - [ ] No in-app purchase
 
 ## Todo
+- [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting (crash logs are declared as a precaution)
 - [ ] Ads thread confirms its facts above
 - [ ] Rohit supplies the developer name as shown on Play, a public privacy email and the effective date
 - [ ] Publish the policy page and put its address in the app and Play Console
