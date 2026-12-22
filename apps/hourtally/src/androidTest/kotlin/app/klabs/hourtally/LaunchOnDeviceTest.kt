@@ -5,6 +5,7 @@ import android.os.SystemClock
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,7 +17,8 @@ class LaunchOnDeviceTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val app = context.applicationContext as App
         Seed.worker(context)
-        app.ads = app.newAds() // The journeys leave a fake here.
+        // The journeys leave a fake here. Like Application.onCreate, this runs on the main thread.
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { app.ads = app.newAds() }
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             repeat(6) { scenario.recreate() } // While the SDK starts.
             waitForAds(app)
