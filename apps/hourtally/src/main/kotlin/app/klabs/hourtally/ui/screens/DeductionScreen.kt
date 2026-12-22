@@ -14,8 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import app.klabs.core.ads.KlabsNativeCard
+import app.klabs.core.appshell.Group
 import app.klabs.core.designsystem.ButtonKind
 import app.klabs.core.designsystem.Kl
 import app.klabs.core.designsystem.KlButton
@@ -23,9 +24,11 @@ import app.klabs.core.designsystem.KlCard
 import app.klabs.core.designsystem.KlChip
 import app.klabs.core.designsystem.KlPage
 import app.klabs.core.designsystem.KlProgress
+import app.klabs.core.designsystem.KlRow
 import app.klabs.core.designsystem.KlSpace
 import app.klabs.core.designsystem.RollingNumber
 import app.klabs.core.designsystem.SectionTitle
+import app.klabs.hourtally.Ads
 import app.klabs.hourtally.R
 import app.klabs.hourtally.engine.Deduction
 import app.klabs.hourtally.engine.DeductionInput
@@ -36,6 +39,7 @@ import app.klabs.hourtally.engine.PayEngine
 import app.klabs.hourtally.ui.HourState
 import app.klabs.hourtally.ui.HourViewModel
 import app.klabs.hourtally.ui.cents
+import app.klabs.hourtally.ui.kit.FormPage
 import app.klabs.hourtally.ui.kit.Line
 import app.klabs.hourtally.ui.kit.MoneyField
 import app.klabs.hourtally.ui.kit.Note
@@ -52,17 +56,12 @@ import java.time.LocalDate
 /** The federal overtime deduction, worked out from the log and checked against the W-2. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, onChecked: () -> Unit) {
+fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, onW2: (Int) -> Unit) {
     val years = remember { Deduction.LIMITS.keys.sorted().filter { it <= LocalDate.now().year.coerceAtLeast(2026) }.ifEmpty { listOf(2026) } }
     var year by rememberSaveable { mutableIntStateOf(years.last()) }
     val p = state.prefs.deduction
-    val logged = remember(state.shifts, state.jobs, year) {
-        state.jobs.fold(BigDecimal("0.00")) { a, j -> a + PayEngine.qualifiedForTaxYear(year, state.workOf(j.id), j.terms()) }
-    }
-    val r = Deduction.estimate(
-        DeductionInput(year, logged, p.filing, p.w2Cents[year]?.let(::cents), p.incomeCents?.let(::cents), p.spouseCents?.let(::cents) ?: BigDecimal.ZERO),
-    )
-    val focus = LocalFocusManager.current
+    val logged = remember(state.shifts, state.jobs, year) { state.loggedPremium(year) }
+    val r = state.estimate(year, logged)
 
     KlPage(stringResource(R.string.deduction_title)) {
         if (years.size > 1) FlowRow(horizontalArrangement = Arrangement.spacedBy(KlSpace.s)) {
@@ -88,20 +87,19 @@ fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, 
         Note(stringResource(R.string.deduction_disclaimer))
         KlButton(stringResource(R.string.how_calculated), onSources, kind = ButtonKind.QUIET)
 
-        SectionTitle(stringResource(R.string.w2_title), Modifier.padding(top = KlSpace.m))
-        Note(stringResource(if (state.jobs.size > 1) R.string.w2_text_jobs else R.string.w2_text))
-        AmountEntry("w2-$year", p.w2Cents[year], stringResource(R.string.w2_field)) { v ->
-            vm.setDeduction { it.copy(w2Cents = if (v == null) it.w2Cents - year else it.w2Cents + (year to v)) }
+        Group(stringResource(R.string.w2_title)) {
+            val w2 = p.w2Cents[year]
+            KlRow(
+                stringResource(if (w2 == null) R.string.w2_compare else R.string.w2_change), { onW2(year) },
+                detail = when (r.note) {
+                    DeductionNote.W2_LOWER_THAN_LOG -> stringResource(R.string.w2_lower_short, money(r.difference))
+                    DeductionNote.W2_HIGHER_THAN_LOG -> stringResource(R.string.w2_higher_short, money(r.difference))
+                    else -> stringResource(if (w2 == null) R.string.w2_row else R.string.w2_match)
+                },
+                value = w2?.let { money(cents(it)) },
+            )
         }
-        if (p.w2Cents[year] != null) {
-            when (r.note) {
-                DeductionNote.W2_LOWER_THAN_LOG -> Problem(stringResource(R.string.w2_lower, money(r.difference)))
-                DeductionNote.W2_HIGHER_THAN_LOG -> Problem(stringResource(R.string.w2_higher, money(r.difference)), serious = false)
-                DeductionNote.NONE -> Text(stringResource(R.string.w2_match), style = Kl.type.bodyS, color = Kl.colors.positive)
-                else -> Unit
-            }
-            KlButton(stringResource(R.string.w2_done), { focus.clearFocus(); onChecked() }, Modifier.fillMaxWidth(), ButtonKind.SECONDARY)
-        }
+        KlabsNativeCard(Ads.DeductionNative, Modifier.padding(top = KlSpace.s))
 
         SectionTitle(stringResource(R.string.your_return), Modifier.padding(top = KlSpace.m))
         RadioRows(
@@ -120,6 +118,42 @@ fun DeductionScreen(state: HourState, vm: HourViewModel, onSources: () -> Unit, 
         if (p.filing == Filing.JOINT) {
             AmountEntry("spouse", p.spouseCents, stringResource(R.string.spouse), stringResource(R.string.spouse_help)) { v -> vm.setDeduction { it.copy(spouseCents = v) } }
         }
+    }
+}
+
+private fun HourState.loggedPremium(year: Int): BigDecimal =
+    jobs.fold(BigDecimal("0.00")) { a, j -> a + PayEngine.qualifiedForTaxYear(year, workOf(j.id), j.terms()) }
+
+private fun HourState.estimate(year: Int, logged: BigDecimal) = prefs.deduction.let { p ->
+    Deduction.estimate(
+        DeductionInput(year, logged, p.filing, p.w2Cents[year]?.let(::cents), p.incomeCents?.let(::cents), p.spouseCents?.let(::cents) ?: BigDecimal.ZERO),
+    )
+}
+
+/** Compares W-2 box 12, code TT, with the log. */
+@Composable
+fun W2Screen(state: HourState, vm: HourViewModel, year: Int, onBack: () -> Unit, onDone: () -> Unit) {
+    val logged = remember(state.shifts, state.jobs, year) { state.loggedPremium(year) }
+    val r = state.estimate(year, logged)
+    val w2 = state.prefs.deduction.w2Cents[year]
+    FormPage(
+        stringResource(R.string.w2_page, year), onBack,
+        bar = { KlButton(stringResource(R.string.done), { vm.finishW2(onDone) }, Modifier.fillMaxWidth(), enabled = w2 != null) },
+    ) {
+        Text(stringResource(if (state.jobs.size > 1) R.string.w2_text_jobs else R.string.w2_text), style = Kl.type.body, color = Kl.colors.ink)
+        AmountEntry("w2-$year", w2, stringResource(R.string.w2_field)) { v ->
+            vm.setDeduction { it.copy(w2Cents = if (v == null) it.w2Cents - year else it.w2Cents + (year to v)) }
+        }
+        KlCard {
+            Line(stringResource(R.string.w2_on_form), w2?.let { money(cents(it)) } ?: "\u2013")
+            Line(stringResource(R.string.w2_in_log), money(logged))
+        }
+        if (w2 != null) when {
+            r.difference.signum() == 0 -> Text(stringResource(R.string.w2_match), style = Kl.type.body, color = Kl.colors.positive)
+            cents(w2) < logged -> Problem(stringResource(R.string.w2_lower, money(r.difference)))
+            else -> Problem(stringResource(R.string.w2_higher, money(r.difference)), serious = false)
+        }
+        Note(stringResource(R.string.deduction_disclaimer))
     }
 }
 

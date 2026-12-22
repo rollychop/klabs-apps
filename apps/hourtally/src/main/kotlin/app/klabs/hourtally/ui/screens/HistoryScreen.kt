@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import app.klabs.core.ads.KlabsNativeCard
 import app.klabs.core.designsystem.ButtonKind
 import app.klabs.core.designsystem.EmptyState
 import app.klabs.core.designsystem.Kl
@@ -24,6 +24,7 @@ import app.klabs.core.designsystem.KlPageFrame
 import app.klabs.core.designsystem.KlRow
 import app.klabs.core.designsystem.KlSpace
 import app.klabs.core.designsystem.SectionTitle
+import app.klabs.hourtally.Ads
 import app.klabs.hourtally.R
 import app.klabs.hourtally.cardColors
 import app.klabs.hourtally.data.Job
@@ -60,8 +61,11 @@ fun HistoryScreen(state: HourState, vm: HourViewModel, onPeriod: (Long, LocalDat
             if (periods.isEmpty()) {
                 item { EmptyState(stringResource(R.string.history_empty), stringResource(R.string.history_empty_text), stringResource(R.string.add_past_shift), onAddShift) }
             } else {
-                items(periods, key = { it.period.start.toEpochDay() }) { p ->
-                    PeriodCard(p, job, today in p.period.start..p.period.end) { onPeriod(job.id, p.period.start) }
+                periods.forEachIndexed { i, p ->
+                    item(key = p.period.start.toEpochDay()) {
+                        PeriodCard(p, job, today in p.period.start..p.period.end) { onPeriod(job.id, p.period.start) }
+                    }
+                    if (i == AD_AFTER) item(key = "ad") { KlabsNativeCard(Ads.HistoryNative) }
                 }
                 item { KlButton(stringResource(R.string.export_hours), onExport, Modifier.fillMaxWidth(), ButtonKind.SECONDARY) }
             }
@@ -88,6 +92,9 @@ private fun PeriodCard(p: PeriodSummary, job: Job, current: Boolean, onClick: ()
         )
     }
 }
+
+/** The third period. A newer user sees no ad here. */
+private const val AD_AFTER = 2
 
 private fun Job.hasPay(p: PeriodSummary) = p.straightPay.signum() > 0
 

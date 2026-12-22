@@ -23,6 +23,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import app.klabs.core.ads.AdPlacement
+import app.klabs.core.ads.KlabsBanner
+import app.klabs.core.ads.LocalKlabsAds
 import app.klabs.core.appshell.SettingsActions
 import app.klabs.core.appshell.SettingsScreen
 import app.klabs.core.common.AppInfo
@@ -34,6 +37,7 @@ import app.klabs.core.designsystem.KlSpace
 import app.klabs.core.designsystem.KlTab
 import app.klabs.core.designsystem.KlTabBar
 import app.klabs.core.designsystem.openTab
+import app.klabs.hourtally.Ads
 import app.klabs.hourtally.R
 import app.klabs.hourtally.engine.PayEngine
 import app.klabs.hourtally.export.startDate
@@ -48,6 +52,7 @@ import app.klabs.hourtally.ui.screens.Onboarding
 import app.klabs.hourtally.ui.screens.PeriodScreen
 import app.klabs.hourtally.ui.screens.ShiftEditor
 import app.klabs.hourtally.ui.screens.SourcesScreen
+import app.klabs.hourtally.ui.screens.W2Screen
 import java.io.File
 import java.time.LocalDate
 
@@ -61,6 +66,7 @@ object Routes {
     const val JOB = "job"
     const val EXPORT = "export"
     const val SOURCES = "sources"
+    const val W2 = "w2"
     val tabs = setOf(HOME, HISTORY, DEDUCTION, SETTINGS)
 }
 
@@ -68,9 +74,8 @@ object Routes {
 class Outside(
     val openWeb: (String) -> Unit = {},
     val shareFile: (File, String) -> Unit = { _, _ -> },
-    /** A task just finished well: an export was saved or a W-2 was checked. */
-    val onFinished: () -> Unit = {},
-    val banner: (@Composable (String) -> Unit)? = null,
+    /** A task just finished well. Runs the second argument when it is time to go back. */
+    val onFinished: (AdPlacement, () -> Unit) -> Unit = { _, then -> then() },
     val onAdPrivacy: (() -> Unit)? = null,
 )
 
@@ -93,11 +98,9 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
         KlTab(Routes.DEDUCTION, stringResource(R.string.tab_deduction), icon(R.drawable.ic_percent)),
         KlTab(Routes.SETTINGS, stringResource(R.string.tab_settings), icon(R.drawable.ic_settings)),
     )
-    // A banner only where people read back over saved hours: never on the clock, a form or settings.
-    val withBanner = (route == Routes.HISTORY || route == Routes.PERIOD) && state.shifts.isNotEmpty()
     KlAppFrame(
         tabBar = if (route in Routes.tabs) ({ KlTabBar(tabs, route, { nav.openTab(it.route) }) }) else null,
-        adSlot = if (withBanner && outside.banner != null) ({ outside.banner.invoke(route) }) else null,
+        adSlot = if (route == Routes.PERIOD) ({ KlabsBanner(Ads.PeriodBanner) }) else null,
     ) {
         Box(Modifier.fillMaxSize()) {
             KlNavHost(nav, Routes.HOME, Routes.tabs) {
@@ -111,7 +114,7 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
                         { nav.go("${Routes.SHIFT}?date=${LocalDate.now().toEpochDay()}") }, { nav.openExport(state) },
                     )
                 }
-                composable(Routes.DEDUCTION) { DeductionScreen(state, vm, { nav.go(Routes.SOURCES) }, outside.onFinished) }
+                composable(Routes.DEDUCTION) { DeductionScreen(state, vm, { nav.go(Routes.SOURCES) }, { nav.go("${Routes.W2}?year=$it") }) }
                 composable(Routes.SETTINGS) {
                     SettingsScreen(app, settings, actions, onAdPrivacy = outside.onAdPrivacy) {
                         HourSettings(state, vm, { nav.go("${Routes.JOB}?id=$it") }, { nav.openExport(state) }, { nav.go(Routes.SOURCES) })
@@ -135,10 +138,15 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
                     JobEditor(remember(id) { state.jobs.firstOrNull { it.id == id } }, state.jobs.size > 1, vm, nav::back)
                 }
                 composable("${Routes.EXPORT}?from={from}&to={to}", listOf(long("from"), long("to"))) { entry ->
+                    Preload(Ads.ExportDone)
                     ExportScreen(
                         state, vm, LocalDate.ofEpochDay(entry.arguments!!.getLong("from")), LocalDate.ofEpochDay(entry.arguments!!.getLong("to")),
-                        nav::back, outside.shareFile, outside.onFinished,
+                        nav::back, outside.shareFile, { outside.onFinished(Ads.ExportDone, nav::back) },
                     )
+                }
+                composable("${Routes.W2}?year={year}", listOf(long("year"))) { entry ->
+                    Preload(Ads.W2Done)
+                    W2Screen(state, vm, entry.arguments!!.getLong("year").toInt(), nav::back) { outside.onFinished(Ads.W2Done, nav::back) }
                 }
                 composable(Routes.SOURCES) { SourcesScreen(nav::back, outside.openWeb) }
             }
@@ -147,6 +155,12 @@ fun HourApp(vm: HourViewModel, app: AppInfo, settings: CommonSettings, actions: 
             }
         }
     }
+}
+
+@Composable
+private fun Preload(placement: AdPlacement) {
+    val ads = LocalKlabsAds.current
+    LaunchedEffect(placement) { ads.preload(placement) }
 }
 
 @Composable

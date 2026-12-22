@@ -111,7 +111,14 @@
     <string name="w2_lower">Your W-2 shows %1$s less than your log. Ask your employer about it. Only a corrected W-2c can raise the amount.</string>
     <string name="w2_higher">Your W-2 shows %1$s more than your log. Check for missing shifts. Only amounts you were really paid count.</string>
     <string name="w2_match">Your W-2 matches your log.</string>
-    <string name="w2_done">Finish W-2 check</string>
+    <string name="w2_page">Check your %1$d W-2</string>
+    <string name="w2_compare">Compare it with your log</string>
+    <string name="w2_change">Box 12, code TT</string>
+    <string name="w2_row">Catch overtime your employer left out</string>
+    <string name="w2_lower_short">%1$s less than your log</string>
+    <string name="w2_higher_short">%1$s more than your log</string>
+    <string name="w2_on_form">On your W-2</string>
+    <string name="w2_in_log">In your log</string>
     <string name="your_return">Your tax return</string>
     <string name="filing_single">Single or head of household</string>
     <string name="filing_joint">Married, filing together</string>

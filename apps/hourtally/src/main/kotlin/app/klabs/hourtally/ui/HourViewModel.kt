@@ -103,6 +103,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clockOut() = launch {
         val saved = repository.clockOut()
+        if (saved != null) app.ads.recordAction()
         app.reminder.cancel()
         say(
             if (saved == null) Message(R.string.msg_too_short)
@@ -127,6 +128,7 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
 
     fun saveShift(shift: Shift, then: () -> Unit) = launch {
         repository.saveShift(shift)
+        app.ads.recordAction()
         say(Message(R.string.msg_shift_saved, clockHours(PayEngine.workedMinutes(shift.work()))))
         then()
     }
@@ -155,6 +157,11 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
         repository.updatePrefs { it.copy(onboarded = true, currentJobId = id) }
     }
 
+    fun finishW2(then: () -> Unit) {
+        app.ads.recordAction()
+        then()
+    }
+
     fun setDeduction(change: (DeductionPrefs) -> DeductionPrefs) = launch {
         repository.updatePrefs { it.copy(deduction = change(it.deduction)) }
     }
@@ -173,7 +180,10 @@ class HourViewModel(application: Application) : AndroidViewModel(application) {
     fun saveExport(sheet: Timesheet, kind: ExportKind, target: Uri, done: () -> Unit) = launch {
         val ok = writeTo(target) { render(sheet, kind, it) }
         say(Message(if (ok) R.string.msg_export_saved else R.string.msg_write_failed))
-        if (ok) done()
+        if (ok) {
+            app.ads.recordAction()
+            done()
+        }
     }
 
     /** Writes the file to the app's cache for the share sheet. Older ones are removed first. */
