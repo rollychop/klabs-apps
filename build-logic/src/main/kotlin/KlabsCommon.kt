@@ -27,7 +27,10 @@ internal fun Project.configureAndroid(android: CommonExtension<*, *, *, *, *, *>
         testOptions {
             unitTests {
                 isIncludeAndroidResources = true
-                all { it.maxHeapSize = "3g" }
+                all {
+                    it.maxHeapSize = "3g"
+                    it.systemProperty("roborazzi.test.record", "true")
+                }
             }
         }
     }
