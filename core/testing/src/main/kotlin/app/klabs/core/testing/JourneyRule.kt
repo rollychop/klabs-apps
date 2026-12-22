@@ -3,6 +3,7 @@ package app.klabs.core.testing
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
@@ -109,11 +110,24 @@ class JourneyScope internal constructor(
         }
 
         takeScreenshot(file)
+        if (changesScreen && !isRobolectric) awaitNewFrame(file)
         val findings = auditScreen(compose, file) + auditImage(file, changesScreen)
         val blocking = findings.filter { it.issue in failOn }
         val error = blocking.takeIf { it.isNotEmpty() }?.joinToString("; ") { "${it.issue.title}: ${it.detail}" }
         results += StepResult(name, file.name, findings, error)
         if (error != null) throw AssertionError("Step \"$name\" failed. $error")
+    }
+
+    /**
+     * A device can show a new frame a moment after Compose is idle, so an unchanged picture is taken again.
+     * A screen that really didn't change is still reported once the time is up.
+     */
+    private fun awaitNewFrame(file: File) {
+        val end = SystemClock.uptimeMillis() + 2_000
+        while (previousScreenshot?.contentEquals(file.readBytes()) == true && SystemClock.uptimeMillis() < end) {
+            SystemClock.sleep(100)
+            takeScreenshot(file)
+        }
     }
 
     private fun auditImage(file: File, changesScreen: Boolean): List<Finding> = buildList {
