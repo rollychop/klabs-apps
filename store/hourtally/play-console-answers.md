@@ -1,6 +1,6 @@
 # HourTally: Play Console "App content" answers
 
-Checked on 2026-12-22 against the code and merged release manifest of `claude/hourtally-v1` at 44adfd7. Check again if the build changes. The answers assume ads are on: with the ids in `ads.properties` empty, a release build runs without ads. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
+Checked on 2026-12-22 against the code and merged release manifest of `claude/hourtally-v1` at 9b12865. Check again if the build changes. The answers assume ads are on: with the ids in `ads.properties` empty, a release build runs without ads. "Judgement" marks an answer that is a reading of the rules, not something Google states about this kind of app. None of this is legal advice.
 
 | Section | Answer |
 |---|---|
@@ -79,18 +79,18 @@ Source: [US state regulations messages](https://support.google.com/admob/answer/
 |---|---|---|
 | App icon | `graphics/icon-512.png` | 512 x 512, 32-bit PNG, full square, under 1024 KB |
 | Feature graphic | `graphics/feature-graphic-1024x500.png` | 1024 x 500, JPEG or 24-bit PNG without alpha |
-| Phone screenshots | To make from the release build | 2 to 8, each side 320 to 3840 px, longest side at most 2.3 times the shortest |
+| Phone screenshots | `graphics/screenshots/`, in number order | 2 to 8, each side 320 to 3840 px, longest side at most 2.3 times the shortest |
 
 Feature graphic alt text (140 characters or less):
 
 > Time card for a 46-hour week. Regular hours are blue bars and the last six hours, on Friday, are orange for overtime.
 
-Suggested screenshot order and captions:
+Screenshot order and captions (sample data, ads off):
 
 1. Clock in and out with one tap
-2. See your week at a glance
-3. Know when overtime starts
-4. Estimate your gross pay
+2. See which hours are overtime
+3. Estimate your gross pay
+4. Look back at every pay period
 5. Export your time card as PDF or CSV
 6. Estimate your overtime deduction
 

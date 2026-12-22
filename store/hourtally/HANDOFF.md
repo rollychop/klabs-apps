@@ -22,7 +22,7 @@ Old punch clocks printed overtime in red on a manila card. Regular time is ink; 
 | Night | 0E1433 | Dark background | |
 
 ## Release build check, 2026-12-22
-`claude/hourtally-v1` at 44adfd7: code and merged release manifest read.
+`claude/hourtally-v1` at 44adfd7, rechecked at 9b12865: code and merged release manifest read.
 
 Matches the policy:
 - [x] No server, analytics, crash reporting, mediation, account or purchase. The only Google libraries are the Next-Gen ads SDK 1.7.0, UMP 4.0.0 and Play in-app review 2.0.2.
@@ -32,19 +32,19 @@ Matches the policy:
 - [x] Settings opens the policy address, and shows ad privacy choices only when UMP requires them
 - [x] Disclaimers, W-2 note, export warning and official links are in place
 
-Asked the app thread to change:
-- [ ] Setup says "Everything stays on this phone", which the ads SDK makes untrue
-- [ ] "Delete all data" says it removes every setting, but theme, motion and haptics stay
-- [ ] The ads SDK manifest removes `RECEIVE_BOOT_COMPLETED`, which WorkManager needs to restore the clock-out reminder after a restart. The app must declare it itself. The policy already mentions it.
+Fixed in 9b12865:
+- [x] Setup said "Everything stays on this phone", which the ads SDK made untrue
+- [x] "Delete all data" said it removes every setting, but theme, motion and haptics stay
+- [x] The ads SDK manifest removes `RECEIVE_BOOT_COMPLETED`, which WorkManager needs to restore the clock-out reminder after a restart. The app now declares it itself, and it is in the merged manifest. Not tried on a restarted phone.
 
 ## Todo
 - [ ] Recheck Google's Next-Gen ads data disclosure page just before submitting
 - [x] Ads thread confirmed its facts above
 - [x] App thread turned Android backup off
-- [ ] Recheck the manifest after the three changes above
+- [x] Recheck the manifest after the three changes above
 - [x] Developer name (Kitewise) and public privacy email (hello@klabs.in), from Rohit on 2026-12-22. Effective date set to the same day; change it if the policy changes.
 - [ ] Merge PR 1, then GitHub repo Settings > Pages > Deploy from a branch > `main`, `/docs`. The page is then https://rollychop.github.io/klabs-apps/hourtally/privacy/. Hosting there is our proposal; Rohit has not confirmed it.
 - [ ] Open that address signed out, then put it in the app and Play Console
 - [ ] Publish the European and US state messages in AdMob
-- [ ] Store screenshots from full-size app screens without ad placeholders (asked the app thread), captions in `play-console-answers.md`
+- [x] Store screenshots: `graphics/screenshots/`, built by `graphics/screenshots.mjs`. Rebuild if the screens change. Captions in `play-console-answers.md`
 - [ ] Rohit or a lawyer reads the policy before launch
