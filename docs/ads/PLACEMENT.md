@@ -83,6 +83,21 @@ Per session: banner 1.2 x $0.70, native 0.3 x $3.50, interstitial 0.1 x $9 = $2.
 - Block sensitive categories you do not want beside pay data, such as payday loans and gambling.
 - Never tap your own live ads. Debug builds always request Google's test ads.
 
+## Meta Audience Network
+
+Meta bids against Google for each banner, native and interstitial ad, and the higher bid shows. The code is in every app
+already. Meta has no app open ads here, and it only serves apps that are live on Google Play, so do this after launch:
+
+1. In Meta Monetization Manager, add the app and create one placement per format. Pick **Native**, not Native Banner.
+2. In AdMob, under Mediation, set up Meta Audience Network bidding with the system user access token from Meta.
+3. Create one mediation group per format and map each AdMob ad unit to its Meta placement. Leave the EEA, UK and
+   Switzerland out of the group's locations at first. The app doesn't start Meta's software there without consent, but
+   nobody has yet confirmed, with ad inspector, that AdMob then also stops asking it for bids.
+4. In AdMob's Privacy & messaging, add Meta to the ad partners of both messages.
+5. Add Meta's line to `app-ads.txt`.
+6. To check it, register the phone as a test device in both consoles, install and sign in to the Facebook app, then use
+   AdMob's ad inspector with a single-source test.
+
 ## Sources
 
 - Interstitials: https://support.google.com/admob/answer/6201362 and https://support.google.com/googleplay/android-developer/answer/9857753
@@ -90,4 +105,5 @@ Per session: banner 1.2 x $0.70, native 0.3 x $3.50, interstitial 0.1 x $9 = $2.
 - App open: https://support.google.com/admob/answer/9341964
 - Native: https://support.google.com/admob/answer/6329638
 - US privacy: https://developers.google.com/admob/android/next-gen/privacy/us-iab-support
+- Meta: https://developers.google.com/admob/android/next-gen/mediation/meta and https://developers.facebook.com/docs/audience-network/optimization/best-practices/an-policy
 - SDK choice: https://developers.google.com/ads/blog/posts/2026/07/announcing-google-mobile-ads-next-gen
