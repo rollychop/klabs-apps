@@ -270,6 +270,7 @@ class MainActivity : ComponentActivity() {
             if (take.error != VideoRecordEvent.Finalize.ERROR_NONE) add("the recording was cut off (code ${take.error})")
             if (!stopEarly && file.videoSeconds < seconds - 2) add("it is shorter than planned")
             if (!file.is720) add("it is below 720p")
+            if (file.fps < 20) add("the picture is choppy, ${file.fps.toInt()} pictures a second")
             if (!file.hasSound) add("it has no sound")
             take.soundLost?.let { add("the sound failed ($it)") }
             take.stalls?.let { add("$it stopped sending pictures for a while") }

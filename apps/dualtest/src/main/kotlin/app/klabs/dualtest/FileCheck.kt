@@ -20,18 +20,19 @@ data class FileCheck(
     val longestSoundGapMs: Long,
     val startOffsetMs: Long,
     val endOffsetMs: Long,
+    val soundType: String,
 ) {
     val hasSound get() = audioSeconds > 0
     val is720 get() = minOf(width, height) >= 720
 
     override fun toString() = String.format(
         Locale.US,
-        "%dx%d, picture %.1f s at %.1f fps (longest gap %d ms), sound %s (longest gap %d ms), sound vs picture: start %+d ms, end %+d ms",
+        "%dx%d, picture %.1f s at %.1f fps (longest gap %d ms), sound %s %s (longest gap %d ms), sound vs picture: start %+d ms, end %+d ms",
         width, height, videoSeconds, fps, longestPictureGapMs,
-        if (hasSound) String.format(Locale.US, "%.1f s", audioSeconds) else "NONE", longestSoundGapMs, startOffsetMs, endOffsetMs,
+        if (hasSound) String.format(Locale.US, "%.1f s", audioSeconds) else "NONE", soundType, longestSoundGapMs, startOffsetMs, endOffsetMs,
     )
 
-    private class Track(var first: Long = Long.MAX_VALUE, var last: Long = 0, var count: Int = 0, var gap: Long = 0)
+    private class Track(var first: Long = Long.MAX_VALUE, var last: Long = 0, var count: Int = 0, var gap: Long = 0, var type: String = "")
 
     companion object {
         fun of(context: Context, uri: Uri): FileCheck {
@@ -58,6 +59,7 @@ data class FileCheck(
                 longestSoundGapMs = audio.gap / 1000,
                 startOffsetMs = if (audio.count > 0) (audio.first - video.first) / 1000 else 0,
                 endOffsetMs = if (audio.count > 0) (audio.last - video.last) / 1000 else 0,
+                soundType = audio.type,
             )
         }
 
@@ -72,6 +74,7 @@ data class FileCheck(
                     extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME).orEmpty().startsWith(kind)
                 } ?: return result
                 extractor.selectTrack(index)
+                result.type = extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME).orEmpty()
                 var previous = -1L
                 while (extractor.sampleTime >= 0) {
                     val t = extractor.sampleTime

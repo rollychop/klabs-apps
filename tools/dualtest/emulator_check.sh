@@ -42,7 +42,7 @@ for p in CAMERA RECORD_AUDIO WRITE_EXTERNAL_STORAGE; do adb shell pm grant $PKG 
 run direct 40 --es run direct
 run takes 180 --es run takes --ei seconds 8
 run both-window 90 --es run both --es layout SMALL_WINDOW --ei seconds 20
-run both-side 90 --es run both --es layout SIDE_BY_SIDE --ei seconds 20
+run both-side-10-minutes 700 --es run both --es layout SIDE_BY_SIDE --ei seconds 600
 
 # Leaving the app mid-recording must still leave a playable file.
 adb shell am force-stop $PKG

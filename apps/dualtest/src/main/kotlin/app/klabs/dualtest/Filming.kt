@@ -22,6 +22,8 @@ import androidx.camera.core.CompositionSettings
 import androidx.camera.core.ConcurrentCamera.SingleCameraConfig
 import androidx.camera.core.Preview
 import androidx.camera.core.UseCaseGroup
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.video.AudioStats
 import androidx.camera.video.FallbackStrategy
@@ -103,7 +105,10 @@ class Filming(
 
     @OptIn(ExperimentalCamera2Interop::class)
     private fun useCases(quality: Quality): UseCaseGroup {
-        val show = Preview.Builder().also { Camera2Interop.Extender(it).setSessionCaptureCallback(pulse) }.build()
+        // Same shape as the video, so what you see is what is saved.
+        val wide = ResolutionSelector.Builder()
+            .setAspectRatioStrategy(AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY).build()
+        val show = Preview.Builder().setResolutionSelector(wide).also { Camera2Interop.Extender(it).setSessionCaptureCallback(pulse) }.build()
         show.surfaceProvider = preview.surfaceProvider
         val recorder = Recorder.Builder()
             .setQualitySelector(QualitySelector.from(quality, FallbackStrategy.lowerQualityOrHigherThan(quality)))
