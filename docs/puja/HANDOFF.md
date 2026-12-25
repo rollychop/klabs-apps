@@ -23,7 +23,9 @@ Puja ideas and most others failed the critic. The first app is now a front and b
 - It throws unless the phone declares support, even if both cameras do open together.
 - `CompositionSettings` can't crop, so side by side has black bars. A full-height split needs our own drawing step.
 - Media3 Transformer 1.11.2 joins two takes in one video, with both sounds mixed.
-- In 2 of the recordings on a slow emulator the sound ended 4 to 6 seconds before the picture. Cause unknown: check it on real phones.
+- First real phone (Galaxy SM-S938B, Android 17, 2026-12-25): both cameras at 30 fps with sound in step for 7 s, joins in under a second. 10 minutes not tested yet.
+- Joined AAC sound can start slightly before zero, and `MediaExtractor.sampleTime` is then negative. Loop on `sampleTrackIndex`, or the file looks silent.
+- On the slow emulator the sound sometimes ends seconds before the picture. Not seen on the Galaxy.
 
 ## State of the shared code (2026-12-22)
 - On `main`: build conventions, `core/common`, `core/designsystem`, `core/appshell`, `apps/starter`.
