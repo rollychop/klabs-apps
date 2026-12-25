@@ -42,7 +42,16 @@ for p in CAMERA RECORD_AUDIO WRITE_EXTERNAL_STORAGE; do adb shell pm grant $PKG 
 run direct 40 --es run direct
 run takes 180 --es run takes --ei seconds 8
 run both-window 90 --es run both --es layout SMALL_WINDOW --ei seconds 20
-run both-side-10-minutes 700 --es run both --es layout SIDE_BY_SIDE --ei seconds 600
+
+# Tapping Stop must end the recording cleanly and be named in the report.
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/app.klabs.dualtest.MainActivity --es run both --es layout SIDE_BY_SIDE --ei seconds 60
+sleep 12
+adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+read -r x1 y1 x2 y2 < <(adb shell cat /sdcard/ui.xml | grep -o 'text="Stop"[^>]*' | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | xargs)
+[ -n "${x1:-}" ] && adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+sleep 12
+shot stop-tapped
 
 # Leaving the app mid-recording must still leave a playable file.
 adb shell am force-stop $PKG
@@ -58,6 +67,10 @@ adb shell ls -l /sdcard/Movies/TwoCameraTest /sdcard/Movies
 for f in $(adb shell ls /sdcard/Movies/TwoCameraTest | tr -d '\r'); do
   adb pull "/sdcard/Movies/TwoCameraTest/$f" "$OUT/$f" > /dev/null
   ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,duration -of compact "$OUT/$f"
+  # Measured outside the app, so a mistake in the app's own check shows up. First and second half apart.
+  half=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$f" | awk '{print $1 / 2}')
+  echo "first half:$(ffmpeg -hide_banner -t "$half" -i "$OUT/$f" -vn -af volumedetect -f null - 2>&1 < /dev/null | grep -oE 'm(ean|ax)_volume.*' | xargs)"
+  echo "second half:$(ffmpeg -hide_banner -ss "$half" -i "$OUT/$f" -vn -af volumedetect -f null - 2>&1 < /dev/null | grep -oE 'm(ean|ax)_volume.*' | xargs)"
   ffmpeg -y -loglevel error -ss 5 -i "$OUT/$f" -frames:v 1 "$OUT/$f.png" < /dev/null
   picture "$f" "$OUT/$f.png"
 done

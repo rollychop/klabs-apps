@@ -76,6 +76,7 @@ class MainActivity : ComponentActivity() {
         }
         stop = button("Stop") {
             stopEarly = true
+            report.add("Stop was tapped")
             filming.stop()
         }
         stage = FrameLayout(this).apply {
@@ -102,9 +103,14 @@ class MainActivity : ComponentActivity() {
         }
         setContentView(root)
         // During a test, back means stop, so a stray swipe doesn't lose the recording.
-        onBackPressedDispatcher.addCallback(this) { if (busy) stop.performClick() else finish() }
+        onBackPressedDispatcher.addCallback(this) {
+            if (!busy) return@addCallback finish()
+            report.add("Back was pressed")
+            stop.performClick()
+        }
 
         if (report.text().isEmpty()) check.describe()
+        report.add("test app version ${packageManager.getPackageInfo(packageName, 0).versionName}")
         showMenu()
         if (!allowed()) {
             ask.launch(permissions())
@@ -200,6 +206,7 @@ class MainActivity : ComponentActivity() {
         menu.addView(button("Clear the report") {
             report.clear()
             check.describe()
+            report.add("test app version ${packageManager.getPackageInfo(packageName, 0).versionName}")
             result = ""
             questions = emptyList()
             saved = null
@@ -279,7 +286,7 @@ class MainActivity : ComponentActivity() {
             if (file.hasSound && maxOf(kotlin.math.abs(file.startOffsetMs), kotlin.math.abs(file.endOffsetMs)) > 500) add("sound and picture have different lengths")
         }
         saved = uri
-        result = (if (problems.isEmpty()) "The app found no problem." else "Problems: ${problems.joinToString("; ")}.") +
+        result = (if (stopEarly) "You stopped it early. " else "") + (if (problems.isEmpty()) "The app found no problem." else "Problems: ${problems.joinToString("; ")}.") +
             " Saved ${clock(file.videoSeconds.toInt())} at ${file.width}x${file.height} in Movies/TwoCameraTest. Play it to the end, then answer below."
         report.add("RESULT ${if (problems.isEmpty()) "no problem found" else problems.joinToString("; ")}")
         questions = listOf("Did either picture freeze or go black?", "Is the sound there all the way, in step with the picture?", "Did the phone get uncomfortably hot?")
@@ -326,7 +333,7 @@ class MainActivity : ComponentActivity() {
                 val file = withContext(Dispatchers.IO) { FileCheck.of(this@MainActivity, Uri.fromFile(out)) }
                 report.add("JOINED $how in $took s: $file")
                 saved = joiner.toGallery(out)
-                lines += String.format(Locale.US, "%s: joined in %.1f s%s", label, took, if (file.hasSound) "" else ", but with NO SOUND")
+                lines += String.format(Locale.US, "%s: joined in %.1f s%s", label, took, if (file.hasSound) ", sound found" else ", but with NO SOUND")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -334,7 +341,7 @@ class MainActivity : ComponentActivity() {
                 lines += "$label: failed (${e.message})"
             }
         }
-        result = lines.joinToString("\n") + "\nAll are in your gallery, in Movies/TwoCameraTest. Watch each one."
+        result = (if (stopEarly) "You stopped a take early.\n" else "") + lines.joinToString("\n") + "\nAll are in your gallery, in Movies/TwoCameraTest. Watch each one."
         questions = listOf("Does a joined video look good enough that you'd share one?", "Is the sound right in all three?", "Did someone new to this like it?")
     }
 

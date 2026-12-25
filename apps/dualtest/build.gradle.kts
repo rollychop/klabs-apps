@@ -12,8 +12,8 @@ android {
         applicationId = "in.klabs.dualtest"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1"
+        versionCode = 2
+        versionName = "2"
     }
     signingConfigs {
         getByName("debug") { storeFile = rootProject.file("config/debug.keystore") }

@@ -21,18 +21,19 @@ data class FileCheck(
     val startOffsetMs: Long,
     val endOffsetMs: Long,
     val soundType: String,
+    val loudness: String,
 ) {
     val hasSound get() = audioSeconds > 0
     val is720 get() = minOf(width, height) >= 720
 
     override fun toString() = String.format(
         Locale.US,
-        "%dx%d, picture %.1f s at %.1f fps (longest gap %d ms), sound %s %s (longest gap %d ms), sound vs picture: start %+d ms, end %+d ms",
+        "%dx%d, picture %.1f s at %.1f fps (longest gap %d ms), sound %s %s (longest gap %d ms), sound vs picture: start %+d ms, end %+d ms, heard: %s",
         width, height, videoSeconds, fps, longestPictureGapMs,
-        if (hasSound) String.format(Locale.US, "%.1f s", audioSeconds) else "NONE", soundType, longestSoundGapMs, startOffsetMs, endOffsetMs,
+        if (hasSound) String.format(Locale.US, "%.1f s", audioSeconds) else "NONE", soundType, longestSoundGapMs, startOffsetMs, endOffsetMs, loudness,
     )
 
-    private class Track(var first: Long = Long.MAX_VALUE, var last: Long = 0, var count: Int = 0, var gap: Long = 0, var type: String = "")
+    private class Track(var first: Long = Long.MAX_VALUE, var last: Long = Long.MIN_VALUE, var count: Int = 0, var gap: Long = 0, var type: String = "")
 
     companion object {
         fun of(context: Context, uri: Uri): FileCheck {
@@ -60,6 +61,7 @@ data class FileCheck(
                 startOffsetMs = if (audio.count > 0) (audio.first - video.first) / 1000 else 0,
                 endOffsetMs = if (audio.count > 0) (audio.last - video.last) / 1000 else 0,
                 soundType = audio.type,
+                loudness = runCatching { Loudness.of(context, uri) }.getOrElse { "could not play the sound back: $it" },
             )
         }
 
@@ -75,10 +77,12 @@ data class FileCheck(
                 } ?: return result
                 extractor.selectTrack(index)
                 result.type = extractor.getTrackFormat(index).getString(MediaFormat.KEY_MIME).orEmpty()
-                var previous = -1L
-                while (extractor.sampleTime >= 0) {
+                var previous = Long.MIN_VALUE
+                // Ask for the track, not the time: joined files start their sound slightly before zero,
+                // so a negative time doesn't mean the end of the file.
+                while (extractor.sampleTrackIndex >= 0) {
                     val t = extractor.sampleTime
-                    if (previous >= 0) result.gap = max(result.gap, abs(t - previous))
+                    if (previous != Long.MIN_VALUE) result.gap = max(result.gap, abs(t - previous))
                     previous = t
                     result.first = minOf(result.first, t)
                     result.last = max(result.last, t)

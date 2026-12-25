@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.hardware.camera2.CameraCaptureSession
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.TotalCaptureResult
+import android.media.MediaFormat
 import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
@@ -111,6 +112,8 @@ class Filming(
         val show = Preview.Builder().setResolutionSelector(wide).also { Camera2Interop.Extender(it).setSessionCaptureCallback(pulse) }.build()
         show.surfaceProvider = preview.surfaceProvider
         val recorder = Recorder.Builder()
+            // The sound format nearly every phone plays, whatever the camera profile says.
+            .setAudioMimeType(MediaFormat.MIMETYPE_AUDIO_AAC)
             .setQualitySelector(QualitySelector.from(quality, FallbackStrategy.lowerQualityOrHigherThan(quality)))
             .build()
         val capture = VideoCapture.withOutput(recorder)
@@ -142,6 +145,7 @@ class Filming(
         var quietSince = 0L
         var longestQuiet = 0L
         var lastNote = 0
+        var full = false
         pulse.reset()
         recording = prepare(capture.output).withAudioEnabled().start(ContextCompat.getMainExecutor(context)) { event ->
             val s = (event.recordingStats.recordedDurationNanos / 1_000_000_000).toInt()
@@ -162,7 +166,11 @@ class Filming(
                         lastNote = s
                         report.add("$s s: ${pulse.rates()}, ${health()}, ${event.recordingStats.numBytesRecorded / 1_000_000} MB")
                     }
-                    if (s >= seconds) stop()
+                    if (s >= seconds && !full) {
+                        full = true
+                        report.add("planned length reached, the app is stopping")
+                        stop()
+                    }
                 }
                 is VideoRecordEvent.Finalize -> done.complete(event)
                 else -> Unit
