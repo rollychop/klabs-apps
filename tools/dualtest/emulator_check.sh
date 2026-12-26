@@ -43,13 +43,18 @@ run direct 40 --es run direct
 run takes 180 --es run takes --ei seconds 8
 run both-window 90 --es run both --es layout SMALL_WINDOW --ei seconds 20
 
-# Tapping Stop must end the recording cleanly and be named in the report.
+# Tapping Stop twice must end the recording cleanly and be named in the report. One tap must not.
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/app.klabs.dualtest.MainActivity --es run both --es layout SIDE_BY_SIDE --ei seconds 60
 sleep 12
 adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
-read -r x1 y1 x2 y2 < <(adb shell cat /sdcard/ui.xml | grep -o 'text="Stop"[^>]*' | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | xargs)
-[ -n "${x1:-}" ] && adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+read -r x1 y1 x2 y2 < <(adb shell cat /sdcard/ui.xml | grep -o 'text="Stop early"[^>]*' | grep -o 'bounds="[^"]*"' | grep -o '[0-9]*' | xargs)
+tap="input tap $(((${x1:-0} + ${x2:-0}) / 2)) $(((${y1:-0} + ${y2:-0}) / 2))"
+adb shell "$tap"
+sleep 1
+shot stop-tapped-once
+sleep 6
+adb shell "$tap; sleep 1; $tap"
 sleep 12
 shot stop-tapped
 

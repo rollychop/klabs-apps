@@ -74,16 +74,23 @@ class MainActivity : ComponentActivity() {
             setPadding(dp(16), dp(12), dp(16), dp(12))
             setBackgroundColor(0xB0000000.toInt())
         }
-        stop = button("Stop") {
-            stopEarly = true
-            report.add("Stop was tapped")
-            filming.stop()
+        // Two taps, because a recording cut short by accident tells us nothing.
+        stop = button(STOP) {
+            if (stop.text == STOP) {
+                stop.text = STOP_SURE
+                stop.postDelayed({ stop.text = STOP }, 4_000)
+            } else {
+                stop.text = STOP
+                stopEarly = true
+                report.add("stopped early by tapping")
+                filming.stop()
+            }
         }
         stage = FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
             addView(preview, FrameLayout.LayoutParams(-1, -1))
             addView(caption, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
-            addView(stop, FrameLayout.LayoutParams(dp(200), dp(56), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(24) })
+            addView(stop, FrameLayout.LayoutParams(dp(260), dp(56), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = dp(24) })
             visibility = View.GONE
         }
         menu = LinearLayout(this).apply {
@@ -262,7 +269,7 @@ class MainActivity : ComponentActivity() {
         filming.showBoth(layout, quality)
         delay(1_500)
         val name = "both-${stamp()}.mp4"
-        val take = filming.recordToGallery(name, seconds) { caption.text = "Filming ${clock(it)} of ${clock(seconds)}" }
+        val take = filming.recordToGallery(name, seconds) { caption.text = "Filming ${clock(it)} of ${clock(seconds)}\nIt stops by itself. Leave the phone alone." }
         filming.off()
         val uri = take.uri
         if (uri == null) {
@@ -286,7 +293,7 @@ class MainActivity : ComponentActivity() {
             if (file.hasSound && maxOf(kotlin.math.abs(file.startOffsetMs), kotlin.math.abs(file.endOffsetMs)) > 500) add("sound and picture have different lengths")
         }
         saved = uri
-        result = (if (stopEarly) "You stopped it early. " else "") + (if (problems.isEmpty()) "The app found no problem." else "Problems: ${problems.joinToString("; ")}.") +
+        result = (if (stopEarly) "You stopped it early, so please run it again. " else "") + (if (problems.isEmpty()) "The app found no problem." else "Problems: ${problems.joinToString("; ")}.") +
             " Saved ${clock(file.videoSeconds.toInt())} at ${file.width}x${file.height} in Movies/TwoCameraTest. Play it to the end, then answer below."
         report.add("RESULT ${if (problems.isEmpty()) "no problem found" else problems.joinToString("; ")}")
         questions = listOf("Did either picture freeze or go black?", "Is the sound there all the way, in step with the picture?", "Did the phone get uncomfortably hot?")
@@ -307,7 +314,7 @@ class MainActivity : ComponentActivity() {
             }
             stop.visibility = View.VISIBLE
             val file = File(dir, "$side.mp4")
-            val take = filming.recordToFile(file, seconds) { caption.text = "Take ${if (front) 2 else 1} of 2, $side camera: ${clock(it)}" }
+            val take = filming.recordToFile(file, seconds) { caption.text = "Take ${if (front) 2 else 1} of 2, $side camera: ${clock(it)} of ${clock(seconds)}\nIt stops by itself." }
             check(take.uri != null) { "the $side take was not saved (code ${take.error})" }
             check(take.error == VideoRecordEvent.Finalize.ERROR_NONE) { "the $side take was cut off (code ${take.error})" }
             file
@@ -341,7 +348,7 @@ class MainActivity : ComponentActivity() {
                 lines += "$label: failed (${e.message})"
             }
         }
-        result = (if (stopEarly) "You stopped a take early.\n" else "") + lines.joinToString("\n") + "\nAll are in your gallery, in Movies/TwoCameraTest. Watch each one."
+        result = (if (stopEarly) "You stopped a take early, so please run it again.\n" else "") + lines.joinToString("\n") + "\nAll are in your gallery, in Movies/TwoCameraTest. Watch each one."
         questions = listOf("Does a joined video look good enough that you'd share one?", "Is the sound right in all three?", "Did someone new to this like it?")
     }
 
@@ -388,5 +395,10 @@ class MainActivity : ComponentActivity() {
         }
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) }
         setOnClickListener { tap() }
+    }
+
+    private companion object {
+        const val STOP = "Stop early"
+        const val STOP_SURE = "Tap again to stop early"
     }
 }
